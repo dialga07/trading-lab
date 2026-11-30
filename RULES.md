@@ -59,6 +59,19 @@ every trade, because paper fills are too kind.
 this strategy live.** Stop early if after 100 trades the upper edge of the 95%
 confidence interval is below +0.05R: there is no edge worth finding.
 
+## Monthly progress checks (second Monday of each month)
+
+**Mon Dec 14 2026, Mon Jan 11 2027, Mon Feb 8 2027.** Each check runs
+`scripts/stats.py` and writes `reviews/YYYY-MM-DD.md`. It covers trades so
+far, average R and its confidence range, drawdown, the skip reasons that came
+up most, and any process errors.
+
+Progress checks **never** change the rules and **never** start live trading.
+They can only:
+- fix process bugs (a command that broke, a data host that moved), and
+- trigger the early stop, after 100+ trades with the upper edge of the 95%
+  confidence range below +0.05R.
+
 ## Review checkpoint: Monday, March 1, 2027
 
 The owner reviews the result on **Mon Mar 1, 2027**, using every trade closed
