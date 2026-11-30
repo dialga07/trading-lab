@@ -107,7 +107,7 @@ def main():
         ("95% low > 0", n > 1 and lo > 0, "%+.3f" % lo if n > 1 else "-"),
         ("drawdown < 15R, never halted", dd < 15 and not halted, "%.2fR%s" % (dd, ", HALTED" if halted else "")),
     ]
-    print("GO-LIVE GATE (decision Wed Feb 24 2027 after the close; go-live Thu Feb 25 2027):")
+    print("GO-LIVE GATE (decision Sat Feb 20 2027, trades through Fri Feb 19; go-live Mon Feb 22 2027):")
     for name, ok, now in gate:
         print("  %-46s %-10s %s" % (name, now, "PASS" if ok else "not yet / FAIL"))
     print("GO-LIVE: %s" % ("PASS - eligible, owner decides" if all(ok for _, ok, _ in gate) else "NOT READY - keep paper trading"))
