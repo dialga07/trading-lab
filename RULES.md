@@ -108,11 +108,11 @@ They can only:
   `edge-strategy-designer`. Those skills are **not installed and not needed**;
   the inputs come from `journal/` as above. Don't look for or install them.
 
-## Go-live gate: decision Saturday Feb 20, 2027, go-live Monday Feb 22, 2027
+## Go-live gate: decision Wednesday Feb 24, 2027 (after the close), go-live Thursday Feb 25, 2027
 
-Decided by the owner on 2026-11-30 (win-rate bar set to 51%, with a statistical not-luck check, the same day). The review uses every v2 trade closed
-through **Fri Feb 19, 2027** (about 55 trading days). Real money starts on
-**Mon Feb 22** only if **all** of these hold:
+Decided by the owner on 2026-11-30: win-rate bar 51% with a statistical not-luck check, and the official go-live date moved to Thu Feb 25, 2027. The review uses every v2 trade closed
+through **Wed Feb 24, 2027** (about 58 trading days). Real money starts on
+**Thu Feb 25, 2027** only if **all** of these hold:
 
 | Gate | Pass if |
 | --- | --- |
@@ -126,7 +126,7 @@ through **Fri Feb 19, 2027** (about 55 trading days). Real money starts on
 answer is "keep paper trading", and nothing goes live.
 
 Even on a pass, nothing goes live without the owner's explicit "go" after
-reading the Feb 20 review. Going live means:
+reading the Feb 24 review. Going live means:
 - real money starts at about 1/10 of the test's size: about **$50 risk per
   trade**, or 0.5% of the funded amount, whichever is smaller
 - a **$500 monthly loss limit**: hitting it stops live trading for the month
@@ -134,7 +134,7 @@ reading the Feb 20 review. Going live means:
 - whole shares only, so every position has a broker-held stop and target
 - on Robinhood, every order also needs the owner's approval in the Robinhood app
 - the Robinhood order path is built and dry-run tested with order previews
-  (review_equity_order) before Feb 22
+  (review_equity_order) before Feb 25
 
 ## Review checkpoint: Monday, March 1, 2027
 
