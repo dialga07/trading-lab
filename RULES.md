@@ -13,6 +13,8 @@ Version: **v1**, started 2026-11-30.
   **paper** orders on Alpaca without a per-order yes. Use this reply (no numbers in it, or the parser rejects it). When `ticket.py` asks for
   a reply, record: `yes - standing paper authorization from the account owner`.
 - **Never** place orders on Robinhood or any live account. Never move money.
+- **Only stocks, ETFs and (in Phase 2) options.** Never crypto, futures, forex
+  or any other asset class, even though the Alpaca account allows crypto.
 - If `get_account_info` ever does not look like the paper account, stop and
   place nothing.
 

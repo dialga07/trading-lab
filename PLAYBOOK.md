@@ -64,7 +64,7 @@ Do every step even on a quiet day, and always end by committing and pushing.
 
 ## Never
 
-- Never trade Robinhood, options, shorts or margin under v1.
+- Never trade Robinhood, crypto, futures, forex, options, shorts or margin under v1.
 - Never change `RULES.md` or `trader/config.json` from a scheduled run.
 - Never place an order that `trader-risk` did not PASS.
 - Never re-enter a symbol that already stopped out today.
