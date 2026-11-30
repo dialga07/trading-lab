@@ -154,7 +154,17 @@ a conversation with Claude. Claude then writes `live/authorization.json` with:
 - `max_capital_usd`: 50, and `owner_phrase`: the exact words, with the date
 
 Within that window Claude may trade without asking again in chat, inside these
-limits. Every order still needs the owner's tap in the Robinhood app.
+limits. **Robinhood trade approvals are OFF on the MCP account** (checked
+2026-11-30 with get_trade_approval_setting), so orders execute immediately with
+no tap. These limits are the only safety net. Re-check the setting at the start
+of every test week and report it.
+
+- **The only live account is "MCP" (account ending 9037)**, the one account the
+  Robinhood connector lets Claude trade. Never any other account.
+- **Cash only:** spend at most min(the account's cash, $50). Never use margin
+  buying power, even though the account is limited margin.
+- First test week planned: **Mon Dec 7 to Fri Dec 11, 2026**. It starts only when
+  the owner writes "live test today" on Dec 7.
 
 | Limit | Setting |
 | --- | --- |
@@ -164,12 +174,13 @@ limits. Every order still needs the owner's tap in the Robinhood app.
 | Shares | **whole shares only**. Every position gets a broker-held stop + target (Robinhood OCO, GTC, so the stop survives overnight if a sale isn't approved) |
 | Strategy | the same v2 rules as paper: scan, filters, risk check, double check |
 | Exit | stop or target at the broker, or a market sale at 15:50 ET (cancel the OCO first) |
+| Funding | the owner funds the MCP account; with less than $10 cash, no trade |
 | Never | fractional positions without a stop, options, margin, shorts, more than $50 |
 | Record | `journal/live-tests.csv`, labelled "plumbing test" |
 
 **Stop conditions** (stop trading and tell the owner; a new "live test today" is
 needed to restart):
-- any order-path error, a rejected order, or a sale that isn't approved by 15:55
+- any order-path error, a rejected order, or a position still open at 15:55
 - real losses over **$5 in total** for the week
 - `live/authorization.json` missing, expired, or naming a different account
 
