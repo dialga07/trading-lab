@@ -16,38 +16,36 @@ python3 scripts/screen_skill.py PATH/TO/SKILL_FOLDER
 ```mermaid
 flowchart TD
     A([New skill found]) --> G1{G1 Scope<br/>stocks / ETFs / options?}
-    G1 -- No --> R1[REJECT<br/>log the reason]
     G1 -- Yes --> G2{G2 Safety<br/>places orders? shell / eval?<br/>skip-confirmation text?}
-    G2 -- "Bypass / hidden calls" --> R1
-    G2 -- "Places orders" --> OT[Order track:<br/>read every line that can trade<br/>+ owner approves]
-    OT --> G3
     G2 -- Clean --> G3{G3 Access<br/>keys we have?<br/>hosts allowed?}
-    G3 -- No --> P1[PARK in candidates/<br/>blocker: key or host]
     G3 -- Yes --> G4{G4 Tests<br/>own test suite passes?}
-    G4 -- "Fails (real bugs)" --> R1
-    G4 -- "Only doc / layout checks fail" --> G5
-    G4 -- Passes --> G5{G5 Integration<br/>name clash? writes our files?<br/>needs skills we don't have?}
-    G5 -- "Writes trader/ or journal/" --> R1
+    G4 -- "Passes<br/>(or only doc checks fail)" --> G5{G5 Integration<br/>name clash? writes our files?<br/>needs skills we don't have?}
     G5 -- Clean --> NEW{Does an installed skill<br/>already do this?}
+    NEW -- No --> G6{G6b Value<br/>changes a real decision?<br/>better avg R, not just win rate}
     NEW -- Yes --> H2H{G6a Head-to-head<br/>beats the incumbent<br/>on the same data?}
-    H2H -- No --> R2[SKIP<br/>not better, only different]
-    H2H -- Yes --> G7
-    NEW -- No --> G6{G6b Value<br/>changes a real decision?<br/>backtest: better avg R, not just win rate}
-    G6 -- No --> R2
     G6 -- Yes --> G7{G7 Frozen test<br/>does it change how v1<br/>picks, enters or exits?}
-    G7 -- Yes --> P2[PARK in candidates/<br/>own test after March 1]
-    G7 -- No --> DC{DOUBLE CHECK<br/>full end-to-end playbook dry run<br/>+ every test suite together<br/>+ fresh second review}
-    DC -- "Anything breaks" --> R3[Back out the change,<br/>fix or reject]
-    R3 --> A
-    DC -- "All clear" --> GO[PROCEED<br/>install outside trading hours<br/>update SKILLS index, commit, push]
+    H2H -- Yes --> G7
+    G7 -- No --> DC{DOUBLE CHECK<br/>end-to-end playbook dry run<br/>+ all test suites together<br/>+ fresh second review}
+    DC -- "All clear" --> GO[PROCEED<br/>install outside trading hours<br/>update index, commit, push]
     GO --> MON{Monthly review:<br/>did it help?}
-    MON -- No --> RB[Remove it<br/>and log why] --> A
     MON -- Yes --> KEEP([Keep])
+
+    G2 -- "Places orders" --> OT[Order track:<br/>read every trading line<br/>+ owner approves] --> G3
+    G1 -- No --> R1[REJECT<br/>log the reason]
+    G2 -- "Bypass / hidden calls" --> R1b[REJECT<br/>log the reason]
+    G3 -- No --> P1[PARK in candidates/<br/>blocker: key or host]
+    G4 -- "Real failures" --> R4[REJECT<br/>log the reason]
+    G5 -- "Writes trader/ or journal/" --> R5[REJECT<br/>log the reason]
+    G6 -- No --> R6[SKIP<br/>no real value]
+    H2H -- No --> R7[SKIP<br/>not better, only different]
+    G7 -- Yes --> P2[PARK in candidates/<br/>own test after March 1]
+    DC -- "Anything breaks" --> R3[Back out, fix or reject<br/>&#8634; back to start]
+    MON -- No --> RB[Remove it, log why<br/>&#8634; back to start]
 
     classDef reject fill:#f8d7da,stroke:#b02a37,color:#58151c
     classDef park fill:#fff3cd,stroke:#997404,color:#332701
     classDef go fill:#d1e7dd,stroke:#146c43,color:#051b11
-    class R1,R2,R3,RB reject
+    class R1,R1b,R4,R5,R6,R7,R3,RB reject
     class P1,P2 park
     class GO,KEEP go
 ```
