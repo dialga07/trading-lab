@@ -1,0 +1,2 @@
+date,status,notes
+2026-11-30,traded 3,"late manual run from the setup session at 10:37-10:45 ET: the 10:17 routine could not clone the private repo (repo not attached to the routine). Scan cut at 10:15. Macro check: no releases (Equibles). Breaker OK. 83 hits; 12 skipped (7 IEX spread, 1 R:R after run-up, 1 up >8%, 1 duplicate company GOOG/GOOGL); preflight double check GO on all 3."

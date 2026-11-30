@@ -1,0 +1,41 @@
+{
+  "cash": 59178.53,
+  "positions": [
+    {
+      "ticker": "CRWV",
+      "shares": 179.0,
+      "lots": [
+        {
+          "id": "CRWV-1",
+          "date": "2026-11-30",
+          "shares": 179.0,
+          "cost": 8368.25
+        }
+      ]
+    },
+    {
+      "ticker": "IREN",
+      "shares": 510.0,
+      "lots": [
+        {
+          "id": "IREN-1",
+          "date": "2026-11-30",
+          "shares": 510.0,
+          "cost": 7456.2
+        }
+      ]
+    },
+    {
+      "ticker": "NFLX",
+      "shares": 411.0,
+      "lots": [
+        {
+          "id": "NFLX-1",
+          "date": "2026-11-30",
+          "shares": 411.0,
+          "cost": 24997.02
+        }
+      ]
+    }
+  ]
+}

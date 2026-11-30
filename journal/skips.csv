@@ -1,0 +1,13 @@
+date,symbol,reason
+2026-11-30,SPCX,spread 0.73% > 0.15% (Alpaca IEX quote)
+2026-11-30,TSM,spread 3.1% > 0.15% (Alpaca IEX quote)
+2026-11-30,GOOGL,reward:risk 0.61 < 1.5 at 286.97 (late run; price ran)
+2026-11-30,GOOG,same company as GOOGL (duplicate exposure)
+2026-11-30,NBIS,spread 4.7% > 0.15% (Alpaca IEX quote)
+2026-11-30,DELL,spread 2.0% > 0.15% (Alpaca IEX quote)
+2026-11-30,ORCL,spread 0.35% > 0.15% (Alpaca IEX quote)
+2026-11-30,GEV,spread 4.1% > 0.15% (Alpaca IEX quote)
+2026-11-30,SMMT,up 81% from previous close > 8%
+2026-11-30,ASML,spread 0.30% > 0.15% (Alpaca IEX quote)
+2026-11-30,LRCX,spread 2.4% > 0.15% (Alpaca IEX quote)
+2026-11-30,CAT,spread 2.2% > 0.15% (Alpaca IEX quote)
