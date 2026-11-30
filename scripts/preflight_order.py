@@ -39,6 +39,30 @@ def ny_now(text):
         load(".claude/skills/trader-scanner/scan.py", "scan").to_eastern(datetime.datetime.now(datetime.timezone.utc))
 
 
+def company_key(name):
+    """'Alphabet Inc. - Class C Capital Stock' -> 'alphabet'."""
+    import re
+    n = name.split(" - ")[0].lower()
+    n = re.sub(r"\b(new )?(class [a-z]\b.*|common stock.*|capital stock.*|ordinary shares.*|"
+               r"american depositary.*|common shares.*)", "", n)
+    n = re.sub(r"[^a-z0-9 ]", " ", n)
+    words = [w for w in n.split() if w not in ("inc", "incorporated", "corp", "corporation", "co",
+                                                 "company", "ltd", "plc", "the", "holdings", "group", "sa", "nv", "ag")]
+    return " ".join(words)
+
+
+def company_names(path):
+    out = {}
+    try:
+        for line in open(path, encoding="utf-8"):
+            if "|" in line:
+                sym, name = line.rstrip("\n").split("|", 1)
+                out[sym.strip().upper()] = company_key(name)
+    except OSError:
+        pass
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--index", type=int, default=1)
@@ -135,6 +159,19 @@ def main():
         fails.append("D6 %s was already traded today: no re-entry" % sym)
     else:
         notes.append("D6 %d of %d trades today, %s not traded yet" % (len(rows), max_trades, sym))
+
+    # D8 one share class per company per day (GOOG/GOOGL, BRK.A/BRK.B)
+    names = company_names(os.path.join(d, "trader/universe.txt"))
+    mine_co = names.get(sym)
+    not_same = {frozenset(p) for p in (("FBNC", "FBP"), ("GHC", "GHM"), ("MRBK", "MRDN"), ("TTC", "TORO"), ("OWL", "OBDC"), ("IBCP", "INDB"))}  # same name, different companies
+    def same_company(a, b):
+        return (a != b and mine_co and names.get(a) == names.get(b) and a[:1] == b[:1]
+                and frozenset((a, b)) not in not_same)
+    twins = [r.get("symbol", "").upper() for r in rows if same_company(sym, r.get("symbol", "").upper())]
+    if twins:
+        fails.append("D8 same company as %s, already traded today (one share class per company)" % ", ".join(twins))
+    else:
+        notes.append("D8 no other share class of this company traded today")
 
     # D7 circuit breaker
     g = load("scripts/guard.py", "guard")

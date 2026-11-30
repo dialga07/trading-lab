@@ -1,0 +1,22 @@
+# Rule changes
+
+Every rule change restarts the trade count (RULES.md).
+
+## v2 (counted from 2026-12-01), decided by the owner on 2026-11-30
+
+- **Removed: the spread filter** (skip if the bid/ask spread > 0.15%). Alpaca's free
+  quotes come from one exchange (IEX), so the "spread" was mostly bad data: on
+  2026-11-30 it rejected 7 of 12 candidates, including TSM, ORCL and DELL. Every
+  candidate is already a top-traded stock, and the pre-order double check re-tests
+  the live price.
+- **Added: one share class per company per day** (GOOG/GOOGL, BRK.A/BRK.B).
+- **Added: the pre-order double check** (`scripts/preflight_order.py`) as a
+  required step before every entry.
+- Process (not a rule change): the earnings filter now uses the Equibles earnings
+  brief plus Alpaca headlines that name results, not news.py's broad tags (which
+  tagged an NFLX ad-forecast article as "earnings").
+
+## v1 (2026-11-30 only)
+
+3 trades (CRWV, IREN, NFLX), all closed at the 15:48 flatten, +$610 / +1.19R.
+Late manual run from the setup session: the 10:17 routine had no repo access.

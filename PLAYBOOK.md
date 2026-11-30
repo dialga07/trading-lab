@@ -26,13 +26,23 @@ Do every step even on a quiet day, and always end by committing and pushing.
    above its opening-range high" means no breakouts, not an error: log
    `no setups` and finish normally.
 5. For each candidate in order, until 3 trades are placed or the list runs out:
-   1. Filters (RULES.md step 3): `python3 $S/trader-news/news.py --tickers SYM --hours 24`,
-      earnings via `GetEarningsBrief` or the earnings calendar (fallback when
-      Equibles isn't attached: an `earnings` tag in `news.py`, or Alpaca
-      `get_news` for SYM in the last 24h mentioning results or earnings),
-      `get_stock_latest_quote` for the spread, and `get_stock_snapshot` for the
-      % move from the previous close. Log each skip with its reason in
-      `journal/skips.csv` (`date,symbol,reason`).
+   1. Filters (RULES.md step 3):
+      - **News:** `python3 $S/trader-news/news.py --tickers SYM --hours 24`. Skip on
+        a halt, a stock offering, bankruptcy or a restatement. (Debt or loans are
+        not an offering.)
+      - **Earnings:** skip if SYM reported since yesterday's close or reports
+        today. Check both: `GetEarningsBrief` (Equibles, limit 1), where a call
+        dated today or yesterday counts; and Alpaca `get_news` for SYM since
+        yesterday 16:00 ET, where a headline about its own results, EPS,
+        revenue, quarterly report or earnings date counts. Opinion pieces and
+        forecasts mentioning "earnings" don't. news.py's `earnings` tag alone is
+        not enough.
+      - **Move:** `get_stock_snapshot`. Skip if up more than 8% from the
+        previous close.
+      - **Same company:** `preflight_order.py` checks this in step 7 (D8). You
+        can skip an obvious second share class early.
+      - There's no spread filter in v2 (see CHANGELOG.md).
+      Log each skip with its reason in `journal/skips.csv` (`date,symbol,reason`).
    2. `python3 $S/trader-entry/entry.py check SYM --write`. It must say
       triggered. Cross-check the trigger price against Alpaca's
       `get_stock_bars` (5Min, today). If they differ by more than 0.3%, skip it
@@ -44,10 +54,16 @@ Do every step even on a quiet day, and always end by committing and pushing.
       `trader/prices.json`), then `python3 $S/trader-budget/size.py --write`.
    6. `python3 $S/trader-risk/check.py`. BLOCK = log the skip, next candidate.
    7. `python3 $S/trader-broker/ticket.py show`, then record the standing yes
-      (`ticket.py approve --index 1 --reply "yes - standing paper authorization from the account owner"`),
-      then `place_stock_order` with exactly the ticket's JSON. Then
-      `ticket.py result --index 1 --status placed --broker-id ID` (and the fill
-      once `get_order_by_id` shows it).
+      (`ticket.py approve --index 1 --reply "yes - standing paper authorization from the account owner"`).
+      **Double check:** get the ask from Alpaca `get_stock_latest_quote` SYM and run
+      `python3 scripts/preflight_order.py --index 1 --price ASK`. Only on **GO**,
+      and after `get_account_info` shows paper, `get_clock` is_open and
+      `get_open_position` SYM shows no position, call `place_stock_order` with
+      exactly the ticket's JSON (`client_order_id` `tl-YYYYMMDD-SYM-1`). On
+      **NO-GO**, log the first STOP line in `journal/skips.csv` and go to the
+      next candidate. Then `ticket.py result --index 1 --status placed
+      --broker-id ID --filled-qty Q --filled-price P` once `get_order_by_id`
+      shows the fill.
    8. Append the open trade to `journal/trades.csv`, leaving the exit
       columns empty.
 6. Log the day in `journal/days.csv` (`traded N` / `no setups`), then run

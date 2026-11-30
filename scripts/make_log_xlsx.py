@@ -15,7 +15,11 @@ from openpyxl.utils import get_column_letter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 R_USD, SLIP = 500.0, 0.03
-V2_START = "2026-12-01"   # rule version 2 (RULES.md); earlier trades are v1
+import json as _json
+try:
+    V2_START = _json.load(open(os.path.join(ROOT, "trader", "config.json"))).get("count_from") or "2026-12-01"
+except (OSError, ValueError):
+    V2_START = "2026-12-01"   # rule version 2 (RULES.md); earlier trades are v1
 
 GREEN, RED, BLUE, GOLD, GREY, PURPLE = "00B050", "FF5050", "8EA9DB", "FFC000", "808080", "7030A0"
 LIGHT_GREEN, LIGHT_RED, LIGHT_GOLD = "A9D08E", "F4B084", "FFE699"

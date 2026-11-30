@@ -7,7 +7,7 @@ Prints one line and exits 0 for OK, or 1 for HALT (no new entries):
 R = dollar P&L / $500, the same measure as scripts/stats.py.
 Exits (stops, targets, the 15:50 flatten) are never blocked.
 """
-import csv, datetime, os, sys
+import csv, json, datetime, os, sys
 
 R_USD, WEEK_LIMIT, DD_LIMIT = 500.0, 4.0, 15.0
 PATH = os.path.join(os.path.dirname(__file__), "..", "journal", "trades.csv")
@@ -17,15 +17,21 @@ def main():
     path = sys.argv[1] if len(sys.argv) > 1 else PATH
     today = datetime.date.fromisoformat(sys.argv[2]) if len(sys.argv) > 2 else datetime.date.today()
     monday = today - datetime.timedelta(days=today.weekday())
+    since = None
+    try:
+        since = json.load(open(os.path.join(os.path.dirname(__file__), "..", "trader", "config.json"))).get("count_from")
+    except (OSError, ValueError):
+        pass
     week = eq = peak = dd = 0.0
     with open(path, newline="") as f:
         for r in csv.DictReader(f):
             if not (r.get("exit") or "").strip():
                 continue
             pnl = float(r["qty"]) * (float(r["exit"]) - float(r["entry"])) / R_USD
-            eq += pnl
-            peak = max(peak, eq)
-            dd = max(dd, peak - eq)
+            if not since or r["date"] >= since:   # drawdown: current rules version only
+                eq += pnl
+                peak = max(peak, eq)
+                dd = max(dd, peak - eq)
             if datetime.date.fromisoformat(r["date"]) >= monday:
                 week += pnl
     if dd >= DD_LIMIT:

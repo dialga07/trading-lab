@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Pass/fail report for the frozen v1 test. Reads journal/trades.csv."""
-import csv, math, os, sys
+import csv, json, math, os, sys
 from collections import defaultdict
 
 SLIP = 0.03
@@ -8,15 +8,32 @@ R_USD = 500.0
 PATH = os.path.join(os.path.dirname(__file__), "..", "journal", "trades.csv")
 
 
+def count_from():
+    """First date of the current rules version (trader/config.json). Earlier trades
+    stay in the journal but don't count toward pass/fail."""
+    try:
+        cfg = json.load(open(os.path.join(os.path.dirname(__file__), "..", "trader", "config.json")))
+        return cfg.get("count_from"), cfg.get("rules_version", "v?")
+    except (OSError, ValueError):
+        return None, "v?"
+
+
 def main():
     path = sys.argv[1] if len(sys.argv) > 1 else PATH
-    rows = []
+    since, ver = count_from()
+    if os.path.abspath(path) != os.path.abspath(PATH):
+        since, ver = None, "file"          # a backtest or other file: count everything
+    rows, earlier = [], 0
     with open(path, newline="") as f:
         for r in csv.DictReader(f):
-            if (r.get("r_multiple") or "").strip():
+            if (r.get("exit") or "").strip():
+                if since and r["date"] < since:
+                    earlier += 1
+                    continue
                 rows.append(r)
     n = len(rows)
-    print("v1 closed trades: %d  (%s)" % (n, os.path.relpath(path)))
+    print("%s closed trades: %d  (%s)%s" % (ver, n, os.path.relpath(path),
+          "; %d earlier-version trades not counted" % earlier if earlier else ""))
     if n == 0:
         print("No closed trades yet.")
         return 0

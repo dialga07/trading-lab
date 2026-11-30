@@ -5,7 +5,8 @@ only job is to answer: does this strategy have an edge after costs, or not?
 Changing any rule below restarts the trade count at zero (log it in
 `CHANGELOG.md` with the date).
 
-Version: **v1**, started 2026-11-30.
+Version: **v2**, counted from **2026-12-01**. (v1 ran on 2026-11-30 only: 3 trades,
+kept in the journal but not counted. See `CHANGELOG.md`.)
 
 ## Authorization
 
@@ -29,7 +30,8 @@ Version: **v1**, started 2026-11-30.
    - `news.py` tags a halt, an offering, bankruptcy or a restatement in the last
      24h
    - it's already up more than 8% from yesterday's close
-   - the Alpaca quote spread is more than 0.15% of the price
+   - **same company:** another share class of the same company was already
+     traded today (GOOG/GOOGL, BRK.A/BRK.B). Checked by `preflight_order.py` D8.
 4. **Entry:** market bracket order at the scan time (one scheduled run, about
    10:17 ET). Take up to **3** trades a day, in rank order.
 5. **Stop:** the opening-range midpoint (`exit.py` default). **Target:** 2R.
@@ -45,8 +47,14 @@ Version: **v1**, started 2026-11-30.
 10. **Days off:** no new entries on FOMC decision days or CPI/NFP release days.
    Check `GetEconomicCalendar`, and log the day as "skipped - macro".
 
+11. **Double check before every entry:** `scripts/preflight_order.py`
+    re-verifies every rule against a fresh Alpaca price right before the order
+    goes out (risk PASS, approval, bracket shape, stop/target/loss/R:R at the
+    fresh price, time window, no re-entry, same company, circuit breaker).
+    NO-GO = skip. It can only skip trades.
+
 The Time Machine runs for each trade, but **only as a log**. It is not a
-filter in v1.
+filter.
 
 ## Pass / fail (decided before trade 1)
 
