@@ -85,15 +85,31 @@ def main():
                 halted = True
     except OSError:
         pass
+    # Not-a-gamble check on the win rate itself: the Wilson 95% lower bound of the true
+    # win rate must beat the break-even win rate implied by this strategy's own payoff
+    # (average loss / (average win + average loss)); 35% if there's no data yet.
+    p_hat = wins / n
+    z = 1.96
+    wil_lo = ((p_hat + z * z / (2 * n) - z * math.sqrt(p_hat * (1 - p_hat) / n + z * z / (4 * n * n)))
+              / (1 + z * z / n))
+    win_rs = [x for x in rs if x > 0]
+    loss_rs = [-x for x in rs if x <= 0]
+    if win_rs and loss_rs:
+        avg_w, avg_l = sum(win_rs) / len(win_rs), sum(loss_rs) / len(loss_rs)
+        breakeven = avg_l / (avg_w + avg_l)
+    else:
+        breakeven = 0.35
     gate = [
-        ("win rate >= 60%", n > 0 and wins / n >= 0.60, "%.1f%%" % (100.0 * wins / n)),
+        ("win rate >= 51%", p_hat >= 0.51, "%.1f%%" % (100.0 * p_hat)),
+        ("win rate not luck (95%% low > break-even %.0f%%)" % (100 * breakeven), wil_lo > breakeven,
+         "%.1f%%" % (100 * wil_lo)),
         ("average R > +0.30", mean > 0.30, "%+.3f" % mean),
         ("95% low > 0", n > 1 and lo > 0, "%+.3f" % lo if n > 1 else "-"),
         ("drawdown < 15R, never halted", dd < 15 and not halted, "%.2fR%s" % (dd, ", HALTED" if halted else "")),
     ]
     print("GO-LIVE GATE (decision Sat Feb 20 2027, trades through Fri Feb 19):")
     for name, ok, now in gate:
-        print("  %-32s %-10s %s" % (name, now, "PASS" if ok else "not yet / FAIL"))
+        print("  %-46s %-10s %s" % (name, now, "PASS" if ok else "not yet / FAIL"))
     print("GO-LIVE: %s" % ("PASS - eligible, owner decides" if all(ok for _, ok, _ in gate) else "NOT READY - keep paper trading"))
     print("VERDICT: %s" % ("PASS - eligible for small live test" if all(ok for _, ok in tests)
                            else "NOT READY - do not go live"))

@@ -110,13 +110,14 @@ They can only:
 
 ## Go-live gate: decision Saturday Feb 20, 2027, go-live Monday Feb 22, 2027
 
-Decided by the owner on 2026-11-30. The review uses every v2 trade closed
+Decided by the owner on 2026-11-30 (win-rate bar set to 51%, with a statistical not-luck check, the same day). The review uses every v2 trade closed
 through **Fri Feb 19, 2027** (about 55 trading days). Real money starts on
 **Mon Feb 22** only if **all** of these hold:
 
 | Gate | Pass if |
 | --- | --- |
-| Win rate (owner's bar) | **at least 60%** of v2 trades closed green |
+| Win rate (owner's bar) | **at least 51%** of v2 trades closed green (more wins than losses) |
+| Win rate is not luck | the 95% lower bound of the true win rate (Wilson) is **above the break-even win rate** implied by the strategy's own payoff (average loss / (average win + average loss)); a lucky streak fails this |
 | It made money | average R after slippage **> +0.30R** |
 | Not luck | the low end of the 95% confidence range **> 0** |
 | Capital protected | max drawdown **< 15R**, and the circuit breaker never halted the test for drawdown |
