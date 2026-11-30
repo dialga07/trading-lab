@@ -46,8 +46,11 @@ filter in v1.
 
 ## Pass / fail (decided before trade 1)
 
-Measured in R (one R = the planned risk), with **0.03R slippage** taken off
-every trade, because paper fills are too kind.
+Measured in R, where **one R = $500**, the planned risk per trade. A trade's
+result is its dollar P&L / $500, with **0.03R slippage** (scaled to the dollars
+it risked) taken off every trade, because paper fills are too kind.
+Price-based R overstates trades whose size the $25k order cap shrank, so it is
+not used (fixed 2026-11-30, before trade 1).
 
 | Test | Pass if |
 | --- | --- |

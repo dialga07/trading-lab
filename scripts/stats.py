@@ -4,21 +4,33 @@ import csv, math, os, sys
 from collections import defaultdict
 
 SLIP = 0.03
+R_USD = 500.0
 PATH = os.path.join(os.path.dirname(__file__), "..", "journal", "trades.csv")
 
 
 def main():
+    path = sys.argv[1] if len(sys.argv) > 1 else PATH
     rows = []
-    with open(PATH, newline="") as f:
+    with open(path, newline="") as f:
         for r in csv.DictReader(f):
             if (r.get("r_multiple") or "").strip():
                 rows.append(r)
     n = len(rows)
-    print("v1 closed trades: %d" % n)
+    print("v1 closed trades: %d  (%s)" % (n, os.path.relpath(path)))
     if n == 0:
         print("No closed trades yet.")
         return 0
-    rs = [float(r["r_multiple"]) - SLIP for r in rows]
+    # One R = the $500 planned risk (config max_loss_per_trade_usd). A trade's result
+    # is its dollar P&L / $500, minus 0.03R slippage scaled to the dollars it risked.
+    # (Price-based R overstates trades whose size the $25k order cap shrank.)
+    def dollar_r(r):
+        try:
+            qty, entry, ex = float(r["qty"]), float(r["entry"]), float(r["exit"])
+            risk_usd = float(r.get("risk_usd") or 0) or qty * (entry - float(r["stop"]))
+        except (KeyError, ValueError):
+            return float(r["r_multiple"]) - SLIP
+        return qty * (ex - entry) / R_USD - SLIP * risk_usd / R_USD
+    rs = [dollar_r(r) for r in rows]
     mean = sum(rs) / n
     sd = math.sqrt(sum((x - mean) ** 2 for x in rs) / (n - 1)) if n > 1 else float("nan")
     se = sd / math.sqrt(n) if n > 1 else float("nan")
@@ -33,7 +45,7 @@ def main():
         months[r["date"][:7]] += x
     wins = sum(1 for x in rs if x > 0)
     good_months = sum(1 for v in months.values() if v > 0)
-    print("win rate %.1f%%, mean R after %.2fR slippage %+.3f, 95%% CI [%+.3f, %+.3f]"
+    print("R = dollar P&L / $500. win rate %.1f%%, mean R after %.2fR slippage %+.3f, 95%% CI [%+.3f, %+.3f]"
           % (100.0 * wins / n, SLIP, mean, lo, hi))
     print("total %+.2fR, max drawdown %.2fR, months %d (%d profitable)"
           % (eq, dd, len(months), good_months))
