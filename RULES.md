@@ -38,7 +38,11 @@ Version: **v1**, started 2026-11-30.
    **15:50 ET** flatten (market sell).
 8. **Hard limits:** `trader-risk` must PASS. Daily loss budget $1,500. No
    entries after 15:30.
-9. **Days off:** no new entries on FOMC decision days or CPI/NFP release days.
+9. **Circuit breaker (capital protection):** before any new entry, run
+   `scripts/guard.py`. HALT means no new entries: after -4R in a week, stop
+   until next Monday. At a 15R drawdown, stop the test and tell the owner.
+   Exits are never blocked.
+10. **Days off:** no new entries on FOMC decision days or CPI/NFP release days.
    Check `GetEconomicCalendar`, and log the day as "skipped - macro".
 
 The Time Machine runs for each trade, but **only as a log**. It is not a

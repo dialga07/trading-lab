@@ -11,7 +11,10 @@ Do every step even on a quiet day, and always end by committing and pushing.
 2. Call `get_account_info`. Check it's the paper account and nothing is
    blocked. Call `get_all_positions`. If anything is left over from an earlier
    day, flatten it first (section B, steps 2-3) and note it.
-3. Macro check: `GetEconomicCalendar` (Equibles) for today. If it's an FOMC,
+3. Circuit breaker: `python3 scripts/guard.py`. If it prints HALT, log
+   `halted - <reason>` in `journal/days.csv`, commit, push and stop (leftover
+   positions are still flattened in step 2).
+3b. Macro check: `GetEconomicCalendar` (Equibles) for today. If it's an FOMC,
    CPI or NFP day, log `skipped - macro`, then commit and stop. If the Equibles
    tools aren't attached, use Alpaca `get_news` (symbols SPY, last 24h) and
    look for "FOMC", "Fed decision", "CPI" or "jobs report" scheduled for
