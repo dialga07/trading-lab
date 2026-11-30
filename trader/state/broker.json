@@ -125,6 +125,36 @@
       "qty": "411",
       "price": 60.82,
       "plain": "BUY 411 NFLX at 60.82"
+    },
+    {
+      "at": "2026-11-30T15:48:23-05:00",
+      "date": "2026-11-30",
+      "status": "filled",
+      "symbol": "CRWV",
+      "side": "sell",
+      "qty": "179",
+      "price": 47.219218,
+      "plain": "SELL 179 CRWV at 47.22"
+    },
+    {
+      "at": "2026-11-30T15:48:23-05:00",
+      "date": "2026-11-30",
+      "status": "filled",
+      "symbol": "IREN",
+      "side": "sell",
+      "qty": "510",
+      "price": 14.95,
+      "plain": "SELL 510 IREN at 14.95"
+    },
+    {
+      "at": "2026-11-30T15:48:23-05:00",
+      "date": "2026-11-30",
+      "status": "filled",
+      "symbol": "NFLX",
+      "side": "sell",
+      "qty": "411",
+      "price": 61.689611,
+      "plain": "SELL 411 NFLX at 61.69"
     }
   ]
 }

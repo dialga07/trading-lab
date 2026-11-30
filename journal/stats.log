@@ -1,0 +1,9 @@
+v1 closed trades: 3  (journal/trades.csv)
+R = dollar P&L / $500. win rate 100.0%, mean R after 0.03R slippage +0.396, 95% CI [+0.082, +0.711]
+total +1.19R, max drawdown 0.00R, months 1 (1 profitable)
+  sample (>=200 trades, >=3 months)          not yet / FAIL
+  edge (mean > +0.20R)                       PASS
+  confidence (CI low > 0)                    PASS
+  drawdown (< 15R)                           PASS
+  consistency (>= 2/3 months profitable)     PASS
+VERDICT: NOT READY - do not go live
