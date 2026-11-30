@@ -59,6 +59,19 @@ every trade, because paper fills are too kind.
 this strategy live.** Stop early if after 100 trades the upper edge of the 95%
 confidence interval is below +0.05R: there is no edge worth finding.
 
+## Review checkpoint: Monday, March 1, 2027
+
+The owner reviews the result on **Mon Mar 1, 2027**, using every trade closed
+through Fri Feb 26 (about 61 trading days). On that date:
+
+- **Go small live:** average R after slippage > +0.30R, AND the lower edge of
+  the 95% confidence interval > 0, AND drawdown < 15R.
+- **Keep paper trading:** the average is positive but those tests aren't met.
+  The edge may be real but isn't proven yet.
+- **Stop:** the average R after slippage is at or below 0.
+
+The review date doesn't change the strategy, so it doesn't reset the count.
+
 If it passes, the live plan is: 1/10 size ($50 risk a trade), a $500 monthly
 loss limit that stops trading, and a fresh comparison against these paper
 numbers after 100 live trades.
