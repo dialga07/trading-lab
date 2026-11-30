@@ -22,7 +22,9 @@ Do every step even on a quiet day, and always end by committing and pushing.
 4. Scan:
    `python3 $S/trader-scanner/scan.py orb` and
    `python3 $S/trader-scanner/scan.py orb --symbols SPY,QQQ,IWM,DIA,XLK,XLF,XLE,SMH --no-write --min-volume 0`.
-   Combine the hits, most traded first.
+   Combine the hits, most traded first. Exit code 1 with "No chart closed
+   above its opening-range high" means no breakouts, not an error: log
+   `no setups` and finish normally.
 5. For each candidate in order, until 3 trades are placed or the list runs out:
    1. Filters (RULES.md step 3): `python3 $S/trader-news/news.py --tickers SYM --hours 24`,
       earnings via `GetEarningsBrief` or the earnings calendar (fallback when

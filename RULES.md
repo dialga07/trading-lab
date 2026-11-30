@@ -83,15 +83,22 @@ They can only:
 
 ### Review tools (research only, never place orders)
 
-- **trade-performance-coach** (every progress check): turn the closed trades in
-  `journal/trades.csv` into its JSON input. Report process adherence: stops
-  honoured, flat by the close, no rule breaks.
+- **trade-performance-coach** (every progress check):
+  `python3 scripts/journal_to_coach.py /tmp/coach --month YYYY-MM`, then
+  `python3 .claude/skills/trade-performance-coach/scripts/review_trade_performance.py --input /tmp/coach/monthly.json --output-dir reviews/coach --markdown`.
+  It reports process adherence, risk discipline and losing streaks.
 - **residual-edge-analyzer** (March 1 only, needs 60+ daily observations): the
   strategy's daily returns against SPY's daily returns (from Alpaca bars). Is
   any edge just riding the market? A long-only breakout in a rising market can
   look good for that reason alone.
+  Build the input CSV from `journal/trades.csv` (daily sum of dollar P&L / $500)
+  and SPY's daily returns from Alpaca `get_stock_bars` (1Day). The input format
+  is in its `references/input-contract.md`.
 - **edge-strategy-reviewer**: only for drafting v2 ideas in `candidates/`,
   never for v1.
+- These review skills mention `trader-memory-core`, `signal-postmortem` and
+  `edge-strategy-designer`. Those skills are **not installed and not needed**;
+  the inputs come from `journal/` as above. Don't look for or install them.
 
 ## Review checkpoint: Monday, March 1, 2027
 
