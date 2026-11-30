@@ -12,14 +12,19 @@ Do every step even on a quiet day, and always end by committing and pushing.
    blocked. Call `get_all_positions`. If anything is left over from an earlier
    day, flatten it first (section B, steps 2-3) and note it.
 3. Macro check: `GetEconomicCalendar` (Equibles) for today. If it's an FOMC,
-   CPI or NFP day, log `skipped - macro`, then commit and stop.
+   CPI or NFP day, log `skipped - macro`, then commit and stop. If the Equibles
+   tools aren't attached, use Alpaca `get_news` (symbols SPY, last 24h) and
+   look for "FOMC", "Fed decision", "CPI" or "jobs report" scheduled for
+   today. Note `macro check: fallback` in the day's row.
 4. Scan:
    `python3 $S/trader-scanner/scan.py orb` and
    `python3 $S/trader-scanner/scan.py orb --symbols SPY,QQQ,IWM,DIA,XLK,XLF,XLE,SMH --no-write --min-volume 0`.
    Combine the hits, most traded first.
 5. For each candidate in order, until 3 trades are placed or the list runs out:
    1. Filters (RULES.md step 3): `python3 $S/trader-news/news.py --tickers SYM --hours 24`,
-      earnings via `GetEarningsBrief` or the earnings calendar,
+      earnings via `GetEarningsBrief` or the earnings calendar (fallback when
+      Equibles isn't attached: an `earnings` tag in `news.py`, or Alpaca
+      `get_news` for SYM in the last 24h mentioning results or earnings),
       `get_stock_latest_quote` for the spread, and `get_stock_snapshot` for the
       % move from the previous close. Log each skip with its reason in
       `journal/skips.csv` (`date,symbol,reason`).
