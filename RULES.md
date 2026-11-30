@@ -72,6 +72,18 @@ They can only:
 - trigger the early stop, after 100+ trades with the upper edge of the 95%
   confidence range below +0.05R.
 
+### Review tools (research only, never place orders)
+
+- **trade-performance-coach** (every progress check): turn the closed trades in
+  `journal/trades.csv` into its JSON input. Report process adherence: stops
+  honoured, flat by the close, no rule breaks.
+- **residual-edge-analyzer** (March 1 only, needs 60+ daily observations): the
+  strategy's daily returns against SPY's daily returns (from Alpaca bars). Is
+  any edge just riding the market? A long-only breakout in a rising market can
+  look good for that reason alone.
+- **edge-strategy-reviewer**: only for drafting v2 ideas in `candidates/`,
+  never for v1.
+
 ## Review checkpoint: Monday, March 1, 2027
 
 The owner reviews the result on **Mon Mar 1, 2027**, using every trade closed
@@ -82,6 +94,9 @@ through Fri Feb 26 (about 61 trading days). On that date:
 - **Keep paper trading:** the average is positive but those tests aren't met.
   The edge may be real but isn't proven yet.
 - **Stop:** the average R after slippage is at or below 0.
+- **Not real edge:** if residual-edge-analyzer finds the result is explained by
+  SPY's moves (residual edge not significant), say so. The verdict is then at
+  best "keep paper trading".
 
 The review date doesn't change the strategy, so it doesn't reset the count.
 
