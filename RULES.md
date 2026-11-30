@@ -1,0 +1,69 @@
+# Test rules (frozen)
+
+This is a test of ONE fixed strategy on the Alpaca **paper** account. Its
+only job is to answer: does this strategy have an edge after costs, or not?
+Changing any rule below restarts the trade count at zero (log it in
+`CHANGELOG.md` with the date).
+
+Version: **v1**, started 2026-11-30.
+
+## Authorization
+
+- The account owner gave standing permission (2026-11-29) for Claude to place
+  **paper** orders on Alpaca without a per-order yes. Use this reply (no numbers in it, or the parser rejects it). When `ticket.py` asks for
+  a reply, record: `yes - standing paper authorization from the account owner`.
+- **Never** place orders on Robinhood or any live account. Never move money.
+- If `get_account_info` ever does not look like the paper account, stop and
+  place nothing.
+
+## The strategy
+
+1. **Universe:** US common stocks from `trader/universe.txt` ($5+), plus the ETFs
+   SPY, QQQ, IWM, DIA, XLK, XLF, XLE, SMH.
+2. **Setup:** 15-minute opening-range breakout (`scan.py orb`), long only.
+3. **Selection:** the breakout hits, most traded first (price x volume). Skip a
+   name if any of these is true:
+   - it reports earnings today or reported since yesterday's close
+   - `news.py` tags a halt, an offering, bankruptcy or a restatement in the last
+     24h
+   - it's already up more than 8% from yesterday's close
+   - the Alpaca quote spread is more than 0.15% of the price
+4. **Entry:** market bracket order at the scan time (one scheduled run, about
+   10:17 ET). Take up to **3** trades a day, in rank order.
+5. **Stop:** the opening-range midpoint (`exit.py` default). **Target:** 2R.
+6. **Size:** `size.py`, risking at most **$500** per trade (0.5% of $100k).
+7. **Exit:** whichever comes first: the bracket's stop, its target, or the
+   **15:50 ET** flatten (market sell).
+8. **Hard limits:** `trader-risk` must PASS. Daily loss budget $1,500. No
+   entries after 15:30.
+9. **Days off:** no new entries on FOMC decision days or CPI/NFP release days.
+   Check `GetEconomicCalendar`, and log the day as "skipped - macro".
+
+The Time Machine runs for each trade, but **only as a log**. It is not a
+filter in v1.
+
+## Pass / fail (decided before trade 1)
+
+Measured in R (one R = the planned risk), with **0.03R slippage** taken off
+every trade, because paper fills are too kind.
+
+| Test | Pass if |
+| --- | --- |
+| Sample | 200 or more closed trades AND 3 or more calendar months |
+| Edge | average R after slippage > +0.20R |
+| Confidence | the lower edge of the 95% confidence interval for average R is above 0 |
+| Drawdown | worst peak-to-trough is smaller than 15R |
+| Consistency | profitable in at least 2 of every 3 months |
+
+`python3 scripts/stats.py` prints all five. **FAIL on any test = do not take
+this strategy live.** Stop early if after 100 trades the upper edge of the 95%
+confidence interval is below +0.05R: there is no edge worth finding.
+
+If it passes, the live plan is: 1/10 size ($50 risk a trade), a $500 monthly
+loss limit that stops trading, and a fresh comparison against these paper
+numbers after 100 live trades.
+
+## Phase 2 (not started)
+
+Options and other strategies get their own frozen rules and their own count,
+after v1 has an answer. They never mix into this count.

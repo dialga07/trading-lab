@@ -1,0 +1,65 @@
+# Playbook for scheduled sessions
+
+Read `RULES.md` first. Follow it exactly; never improvise a trade. Work from
+the repo root. The skills are in `.claude/skills/` (`S=.claude/skills`).
+Do every step even on a quiet day, and always end by committing and pushing.
+
+## A. Morning run (about 10:17 ET, weekdays)
+
+1. Get the Alpaca `get_clock`. If the market is closed today, log a row in
+   `journal/days.csv` (`date,status,notes` -> `closed`), then commit and stop.
+2. Call `get_account_info`. Check it's the paper account and nothing is
+   blocked. Call `get_all_positions`. If anything is left over from an earlier
+   day, flatten it first (section B, steps 2-3) and note it.
+3. Macro check: `GetEconomicCalendar` (Equibles) for today. If it's an FOMC,
+   CPI or NFP day, log `skipped - macro`, then commit and stop.
+4. Scan:
+   `python3 $S/trader-scanner/scan.py orb` and
+   `python3 $S/trader-scanner/scan.py orb --symbols SPY,QQQ,IWM,DIA,XLK,XLF,XLE,SMH --no-write --min-volume 0`.
+   Combine the hits, most traded first.
+5. For each candidate in order, until 3 trades are placed or the list runs out:
+   1. Filters (RULES.md step 3): `python3 $S/trader-news/news.py --tickers SYM --hours 24`,
+      earnings via `GetEarningsBrief` or the earnings calendar,
+      `get_stock_latest_quote` for the spread, and `get_stock_snapshot` for the
+      % move from the previous close. Log each skip with its reason in
+      `journal/skips.csv` (`date,symbol,reason`).
+   2. `python3 $S/trader-entry/entry.py check SYM --write`. It must say
+      triggered. Cross-check the trigger price against Alpaca's
+      `get_stock_bars` (5Min, today). If they differ by more than 0.3%, skip it
+      as `data mismatch`.
+   3. `python3 $S/trader-exit/exit.py plan --write`.
+   4. `python3 $S/trader-timemachine/timemachine.py run --until 15:50 --write`
+      (log only).
+   5. `python3 $S/trader-alerts/alerts.py quote SYM --write` (refreshes
+      `trader/prices.json`), then `python3 $S/trader-budget/size.py --write`.
+   6. `python3 $S/trader-risk/check.py`. BLOCK = log the skip, next candidate.
+   7. `python3 $S/trader-broker/ticket.py show`, then record the standing yes
+      (`ticket.py approve --index 1 --reply "yes - standing paper authorization from the account owner"`),
+      then `place_stock_order` with exactly the ticket's JSON. Then
+      `ticket.py result --index 1 --status placed --broker-id ID` (and the fill
+      once `get_order_by_id` shows it).
+   8. Append the open trade to `journal/trades.csv`, leaving the exit
+      columns empty.
+6. Log the day in `journal/days.csv` (`traded N` / `no setups`), then run
+   `git add -A && git commit -m "morning YYYY-MM-DD" && git push`.
+
+## B. Close run (about 15:47 ET, weekdays)
+
+1. If the market is closed today, stop.
+2. `get_all_positions`. For each open position: `get_orders` (status open,
+   nested true), then `cancel_order_by_id` on its bracket legs.
+3. `ticket.py flatten --symbol SYM`, record the standing yes, then
+   `place_stock_order` (market sell), then `ticket.py result`.
+4. For every trade opened today, use `get_orders` (closed, today) to find how
+   it ended: `stop`, `target` or `flatten`. Fill in exit_time, exit,
+   exit_reason and r_multiple = (exit - entry) / (entry - stop) in
+   `journal/trades.csv`.
+5. `python3 scripts/stats.py >> journal/stats.log`.
+6. `git add -A && git commit -m "close YYYY-MM-DD" && git push`.
+
+## Never
+
+- Never trade Robinhood, options, shorts or margin under v1.
+- Never change `RULES.md` or `trader/config.json` from a scheduled run.
+- Never place an order that `trader-risk` did not PASS.
+- Never re-enter a symbol that already stopped out today.
