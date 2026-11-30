@@ -136,6 +136,47 @@ reading the Feb 20 review. Going live means:
 - the Robinhood order path is built and dry-run tested with order previews
   (review_equity_order) before Feb 22
 
+## Live plumbing tests (real money, Robinhood, owner-started)
+
+Decided by the owner on 2026-11-30. These test the **real-money order path**
+(Robinhood orders, app approvals, real fills, broker-held stops), not the
+strategy's edge, which is the v2 paper test's job. They're kept out of the v2
+count and the go-live gate.
+
+**How a test week starts.** Only when the owner writes **"live test today"** in
+a conversation with Claude. Claude then writes `live/authorization.json` with:
+- `start`: that day
+- `end`: the Friday of that week, or 4 trading days later if it starts on a
+  Friday. **The authority expires at the end of `end`. A new week needs a new
+  "live test today".**
+- `account_number`: the Robinhood account the owner names. Claude never picks
+  one, and it must be an agent-allowed account.
+- `max_capital_usd`: 50, and `owner_phrase`: the exact words, with the date
+
+Within that window Claude may trade without asking again in chat, inside these
+limits. Every order still needs the owner's tap in the Robinhood app.
+
+| Limit | Setting |
+| --- | --- |
+| Money in use | at most **$50** at any time |
+| Trades | at most **1 new trade per day**, at most **5 per test week** |
+| Risk | at most **$1 per trade** (2% of $50) |
+| Shares | **whole shares only**. Every position gets a broker-held stop + target (Robinhood OCO, GTC, so the stop survives overnight if a sale isn't approved) |
+| Strategy | the same v2 rules as paper: scan, filters, risk check, double check |
+| Exit | stop or target at the broker, or a market sale at 15:50 ET (cancel the OCO first) |
+| Never | fractional positions without a stop, options, margin, shorts, more than $50 |
+| Record | `journal/live-tests.csv`, labelled "plumbing test" |
+
+**Stop conditions** (stop trading and tell the owner; a new "live test today" is
+needed to restart):
+- any order-path error, a rejected order, or a sale that isn't approved by 15:55
+- real losses over **$5 in total** for the week
+- `live/authorization.json` missing, expired, or naming a different account
+
+**Before the first test week:** run preview-only orders (`review_equity_order`)
+for the buy, the OCO and the sale, which place nothing, to confirm the account
+and the order rules.
+
 ## Review checkpoint: Monday, March 1, 2027
 
 The owner reviews the result on **Mon Mar 1, 2027**, using every trade closed
