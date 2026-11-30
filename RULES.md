@@ -108,6 +108,33 @@ They can only:
   `edge-strategy-designer`. Those skills are **not installed and not needed**;
   the inputs come from `journal/` as above. Don't look for or install them.
 
+## Go-live gate: decision Saturday Feb 20, 2027, go-live Monday Feb 22, 2027
+
+Decided by the owner on 2026-11-30. The review uses every v2 trade closed
+through **Fri Feb 19, 2027** (about 55 trading days). Real money starts on
+**Mon Feb 22** only if **all** of these hold:
+
+| Gate | Pass if |
+| --- | --- |
+| Win rate (owner's bar) | **at least 60%** of v2 trades closed green |
+| It made money | average R after slippage **> +0.30R** |
+| Not luck | the low end of the 95% confidence range **> 0** |
+| Capital protected | max drawdown **< 15R**, and the circuit breaker never halted the test for drawdown |
+
+`python3 scripts/stats.py` prints these as "GO-LIVE GATE". If any fails, the
+answer is "keep paper trading", and nothing goes live.
+
+Even on a pass, nothing goes live without the owner's explicit "go" after
+reading the Feb 20 review. Going live means:
+- real money starts at about 1/10 of the test's size: about **$50 risk per
+  trade**, or 0.5% of the funded amount, whichever is smaller
+- a **$500 monthly loss limit**: hitting it stops live trading for the month
+  and triggers a review
+- whole shares only, so every position has a broker-held stop and target
+- on Robinhood, every order also needs the owner's approval in the Robinhood app
+- the Robinhood order path is built and dry-run tested with order previews
+  (review_equity_order) before Feb 22
+
 ## Review checkpoint: Monday, March 1, 2027
 
 The owner reviews the result on **Mon Mar 1, 2027**, using every trade closed

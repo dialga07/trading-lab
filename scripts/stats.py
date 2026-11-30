@@ -77,6 +77,24 @@ def main():
         print("  %-42s %s" % (name, "PASS" if ok else "not yet / FAIL"))
     if n >= 100 and hi < 0.05:
         print("EARLY STOP: the CI's upper edge is under +0.05R after 100+ trades. No edge worth finding.")
+    halted = False
+    try:
+        for d in csv.DictReader(open(os.path.join(os.path.dirname(__file__), "..", "journal", "days.csv"), newline="")):
+            if (not since or d.get("date", "") >= since) and "drawdown" in (d.get("status", "") + d.get("notes", "")).lower() \
+                    and "halt" in (d.get("status", "") + d.get("notes", "")).lower():
+                halted = True
+    except OSError:
+        pass
+    gate = [
+        ("win rate >= 60%", n > 0 and wins / n >= 0.60, "%.1f%%" % (100.0 * wins / n)),
+        ("average R > +0.30", mean > 0.30, "%+.3f" % mean),
+        ("95% low > 0", n > 1 and lo > 0, "%+.3f" % lo if n > 1 else "-"),
+        ("drawdown < 15R, never halted", dd < 15 and not halted, "%.2fR%s" % (dd, ", HALTED" if halted else "")),
+    ]
+    print("GO-LIVE GATE (decision Sat Feb 20 2027, trades through Fri Feb 19):")
+    for name, ok, now in gate:
+        print("  %-32s %-10s %s" % (name, now, "PASS" if ok else "not yet / FAIL"))
+    print("GO-LIVE: %s" % ("PASS - eligible, owner decides" if all(ok for _, ok, _ in gate) else "NOT READY - keep paper trading"))
     print("VERDICT: %s" % ("PASS - eligible for small live test" if all(ok for _, ok in tests)
                            else "NOT READY - do not go live"))
     return 0
