@@ -40,6 +40,7 @@ N_RANGE = 3                      # 15-minute range = three 5-minute bars
 SCAN_AT = datetime.time(10, 15)
 FLAT_AT = datetime.time(15, 50)
 MAX_TRADES, MAX_GAP_PCT, MIN_RR, TARGET_R = 3, 8.0, 1.5, 2.0
+STOP_MODE = "mid"
 COLS = ["date", "symbol", "setup", "entry_time", "entry", "stop", "target", "qty", "risk_usd",
         "exit_time", "exit", "exit_reason", "r_multiple", "notes"]
 
@@ -151,7 +152,10 @@ def simulate_day(day, data, prev_close):
             skips.append((sym, "no 10:15 bar"))
             continue
         fill = after[0]["o"]
-        stop = int(((h["or_high"] + h["or_low"]) / 2) * 100) / 100.0
+        if STOP_MODE == "low":
+            stop = int(h["or_low"] * 100) / 100.0
+        else:
+            stop = int(((h["or_high"] + h["or_low"]) / 2) * 100) / 100.0
         trig = h["price"]
         target = round(trig + TARGET_R * (trig - stop), 2)
         pc = prev_close.get(sym, {}).get(day)
@@ -204,7 +208,12 @@ def main():
     ap.add_argument("--min-price", type=float, default=5.0)
     ap.add_argument("--min-avg-volume", type=float, default=1_000_000)
     ap.add_argument("--pause", type=float, default=0.3)
+    ap.add_argument("--target-r", type=float, default=2.0, help="target in R from the trigger (v1: 2)")
+    ap.add_argument("--stop", choices=["mid", "low"], default="mid", help="opening-range midpoint (v1) or low")
+    ap.add_argument("--min-rr", type=float, default=1.5, help="reward:risk floor from the fill (v1: 1.5)")
     a = ap.parse_args()
+    global TARGET_R, STOP_MODE, MIN_RR
+    TARGET_R, STOP_MODE, MIN_RR = a.target_r, a.stop, a.min_rr
 
     syms_path = os.path.join(a.cache, "liquid.txt")
     if os.path.exists(syms_path):
