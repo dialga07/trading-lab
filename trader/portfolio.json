@@ -1,39 +1,27 @@
 {
-  "cash": 25893.27,
+  "cash": 51313.02,
   "positions": [
     {
-      "ticker": "AVGO",
-      "shares": 74.0,
+      "ticker": "JPM",
+      "shares": 76.0,
       "lots": [
         {
-          "id": "AVGO-1",
+          "id": "JPM-1",
           "date": "2026-12-01",
-          "shares": 74.0,
-          "cost": 24903.62
+          "shares": 76.0,
+          "cost": 24749.4
         }
       ]
     },
     {
-      "ticker": "INTC",
-      "shares": 411.0,
+      "ticker": "SN",
+      "shares": 104.0,
       "lots": [
         {
-          "id": "INTC-1",
+          "id": "SN-1",
           "date": "2026-12-01",
-          "shares": 411.0,
-          "cost": 24902.49
-        }
-      ]
-    },
-    {
-      "ticker": "XLK",
-      "shares": 152.0,
-      "lots": [
-        {
-          "id": "XLK-1",
-          "date": "2026-12-01",
-          "shares": 152.0,
-          "cost": 24910.32
+          "shares": 104.0,
+          "cost": 24874.72
         }
       ]
     }
