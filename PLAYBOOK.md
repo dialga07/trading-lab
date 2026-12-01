@@ -72,6 +72,20 @@ Do every step even on a quiet day, and always end by committing and pushing.
 9. Log the day in `journal/days.csv` (`traded N` / `no setups`), then run
    `git add -A && git commit -m "morning YYYY-MM-DD" && git push`.
 
+## A2. Intraday run (10:52, 11:52, 12:52, 13:52, 14:52 ET, weekdays)
+
+Same as section A with these differences. CUT = this hour's :50 (e.g. 11:50),
+SINCE = the previous run's cut (9:50 for the 10:52 run, else the previous :50).
+- Skip A step 3c (swing buys happen in the morning run only).
+- Step 4: `scan.py orb --at CUT` (both scans, ETF hits to `trader/etf_hits.json`).
+- Step 5: `screen_candidates.py ... --cash CASH --cutoff CUT --since SINCE --write`.
+- Steps 6-8 as written; stocks already traded today are refused by preflight D6.
+- Journal rows use setup `orb-late` (from `trader/screen.json`), so stats can
+  compare them with the 9:50 entries.
+- Step 9: log `intraday HH:MM traded N` (or `no setups`) in `journal/days.csv`,
+  commit `intraday YYYY-MM-DD HH:MM` and push (`git pull --rebase` first if the
+  push is rejected).
+
 ## B. Close run (about 15:47 ET, weekdays)
 
 1. If the market is closed today, stop.

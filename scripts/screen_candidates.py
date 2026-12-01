@@ -2,7 +2,8 @@
 """Screen every breakout candidate in one pass (PLAYBOOK step A5).
 
     python3 scripts/screen_candidates.py --hits trader/watchlist.json [--hits trader/etf_hits.json] \
-        --cash CASH [--cutoff 09:50] [--now "YYYY-MM-DD HH:MM"] [--write]
+        --cash CASH [--cutoff 09:50] [--since HH:MM] [--now "YYYY-MM-DD HH:MM"] [--write]
+Intraday runs (RULES step 4): --cutoff = this run's HH:50, --since = the previous run's cutoff.
 
 For each hit, most traded first (dollar volume 9:30 to the cutoff), it applies the
 v2 rules with the skills' own functions, so the result is exactly what running each
@@ -111,6 +112,7 @@ def main():
     ap.add_argument("--hits", action="append", required=True)
     ap.add_argument("--cash", type=float, required=True, help="paper account cash now (get_account_info)")
     ap.add_argument("--cutoff", default="09:50", help="latest breakout bar close, New York (RULES step 4)")
+    ap.add_argument("--since", help="intraday runs: only breakouts whose first close came after this (the previous run's cutoff)")
     ap.add_argument("--now", help='New York time "YYYY-MM-DD HH:MM" (tests)')
     ap.add_argument("--offline", help="folder of saved 5-minute charts (tests)")
     ap.add_argument("--no-news", action="store_true", help="skip the news check (tests)")
@@ -163,6 +165,8 @@ def main():
         trig, rng = res.get("trigger") or {}, res.get("opening_range") or {}
         if res.get("status") != "triggered" or not trig.get("close_time") or trig["close_time"] > a.cutoff:
             skips.append((sym, "no breakout close by %s (%s)" % (a.cutoff, res.get("status")))); continue
+        if a.since and trig["close_time"] <= a.since:
+            skips.append((sym, "breakout at %s was screened by an earlier run" % trig["close_time"])); continue
         try:
             p = exitp.compute(trig["price"], "or_mid", None, "r", exitp.D("2"), rng["high"], rng["low"])
         except Exception as e:
@@ -170,7 +174,7 @@ def main():
         stop, target, last = float(p["stop"]), float(p["target"]), c["last"]
         if last and not (stop < last < target and (target - last) / (last - stop) >= min_rr):
             skips.append((sym, "at %.2f the plan no longer works (stop %.2f, target %.2f, reward:risk under %.1f)" % (last, stop, target, min_rr))); continue
-        c["plan"] = {"symbol": sym, "side": "buy", "date": today.isoformat(), "setup": "orb",
+        c["plan"] = {"symbol": sym, "side": "buy", "date": today.isoformat(), "setup": "orb" if a.cutoff <= "09:50" else "orb-late",
                      "entry": float(p["entry"]), "stop": stop, "target": target,
                      "entry_time": trig.get("time", ""), "flat_by": cfg.get("flat_by"),
                      "stop_label": p["stop_label"], "target_label": p["target_label"]}

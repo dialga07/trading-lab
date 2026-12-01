@@ -61,3 +61,11 @@ Late manual run from the setup session: the 10:17 routine had no repo access.
 - trader-risk runs once for all orders; approve/quote/preflight/place stay per order.
   Earnings (Equibles + Alpaca) and the Alpaca bar cross-check run on GO orders only.
   The Time Machine is log-only, after placement.
+
+## 2026-12-01: orders all through the trading day (owner's request)
+- New intraday runs every hour at :52, 10:52-14:52 ET (PLAYBOOK A2), on top of
+  the 9:52 morning run. Each takes only breakouts that first closed above the
+  opening range since the previous run (`screen_candidates.py --since`), tagged
+  setup `orb-late`. Entry window unchanged: 9:45-15:30; flatten 15:50.
+- Caveat on record: the 60-day ORB backtest found the 9:50 cut best and later
+  cuts weaker. The `orb-late` tag lets the monthly checks split them out.

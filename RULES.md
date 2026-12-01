@@ -32,9 +32,13 @@ kept in the journal but not counted. See `CHANGELOG.md`.)
    - it's already up more than 8% from yesterday's close
    - **same company:** another share class of the same company was already
      traded today (GOOG/GOOGL, BRK.A/BRK.B). Checked by `preflight_order.py` D8.
-4. **Entry:** market bracket order at the scan time (one scheduled run, about
-   9:52 ET, scan cut at **9:50**: breakouts whose first close above the range
-   came on the 9:45 bar). Take **every** candidate that passes, in rank order
+4. **Entry:** market bracket order at the scan time. Orders are allowed all
+   through the entry window (9:45-15:30 ET), from scheduled runs: the morning run
+   (9:52 ET, scan cut at **9:50**, setup `orb`) and intraday runs every hour at
+   :52 from 10:52 to 14:52 (scan cut at that hour's :50, setup `orb-late`; owner's
+   request 2026-12-01). An intraday run takes only breakouts whose first close
+   above the range came after the previous run's cut (`--since`), so nothing
+   already passed over is chased. Take **every** candidate that passes, in rank order
    (no daily limit of any kind since 2026-12-02: no trade count, no order count,
    no daily risk budget; only cash, the $25k order cap and the cash buffer limit it).
 5. **Stop:** the opening-range midpoint (`exit.py` default). **Target:** 2R.
