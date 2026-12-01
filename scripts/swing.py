@@ -12,6 +12,7 @@ Rules (same as backtest/swing_backtest.py, 2 years, stocks + ETFs):
           20-day average dollar volume >= $20M
   stop    entry - 2 x ATR(14) (a GTC stop order at the broker)
   trail   sell when a close is below (highest close since entry - 2.5 x ATR)
+  skip    daily range (ATR) under 0.5% of the price: pinned stocks, e.g. pending buyouts
   size    risk $500 a trade, at most $10,000 a position, swing total <= $40,000
 Daily bars from Yahoo (free, can lag). Read-only: it never places orders.
 """
@@ -60,6 +61,9 @@ def signal(b):
     last = b[-1]
     hi20 = max(c[-21:-1]); ma50 = sum(c[-50:]) / 50
     av_v = sum(v[-21:-1]) / 20; av_dv = sum(c[j] * v[j] for j in range(len(b) - 21, len(b) - 1)) / 20
+    a = atr14(b)
+    if a is None or a / last["c"] < 0.005:   # pinned stocks (pending buyouts) don't trend
+        return None
     if last["c"] < 5 or av_dv < 20e6 or last["c"] <= ma50 or last["c"] <= hi20 or av_v <= 0 or v[-1] < 1.5 * av_v:
         return None
     return {"close": round(last["c"], 4), "hi20": round(hi20, 4), "ma50": round(ma50, 4), "atr": round(atr14(b), 4),
@@ -70,22 +74,42 @@ def cmd_scan(a):
     ok, spy, ma = market_ok()
     print("Market: SPY %.2f vs 50-day %.2f -> %s" % (spy, ma, "new swing entries ALLOWED" if ok else "NO new swing entries"))
     syms = [l.split("|")[0] for l in open(os.path.join(ROOT, "trader", "universe.txt")) if "|" in l]
-    syms = [s for s in syms if s.replace(".", "").isalpha()] + ETFS
+    syms = [s for s in syms if s.replace(".", "").isalpha()]
+    if ok:  # fast pre-filter: 1 month of daily closes, 20 symbols a request
+        liquid = []
+        for k in range(0, len(syms), scan.SPARK_MAX):
+            try:
+                res = scan.parse_spark(scan.yahoo_get(scan.spark_path(syms[k:k + scan.SPARK_MAX], "1mo", "1d")))
+            except Exception:
+                continue
+            for sym, ser in res.items():
+                cl = [x for x in ser["c"] if x]; vo = [x for x in (ser.get("v") or []) if x]
+                avg_v = (sum(vo) / len(vo)) if vo else ((ser.get("meta") or {}).get("regularMarketVolume") or 0)
+                if cl and cl[-1] >= 5 and cl[-1] * avg_v >= 20e6:
+                    liquid.append(sym)
+            time.sleep(0.2)
+        print("Liquid pre-filter: %d of %d stocks" % (len(liquid), len(syms)))
+        if len(liquid) < 200:
+            raise SystemExit("Liquid pre-filter found only %d stocks: Yahoo data looks wrong, no signals written." % len(liquid))
+        syms = liquid
+    syms = syms + ETFS
     hits, failed = [], 0
     if ok:
-        for i, s in enumerate(sorted(set(syms))):
+        from concurrent.futures import ThreadPoolExecutor
+        def one(s):
             try:
                 sig = signal(bars(s))
             except Exception:
-                failed += 1; continue
-            if sig:
-                sig.update(symbol=s, kind="etf" if s in ETFS else "stock"); hits.append(sig)
-            time.sleep(0.12)
-            if (i + 1) % 500 == 0:
-                print("  %d of %d" % (i + 1, len(syms)), file=sys.stderr)
+                return s, None, True
+            return s, sig, False
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            for s, sig, bad in pool.map(one, sorted(set(syms))):
+                failed += bad
+                if sig:
+                    sig.update(symbol=s, kind="etf" if s in ETFS else "stock"); hits.append(sig)
         hits.sort(key=lambda x: -x["dollar_volume"])
     doc = {"date": datetime.date.today().isoformat(), "market_ok": ok, "spy": spy, "spy_ma50": round(ma, 2),
-           "scanned": len(set(syms)) if ok else 0, "failed": failed, "signals": hits}
+           "scanned": len(set(syms)) if ok else 0, "etfs": len(ETFS), "failed": failed, "signals": hits}
     for h in hits[:15]:
         print("  %-6s %-5s close %8.2f > 20d high %8.2f  vol %.1fx  ATR %.2f" % (h["symbol"], h["kind"], h["close"], h["hi20"], h["vol_x"], h["atr"]))
     print("%d signals%s" % (len(hits), (" (%d charts failed)" % failed) if failed else ""))

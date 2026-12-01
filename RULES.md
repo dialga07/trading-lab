@@ -83,7 +83,8 @@ names flatters it, so expect worse.
    dollar volume) plus 45 unleveraged ETFs (listed in `scripts/swing.py`).
 3. **Signal (on the day's close, scanned in the close run):** close above the
    prior 20-day high close, volume at least 1.5x its 20-day average, close above
-   its own 50-day average. Most traded first.
+   its own 50-day average, and ATR(14) at least 0.5% of the price (skips stocks
+   pinned by a pending buyout). Most traded first.
 4. **Entry:** market buy in the next morning run, before the day-trade scan.
 5. **Stop:** fill price - 2 x ATR(14), placed at Alpaca as a GTC stop order.
 6. **Trailing exit:** sell in the close run when the price is below
