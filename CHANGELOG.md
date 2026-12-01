@@ -4,6 +4,13 @@ Every rule change restarts the trade count (RULES.md).
 
 ## v2 (counted from 2026-12-01), decided by the owner on 2026-11-30
 
+- **No fixed trades-per-day limit from 2026-12-02** (owner, 2026-12-01: more data
+  for the pilot). Was 3. Daily risk budget raised from $1,500 to $5,000 (10R) so the
+  change takes effect; cash and the $25k order cap still limit it. The count isn't
+  restarted: candidates are still taken in the same rank order, so the first 3 each
+  day are exactly what the old rule took, and the extra ones are lower-ranked trades
+  under the same rules. Today's 3 trades (Dec 1) count.
+
 - **Scan time 9:50, run at 9:52 ET** (was 10:15 / 10:17), decided 2026-12-01 before
   v2's first trade, so the v2 count is unaffected. Backtest (59 sessions): 9:50 scan
   38.4% wins, -0.02R avg; 10:15 31.6%, -0.04R; 10:30 27.7%, -0.11R. Not a proven

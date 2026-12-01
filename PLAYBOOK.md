@@ -26,7 +26,8 @@ Do every step even on a quiet day, and always end by committing and pushing.
    Combine the hits, most traded first. Exit code 1 with "No chart closed
    above its opening-range high" means no breakouts, not an error: log
    `no setups` and finish normally.
-5. For each candidate in order, until 3 trades are placed or the list runs out:
+5. For each candidate in order, until the list runs out, trader-risk blocks for
+   cash or the daily budget, or 20 trades are placed:
    1. Filters (RULES.md step 3):
       - **News:** `python3 $S/trader-news/news.py --tickers SYM --hours 24`. Skip on
         a halt, a stock offering, bankruptcy or a restatement. (Debt or loans are
