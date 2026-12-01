@@ -32,55 +32,44 @@ Do every step even on a quiet day, and always end by committing and pushing.
    high_close=fill, stop_order_id). Stop when `size` answers NO.
 4. Scan:
    `python3 $S/trader-scanner/scan.py orb --at 09:50` and
-   `python3 $S/trader-scanner/scan.py orb --at 09:50 --symbols SPY,QQQ,IWM,DIA,XLK,XLF,XLE,SMH --no-write --min-volume 0`.
+   `python3 $S/trader-scanner/scan.py orb --at 09:50 --symbols SPY,QQQ,IWM,DIA,XLK,XLF,XLE,SMH --out trader/etf_hits.json --min-volume 0`.
    The cutoff is always 9:50 (RULES.md step 4), even if the run starts late.
-   Combine the hits, most traded first. Exit code 1 with "No chart closed
-   above its opening-range high" means no breakouts, not an error: log
-   `no setups` and finish normally.
-5. For each candidate in order, until the list runs out or trader-risk blocks for
-   cash (there is no daily trade or loss limit):
-   0. Skip any symbol with an open row in `journal/swing.csv` (rule 13).
-   1. Filters (RULES.md step 3):
-      - **News:** `python3 $S/trader-news/news.py --tickers SYM --hours 24`. Skip on
-        a halt, a stock offering, bankruptcy or a restatement. (Debt or loans are
-        not an offering.)
-      - **Earnings:** skip if SYM reported since yesterday's close or reports
-        today. Check both: `GetEarningsBrief` (Equibles, limit 1), where a call
-        dated today or yesterday counts; and Alpaca `get_news` for SYM since
-        yesterday 16:00 ET, where a headline about its own results, EPS,
-        revenue, quarterly report or earnings date counts. Opinion pieces and
-        forecasts mentioning "earnings" don't. news.py's `earnings` tag alone is
-        not enough.
-      - **Move:** `get_stock_snapshot`. Skip if up more than 8% from the
-        previous close.
-      - **Same company:** `preflight_order.py` checks this in step 7 (D8). You
-        can skip an obvious second share class early.
-      - There's no spread filter in v2 (see CHANGELOG.md).
-      Log each skip with its reason in `journal/skips.csv` (`date,symbol,reason`).
-   2. `python3 $S/trader-entry/entry.py check SYM --write`. It must say
-      triggered. Cross-check the trigger price against Alpaca's
-      `get_stock_bars` (5Min, today). If they differ by more than 0.3%, skip it
-      as `data mismatch`.
-   3. `python3 $S/trader-exit/exit.py plan --write`.
-   4. `python3 $S/trader-timemachine/timemachine.py run --until 15:50 --write`
-      (log only).
-   5. `python3 $S/trader-alerts/alerts.py quote SYM --write` (refreshes
-      `trader/prices.json`), then `python3 $S/trader-budget/size.py --write`.
-   6. `python3 $S/trader-risk/check.py`. BLOCK = log the skip, next candidate.
-   7. `python3 $S/trader-broker/ticket.py show`, then record the standing yes
-      (`ticket.py approve --index 1 --reply "yes - standing paper authorization from the account owner"`).
-      **Double check:** get the ask from Alpaca `get_stock_latest_quote` SYM and run
-      `python3 scripts/preflight_order.py --index 1 --price ASK`. Only on **GO**,
-      and after `get_account_info` shows paper, `get_clock` is_open and
-      `get_open_position` SYM shows no position, call `place_stock_order` with
-      exactly the ticket's JSON (`client_order_id` `tl-YYYYMMDD-SYM-1`). On
-      **NO-GO**, log the first STOP line in `journal/skips.csv` and go to the
-      next candidate. Then `ticket.py result --index 1 --status placed
-      --broker-id ID --filled-qty Q --filled-price P` once `get_order_by_id`
-      shows the fill.
-   8. Append the open trade to `journal/trades.csv`, leaving the exit
-      columns empty.
-6. Log the day in `journal/days.csv` (`traded N` / `no setups`), then run
+   Exit code 1 with "No chart closed above its opening-range high" means no
+   breakouts, not an error: log `no setups` and finish normally.
+5. **Batch screen** (one command for every candidate, about 30-60 s):
+   `python3 scripts/screen_candidates.py --hits trader/watchlist.json --hits trader/etf_hits.json --cash CASH --write`
+   with CASH = `cash` from `get_account_info`. Most traded first, it skips swing
+   holdings (rule 13), a second share class, up > 8%, halt/offering/bankruptcy/
+   restatement news and headlines that look like the stock's own earnings; then
+   runs trader-entry (triggered by 9:50), trader-exit (stop at the range
+   midpoint, 2R) and trader-budget (cash shrinking order by order) with the
+   skills' own code. It writes all GO orders, in rank order, to
+   `trader/orders.json`, the prices it sized at to `trader/prices.json`, the
+   plans to `trader/screen.json` and the skips to `journal/skips.csv`. No GO
+   orders = log `no setups` and finish.
+6. **Earnings and data check, GO orders only:** for each order, `GetEarningsBrief`
+   (Equibles, limit 1; a call dated today or yesterday counts) and Alpaca
+   `get_news` since yesterday 16:00 ET (a headline about its own results, EPS,
+   revenue or quarterly report counts; opinion pieces don't). Also one Alpaca
+   `get_stock_bars` (5Min, today) per order: if the 9:50 trigger bar differs
+   from `trader/screen.json` `trigger_price` by more than 0.3%, it's a `data
+   mismatch`. Note these orders' numbers: they are **not** placed (log the skip).
+7. `python3 $S/trader-risk/check.py` once: it gives every order a PASS or BLOCK.
+8. For each PASS order i, in order (skipping those noted in step 6):
+   `python3 $S/trader-broker/ticket.py show --index i`, record the standing yes
+   (`ticket.py approve --index i --reply "yes - standing paper authorization from the account owner"`).
+   **Double check:** get the ask from Alpaca `get_stock_latest_quote` SYM and run
+   `python3 scripts/preflight_order.py --index i --price ASK`. Only on **GO**,
+   and after `get_account_info` shows paper, `get_clock` is_open and
+   `get_open_position` SYM shows no position, call `place_stock_order` with
+   exactly the ticket's JSON (`client_order_id` `tl-YYYYMMDD-SYM-1`). On
+   **NO-GO**, log the first STOP line in `journal/skips.csv` and go on. Then
+   `ticket.py result --index i --status placed --broker-id ID --filled-qty Q
+   --filled-price P` once `get_order_by_id` shows the fill, and append the open
+   trade to `journal/trades.csv` (exit columns empty).
+   Optional, log only: `python3 $S/trader-timemachine/timemachine.py run` for
+   a placed trade, after placement, never before.
+9. Log the day in `journal/days.csv` (`traded N` / `no setups`), then run
    `git add -A && git commit -m "morning YYYY-MM-DD" && git push`.
 
 ## B. Close run (about 15:47 ET, weekdays)
@@ -94,7 +83,7 @@ Do every step even on a quiet day, and always end by committing and pushing.
    **Never sell shares that belong to an open `journal/swing.csv` row.**
 3. **Shadow hold log** (RULES rule 12): before step 2's sales, for each open day
    trade note the 15:45 price; if it's up at least +1R and above the opening-range
-   high (from trader/plan.json for that symbol, or the scanner's range), append
+   high (`trader/screen.json` plans[SYM].or_high), append
    `date,symbol,entry,stop,target,px_1545,qualified` to `journal/hold_shadow.csv`.
    Also fill `next_close` on yesterday's qualified rows from `get_stock_snapshot`.
 4. For every day trade opened today, use `get_orders` (closed, today) to find how

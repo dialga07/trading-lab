@@ -2,3 +2,5 @@ trader/state/*.tmp
 __pycache__/
 *.pyc
 dist/
+trader/state/news-ciks.json
+trader/state/news-screen-*.json

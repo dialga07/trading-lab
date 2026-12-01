@@ -48,3 +48,16 @@ Every rule change restarts the trade count (RULES.md).
 
 3 trades (CRWV, IREN, NFLX), all closed at the 15:48 flatten, +$610 / +1.19R.
 Late manual run from the setup session: the 10:17 routine had no repo access.
+
+## 2026-12-01: batch screener (no rule change)
+- `scripts/screen_candidates.py` replaces the per-candidate loop in PLAYBOOK A5.
+  It calls the skills' own functions (found with Graphify: trader-entry
+  `evaluate`, trader-exit `compute`, trader-budget `size_trade`/`bracket_order`),
+  so the orders match running each skill by hand (Oct 19 TSLA fixture: 68 shares,
+  stop 358.32, target 375.90, identical).
+- Order of work: chart-only rules first for every hit (no network after the
+  charts), then sizing in rank order, and news only for a candidate that gets an
+  order. 94 hits today: 155 s -> 10 s. SEC's ticker map is cached once.
+- trader-risk runs once for all orders; approve/quote/preflight/place stay per order.
+  Earnings (Equibles + Alpaca) and the Alpaca bar cross-check run on GO orders only.
+  The Time Machine is log-only, after placement.
