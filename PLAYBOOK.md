@@ -78,6 +78,11 @@ Same as section A with these differences. CUT = the last 5-minute bar close
 before the run (10:22 -> 10:20, 11:52 -> 11:50, 15:42 -> 15:40). SINCE = the
 previous run's CUT, i.e. 30 minutes earlier (9:50 for the 10:22 run, 10:20 for
 10:52, 15:20 for 15:42). Live runs (3 minutes later) use the same CUT and SINCE.
+- **First, sync with Alpaca:** for each of today's rows in `journal/trades.csv`
+  with no exit, check `get_orders` (closed, today, nested). If its bracket stop
+  or target filled, fill in the exit in the journal and record it with
+  `ticket.py fill`, so `trader/portfolio.json` cash matches `get_account_info`
+  before trader-risk runs (otherwise it blocks everything on stale cash).
 - Skip A step 3c (swing buys happen in the morning run only).
 - Step 4: `scan.py orb --at CUT` (both scans, ETF hits to `trader/etf_hits.json`).
 - Step 5: `screen_candidates.py ... --cash CASH --cutoff CUT --since SINCE --write`.
