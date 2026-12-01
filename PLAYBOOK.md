@@ -4,7 +4,7 @@ Read `RULES.md` first. Follow it exactly; never improvise a trade. Work from
 the repo root. The skills are in `.claude/skills/` (`S=.claude/skills`).
 Do every step even on a quiet day, and always end by committing and pushing.
 
-## A. Morning run (about 10:17 ET, weekdays)
+## A. Morning run (about 9:52 ET, weekdays)
 
 1. Get the Alpaca `get_clock`. If the market is closed today, log a row in
    `journal/days.csv` (`date,status,notes` -> `closed`), then commit and stop.
@@ -20,8 +20,9 @@ Do every step even on a quiet day, and always end by committing and pushing.
    look for "FOMC", "Fed decision", "CPI" or "jobs report" scheduled for
    today. Note `macro check: fallback` in the day's row.
 4. Scan:
-   `python3 $S/trader-scanner/scan.py orb` and
-   `python3 $S/trader-scanner/scan.py orb --symbols SPY,QQQ,IWM,DIA,XLK,XLF,XLE,SMH --no-write --min-volume 0`.
+   `python3 $S/trader-scanner/scan.py orb --at 09:50` and
+   `python3 $S/trader-scanner/scan.py orb --at 09:50 --symbols SPY,QQQ,IWM,DIA,XLK,XLF,XLE,SMH --no-write --min-volume 0`.
+   The cutoff is always 9:50 (RULES.md step 4), even if the run starts late.
    Combine the hits, most traded first. Exit code 1 with "No chart closed
    above its opening-range high" means no breakouts, not an error: log
    `no setups` and finish normally.

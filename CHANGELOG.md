@@ -4,6 +4,11 @@ Every rule change restarts the trade count (RULES.md).
 
 ## v2 (counted from 2026-12-01), decided by the owner on 2026-11-30
 
+- **Scan time 9:50, run at 9:52 ET** (was 10:15 / 10:17), decided 2026-12-01 before
+  v2's first trade, so the v2 count is unaffected. Backtest (59 sessions): 9:50 scan
+  38.4% wins, -0.02R avg; 10:15 31.6%, -0.04R; 10:30 27.7%, -0.11R. Not a proven
+  edge, just the better of the variants.
+
 - **Removed: the spread filter** (skip if the bid/ask spread > 0.15%). Alpaca's free
   quotes come from one exchange (IEX), so the "spread" was mostly bad data: on
   2026-11-30 it rejected 7 of 12 candidates, including TSM, ORCL and DELL. Every

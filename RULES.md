@@ -33,7 +33,8 @@ kept in the journal but not counted. See `CHANGELOG.md`.)
    - **same company:** another share class of the same company was already
      traded today (GOOG/GOOGL, BRK.A/BRK.B). Checked by `preflight_order.py` D8.
 4. **Entry:** market bracket order at the scan time (one scheduled run, about
-   10:17 ET). Take up to **3** trades a day, in rank order.
+   9:52 ET, scan cut at **9:50**: breakouts whose first close above the range
+   came on the 9:45 bar). Take up to **3** trades a day, in rank order.
 5. **Stop:** the opening-range midpoint (`exit.py` default). **Target:** 2R.
 6. **Size:** `size.py`, risking at most **$500** per trade (0.5% of $100k).
 7. **Exit:** whichever comes first: the bracket's stop, its target, or the

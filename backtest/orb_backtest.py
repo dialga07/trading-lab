@@ -211,9 +211,12 @@ def main():
     ap.add_argument("--target-r", type=float, default=2.0, help="target in R from the trigger (v1: 2)")
     ap.add_argument("--stop", choices=["mid", "low"], default="mid", help="opening-range midpoint (v1) or low")
     ap.add_argument("--min-rr", type=float, default=1.5, help="reward:risk floor from the fill (v1: 1.5)")
+    ap.add_argument("--scan-at", default="10:15", help="scan cutoff, New York time (v2: 10:15)")
     a = ap.parse_args()
     global TARGET_R, STOP_MODE, MIN_RR
     TARGET_R, STOP_MODE, MIN_RR = a.target_r, a.stop, a.min_rr
+    global SCAN_AT
+    hh, mm = a.scan_at.split(":"); SCAN_AT = datetime.time(int(hh), int(mm))
 
     syms_path = os.path.join(a.cache, "liquid.txt")
     if os.path.exists(syms_path):
