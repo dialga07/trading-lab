@@ -1,6 +1,6 @@
 {
   "date": "2026-12-01",
-  "now_new_york": "2026-12-01 10:01",
+  "now_new_york": "2026-12-01 11:34",
   "paper": true,
   "results": [
     {
@@ -18,27 +18,32 @@
       "max_loss": 165.68,
       "reward_risk": 2.0,
       "fingerprint": "4d1c3173b2bb7172",
-      "verdict": "PASS",
-      "reasons": [],
-      "warnings": [],
+      "verdict": "BLOCK",
+      "reasons": [
+        "cash: leaves $936.39 cash, under your 10% buffer of $10,066.66",
+        "position: XLK would be $49,898.56, 49.6% of the $100,666.64 account, over your 25% cap",
+        "duplicate: a buy XLK was already placed today"
+      ],
+      "warnings": [
+        "the XLK price in trader/prices.json is older than 15 minutes: not used"
+      ],
       "info": [
         "entry 164.19 (the plan's entry), stop 163.10, target 166.37: risk 1.09 a share",
-        "max loss $165.68 (limit $500), reward:risk 2.00 (min 1.5)",
-        "today before this: 2 of 3 trades, $613.38 of $1,500 daily loss"
+        "max loss $165.68 (limit $500), reward:risk 2.00 (min 1.5)"
       ]
     }
   ],
-  "pass": 1,
-  "block": 0,
+  "pass": 0,
+  "block": 1,
   "warnings": [],
-  "cash_after": 25846.71,
+  "cash_after": 25893.27,
   "today": {
-    "orders_placed": 2,
-    "entries_placed": 2,
-    "loss_at_risk": 613.38,
+    "orders_placed": 3,
+    "entries_placed": 3,
+    "loss_at_risk": 779.06,
     "day_trades_5d": null
   },
   "prices_as_of": "2026-12-01T15:01:45Z",
-  "checked_at": "2026-12-01T15:01:54Z",
+  "checked_at": "2026-12-01T16:34:54Z",
   "orders_file": "trader/orders.json"
 }

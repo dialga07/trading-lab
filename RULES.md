@@ -35,13 +35,14 @@ kept in the journal but not counted. See `CHANGELOG.md`.)
 4. **Entry:** market bracket order at the scan time (one scheduled run, about
    9:52 ET, scan cut at **9:50**: breakouts whose first close above the range
    came on the 9:45 bar). Take **every** candidate that passes, in rank order
-   (no fixed daily count since 2026-12-02; the cash buffer and the $25k order cap
-   usually stop it at about 4 to 7; a technical ceiling of 20).
+   (no daily limit of any kind since 2026-12-02: no trade count, no order count,
+   no daily risk budget; only cash, the $25k order cap and the cash buffer limit it).
 5. **Stop:** the opening-range midpoint (`exit.py` default). **Target:** 2R.
 6. **Size:** `size.py`, risking at most **$500** per trade (0.5% of $100k).
 7. **Exit:** whichever comes first: the bracket's stop, its target, or the
    **15:50 ET** flatten (market sell).
-8. **Hard limits:** `trader-risk` must PASS. Daily risk budget $5,000 (10R). No
+8. **Hard limits:** `trader-risk` must PASS (per trade: stop, $500 max loss,
+   reward:risk 1.5, order cap, cash, no margin). No daily trade or loss limit. No
    entries after 15:30.
 9. **Circuit breaker (capital protection):** before any new entry, run
    `scripts/guard.py`. HALT means no new entries: after -4R in a week, stop

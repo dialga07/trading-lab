@@ -152,13 +152,13 @@ def main():
     jp = os.path.join(d, "journal/trades.csv")
     if os.path.exists(jp):
         rows = [r for r in csv.DictReader(open(jp, newline="")) if r.get("date") == today]
-    max_trades = int(cfg.get("max_trades_per_day", 3))
-    if len(rows) >= max_trades:
+    max_trades = int(cfg.get("max_trades_per_day", 3) or 0)  # 0 = no daily limit
+    if max_trades and len(rows) >= max_trades:
         fails.append("D6 already %d trades today (max %d)" % (len(rows), max_trades))
     elif any(r.get("symbol", "").upper() == sym for r in rows):
         fails.append("D6 %s was already traded today: no re-entry" % sym)
     else:
-        notes.append("D6 %d of %d trades today, %s not traded yet" % (len(rows), max_trades, sym))
+        notes.append("D6 %d of %s trades today, %s not traded yet" % (len(rows), max_trades or "unlimited", sym))
 
     # D8 one share class per company per day (GOOG/GOOGL, BRK.A/BRK.B)
     names = company_names(os.path.join(d, "trader/universe.txt"))

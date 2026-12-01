@@ -4,6 +4,13 @@ Every rule change restarts the trade count (RULES.md).
 
 ## v2 (counted from 2026-12-01), decided by the owner on 2026-11-30
 
+- **No daily limits at all from 2026-12-02** (owner, 2026-12-01: "the sole purpose
+  of paper trading is finding if the strategy is working"). Removed the 20-trade
+  ceiling, the 60-orders-a-day limit and the $5,000 daily risk budget
+  (`max_trades_per_day`, `max_orders_per_day`, `max_daily_loss_usd` = 0, meaning
+  off). Per-trade limits, the cash rules and the weekly/drawdown circuit breaker
+  stay. Same reasoning as below: rank order is unchanged, so the count isn't restarted.
+
 - **No fixed trades-per-day limit from 2026-12-02** (owner, 2026-12-01: more data
   for the pilot). Was 3. Daily risk budget raised from $1,500 to $5,000 (10R) so the
   change takes effect; cash and the $25k order cap still limit it. The count isn't
