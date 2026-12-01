@@ -1,46 +1,45 @@
 {
   "date": "2026-12-01",
-  "now_new_york": "2026-12-01 14:27",
+  "now_new_york": "2026-12-01 14:58",
   "paper": true,
   "results": [
     {
       "index": 1,
-      "symbol": "SE",
+      "symbol": "NEE",
       "side": "buy",
       "kind": "entry",
-      "amount": "352 shares",
-      "value_usd": 24995.52,
-      "entry_ref": 71.01,
+      "amount": "293 shares",
+      "value_usd": 24995.83,
+      "entry_ref": 85.31,
       "entry_ref_from": "plan",
-      "stop": 70.26,
-      "target": 72.51,
-      "risk_per_share": 0.75,
-      "max_loss": 264.0,
+      "stop": 85.05,
+      "target": 85.83,
+      "risk_per_share": 0.26,
+      "max_loss": 76.18,
       "reward_risk": 2.0,
-      "fingerprint": "e214663e2288b047",
+      "fingerprint": "80fbe0037754cb74",
       "verdict": "PASS",
       "reasons": [],
       "warnings": [],
       "info": [
-        "entry 71.01 (the plan's entry), stop 70.26, target 72.51: risk 0.75 a share",
-        "max loss $264 (limit $500), reward:risk 2.00 (min 1.5)"
+        "entry 85.31 (the plan's entry), stop 85.05, target 85.83: risk 0.26 a share",
+        "max loss $76.18 (limit $500), reward:risk 2.00 (min 1.5)"
       ]
     }
   ],
   "pass": 1,
   "block": 0,
   "warnings": [
-    "no price for JPM: valued at its cost basis $24,749.40",
-    "no price for SN: valued at its cost basis $24,874.72"
+    "no price for SE: valued at its cost basis $24,977.92"
   ],
-  "cash_after": 26317.5,
+  "cash_after": 50683.45,
   "today": {
-    "orders_placed": 5,
-    "entries_placed": 5,
-    "loss_at_risk": 1072.34,
+    "orders_placed": 6,
+    "entries_placed": 6,
+    "loss_at_risk": 1336.34,
     "day_trades_5d": null
   },
-  "prices_as_of": "2026-12-01T19:27:12Z",
-  "checked_at": "2026-12-01T19:27:29Z",
+  "prices_as_of": "2026-12-01T19:58:08Z",
+  "checked_at": "2026-12-01T19:58:26Z",
   "orders_file": "trader/orders.json"
 }

@@ -503,6 +503,68 @@
       "qty": "352",
       "price": 70.96,
       "plain": "BUY 352 SE at 70.96"
+    },
+    {
+      "at": "2026-12-01T14:52:50-05:00",
+      "date": "2026-12-01",
+      "status": "filled",
+      "symbol": "JPM",
+      "side": "sell",
+      "qty": "76",
+      "price": 324.812895,
+      "plain": "SELL 76 JPM at 324.81"
+    },
+    {
+      "at": "2026-12-01T14:52:50-05:00",
+      "date": "2026-12-01",
+      "status": "filled",
+      "symbol": "SN",
+      "side": "sell",
+      "qty": "104",
+      "price": 237.1,
+      "plain": "SELL 104 SN at 237.10"
+    },
+    {
+      "at": "2026-12-01T14:58:32-05:00",
+      "date": "2026-12-01",
+      "index": 1,
+      "fingerprint": "80fbe0037754cb74",
+      "symbol": "NEE",
+      "side": "buy",
+      "qty": "293",
+      "kind": "entry",
+      "max_loss": 76.18,
+      "stop": 85.05,
+      "plain": "BUY 293 NEE, market, good for today / stop-loss 85.05 / take-profit 85.83 / max loss about $76.18 if the stop fills at 85.05 (it can fill worse in a fast market)",
+      "status": "approved",
+      "reply": "yes - standing paper authorization from the account owner",
+      "paper": true,
+      "broker": "alpaca"
+    },
+    {
+      "at": "2026-12-01T14:58:53-05:00",
+      "date": "2026-12-01",
+      "index": 1,
+      "fingerprint": "80fbe0037754cb74",
+      "symbol": "NEE",
+      "side": "buy",
+      "plain": "BUY 293 NEE, market, good for today / stop-loss 85.05 / take-profit 85.83 / max loss about $76.18 if the stop fills at 85.05 (it can fill worse in a fast market)",
+      "status": "placed",
+      "qty": "293",
+      "kind": "entry",
+      "max_loss": 76.18,
+      "stop": 85.05,
+      "broker_order_id": "712afb17-2530-4cb3-acd3-de02e3cce31a"
+    },
+    {
+      "at": "2026-12-01T14:58:53-05:00",
+      "date": "2026-12-01",
+      "status": "filled",
+      "symbol": "NEE",
+      "side": "buy",
+      "qty": "293",
+      "price": 85.32,
+      "plain": "BUY 293 NEE at 85.32"
     }
   ]
 }

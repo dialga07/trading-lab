@@ -1,30 +1,6 @@
 {
-  "cash": 26335.1,
+  "cash": 50680.52,
   "positions": [
-    {
-      "ticker": "JPM",
-      "shares": 76.0,
-      "lots": [
-        {
-          "id": "JPM-1",
-          "date": "2026-12-01",
-          "shares": 76.0,
-          "cost": 24749.4
-        }
-      ]
-    },
-    {
-      "ticker": "SN",
-      "shares": 104.0,
-      "lots": [
-        {
-          "id": "SN-1",
-          "date": "2026-12-01",
-          "shares": 104.0,
-          "cost": 24874.72
-        }
-      ]
-    },
     {
       "ticker": "SE",
       "shares": 352.0,
@@ -34,6 +10,18 @@
           "date": "2026-12-01",
           "shares": 352.0,
           "cost": 24977.92
+        }
+      ]
+    },
+    {
+      "ticker": "NEE",
+      "shares": 293.0,
+      "lots": [
+        {
+          "id": "NEE-1",
+          "date": "2026-12-01",
+          "shares": 293.0,
+          "cost": 24998.76
         }
       ]
     }
