@@ -45,8 +45,8 @@ kept in the journal but not counted. See `CHANGELOG.md`.)
    reward:risk 1.5, order cap, cash, no margin). No daily trade or loss limit. No
    entries after 15:30.
 9. **Circuit breaker (capital protection):** before any new entry, run
-   `scripts/guard.py`. HALT means no new entries: after -4R in a week, stop
-   until next Monday. At a 15R drawdown, stop the test and tell the owner.
+   `scripts/guard.py`. HALT means no new entries: after -8R in a week (was -4R
+   until 2026-12-01, scaled for the larger number of trades), stop until next Monday. At a 15R drawdown, stop the test and tell the owner.
    Exits are never blocked.
 10. **Days off:** no new entries on FOMC decision days or CPI/NFP release days.
    Check `GetEconomicCalendar`, and log the day as "skipped - macro".
@@ -59,6 +59,40 @@ kept in the journal but not counted. See `CHANGELOG.md`.)
 
 The Time Machine runs for each trade, but **only as a log**. It is not a
 filter.
+
+12. **Shadow hold log (no rule change):** at the close run, every day trade still
+    open at 3:45 PM that is up at least +1R and above its opening-range high is
+    logged in `journal/hold_shadow.csv` as a hold candidate. It is still sold at
+    3:50. The next close run fills in where it closed the next day, so the hold
+    idea gets live evidence without overnight risk (backtest said no: all 12 hold
+    variants were worse than selling).
+13. **Day trades never touch swing positions:** skip any symbol the S1 swing track
+    holds, and the 3:50 sale sells only today's day-trade shares.
+
+## S1 swing track (second paper track, started 2026-12-02)
+
+Separate from the v2 day-trading test: its own journal (`journal/swing.csv`),
+count, stats and circuit breaker. Tool: `scripts/swing.py`. Backtest (2 years,
+834 stocks + 45 ETFs, `backtest/swing_backtest.py`): breakout + trailing stop +
+market filter: 3,139 trades, 34.9% wins, +0.22R a trade, 95% range +0.12 to
++0.31R, positive in 2025 (+0.40R) and 2026 (+0.04R). Universe of today's liquid
+names flatters it, so expect worse.
+
+1. **Market filter:** new swing entries only when SPY closes above its 50-day average.
+2. **Universe:** US stocks in `trader/universe.txt` ($5+, $20M+ average daily
+   dollar volume) plus 45 unleveraged ETFs (listed in `scripts/swing.py`).
+3. **Signal (on the day's close, scanned in the close run):** close above the
+   prior 20-day high close, volume at least 1.5x its 20-day average, close above
+   its own 50-day average. Most traded first.
+4. **Entry:** market buy in the next morning run, before the day-trade scan.
+5. **Stop:** fill price - 2 x ATR(14), placed at Alpaca as a GTC stop order.
+6. **Trailing exit:** sell in the close run when the price is below
+   (highest close since entry - 2.5 x ATR(14)).
+7. **Size:** risk $500 a trade, at most $10,000 a position, swing positions at
+   most $40,000 in total. No new swing entry when there's no room.
+8. **Breaker:** `scripts/guard.py journal/swing.csv` before each swing entry
+   (-8R a week, 15R drawdown).
+9. **Review:** the same go-live gates as v2, on its own trades, at the Feb 20 review.
 
 ## Pass / fail (decided before trade 1)
 

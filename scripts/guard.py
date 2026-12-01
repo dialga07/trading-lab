@@ -2,14 +2,14 @@
 """Capital-protection circuit breaker. Run before any new entry.
 
 Prints one line and exits 0 for OK, or 1 for HALT (no new entries):
-  - this week (Mon-Fri, New York) is down 4R or more
+  - this week (Mon-Fri, New York) is down 8R or more (4R until 2026-12-01)
   - the test's peak-to-trough drawdown has reached 15R (the pass/fail limit)
 R = dollar P&L / $500, the same measure as scripts/stats.py.
 Exits (stops, targets, the 15:50 flatten) are never blocked.
 """
 import csv, json, datetime, os, sys
 
-R_USD, WEEK_LIMIT, DD_LIMIT = 500.0, 4.0, 15.0
+R_USD, WEEK_LIMIT, DD_LIMIT = 500.0, 8.0, 15.0
 PATH = os.path.join(os.path.dirname(__file__), "..", "journal", "trades.csv")
 
 
@@ -28,11 +28,11 @@ def main():
             if not (r.get("exit") or "").strip():
                 continue
             pnl = float(r["qty"]) * (float(r["exit"]) - float(r["entry"])) / R_USD
-            if not since or r["date"] >= since:   # drawdown: current rules version only
+            if not since or (r.get("date") or r.get("exit_date") or r.get("entry_date") or "") >= since:   # drawdown: current rules version only
                 eq += pnl
                 peak = max(peak, eq)
                 dd = max(dd, peak - eq)
-            if datetime.date.fromisoformat(r["date"]) >= monday:
+            if datetime.date.fromisoformat(r.get("exit_date") or r.get("date")) >= monday:
                 week += pnl
     if dd >= DD_LIMIT:
         print("HALT: drawdown %.1fR has reached the %.0fR limit. No new entries; tell the owner." % (dd, DD_LIMIT))

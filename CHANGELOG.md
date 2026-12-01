@@ -1,5 +1,14 @@
 # Rule changes
 
+## 2026-12-01 (owner delegated: "what you think is best")
+
+- **New S1 swing paper track from Dec 2** (RULES.md): breakout + trailing stop +
+  SPY 50-day filter, stocks + 45 ETFs, $500 risk, $40k cap. Separate count.
+- **Day-trade weekly breaker -4R -> -8R**, scaled to the uncapped trade count.
+- **Shadow hold log** for day trades (no rule change; overnight holds were worse
+  in all 12 backtest variants).
+- **Day trades skip swing holdings, and the 3:50 sale sells day-trade shares only.**
+
 Every rule change restarts the trade count (RULES.md).
 
 ## v2 (counted from 2026-12-01), decided by the owner on 2026-11-30

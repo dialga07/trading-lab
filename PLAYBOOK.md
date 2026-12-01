@@ -19,6 +19,17 @@ Do every step even on a quiet day, and always end by committing and pushing.
    tools aren't attached, use Alpaca `get_news` (symbols SPY, last 24h) and
    look for "FOMC", "Fed decision", "CPI" or "jobs report" scheduled for
    today. Note `macro check: fallback` in the day's row.
+3c. **S1 swing buys** (RULES.md "S1 swing track"). Skip unless
+   `trader/swing_signals.json` is dated the previous trading day and says
+   `market_ok: true`, and `python3 scripts/guard.py journal/swing.csv` is OK.
+   For each signal in order: skip a symbol already held; get the ask
+   (`get_stock_latest_quote`); `python3 scripts/swing.py size SYM --price ASK`;
+   on a JSON answer, `place_stock_order` market buy of `qty`
+   (client_order_id `sw-YYYYMMDD-SYM`, time_in_force day). Once filled,
+   `place_stock_order` sell `qty`, type `stop`, `stop_price` = fill - 2 x atr,
+   time_in_force `gtc` (client_order_id `sws-YYYYMMDD-SYM`). Append the row to
+   `journal/swing.csv` (entry_date, symbol, kind, qty, entry=fill, stop, atr,
+   high_close=fill, stop_order_id). Stop when `size` answers NO.
 4. Scan:
    `python3 $S/trader-scanner/scan.py orb --at 09:50` and
    `python3 $S/trader-scanner/scan.py orb --at 09:50 --symbols SPY,QQQ,IWM,DIA,XLK,XLF,XLE,SMH --no-write --min-volume 0`.
@@ -28,6 +39,7 @@ Do every step even on a quiet day, and always end by committing and pushing.
    `no setups` and finish normally.
 5. For each candidate in order, until the list runs out or trader-risk blocks for
    cash (there is no daily trade or loss limit):
+   0. Skip any symbol with an open row in `journal/swing.csv` (rule 13).
    1. Filters (RULES.md step 3):
       - **News:** `python3 $S/trader-news/news.py --tickers SYM --hours 24`. Skip on
         a halt, a stock offering, bankruptcy or a restatement. (Debt or loans are
@@ -74,16 +86,30 @@ Do every step even on a quiet day, and always end by committing and pushing.
 ## B. Close run (about 15:47 ET, weekdays)
 
 1. If the market is closed today, stop.
-2. `get_all_positions`. For each open position: `get_orders` (status open,
-   nested true), then `cancel_order_by_id` on its bracket legs.
-3. `ticket.py flatten --symbol SYM`, record the standing yes, then
-   `place_stock_order` (market sell), then `ticket.py result`.
-4. For every trade opened today, use `get_orders` (closed, today) to find how
-   it ended: `stop`, `target` or `flatten`. Fill in exit_time, exit,
-   exit_reason and r_multiple = (exit - entry) / (entry - stop) in
-   `journal/trades.csv`.
-5. `python3 scripts/stats.py >> journal/stats.log`.
-6. **Watch list (read-only, `trader/watch.json`).** For each symbol, never
+2. **Day trades only.** The positions to close are today's open rows in
+   `journal/trades.csv` (no exit yet). For each: `get_orders` (status open,
+   nested true) and `cancel_order_by_id` its bracket legs, then
+   `ticket.py flatten --symbol SYM --qty <that row's qty>`, record the standing
+   yes, `place_stock_order` (market sell of exactly that qty), `ticket.py result`.
+   **Never sell shares that belong to an open `journal/swing.csv` row.**
+3. **Shadow hold log** (RULES rule 12): before step 2's sales, for each open day
+   trade note the 15:45 price; if it's up at least +1R and above the opening-range
+   high (from trader/plan.json for that symbol, or the scanner's range), append
+   `date,symbol,entry,stop,target,px_1545,qualified` to `journal/hold_shadow.csv`.
+   Also fill `next_close` on yesterday's qualified rows from `get_stock_snapshot`.
+4. For every day trade opened today, use `get_orders` (closed, today) to find how
+   it ended: `stop`, `target` or `flatten`. Fill in exit_time, exit, exit_reason
+   and r_multiple = (exit - entry) / (entry - stop) in `journal/trades.csv`.
+5. **S1 swing exits.** `python3 scripts/swing.py trail --write`. For each SELL:
+   cancel its GTC stop order (`stop_order_id`), market sell its qty, and fill in
+   exit_date, exit, exit_reason `trail` and r_multiple in `journal/swing.csv`.
+   For an open row whose position is gone (its GTC stop filled), fill it in from
+   `get_orders` with exit_reason `stop`. Do this before 15:55.
+6. **S1 swing scan for tomorrow:** `python3 scripts/swing.py scan --write`
+   (takes a few minutes; fine after the close).
+7. `python3 scripts/stats.py >> journal/stats.log` and
+   `python3 scripts/stats.py journal/swing.csv >> journal/swing_stats.log`.
+8. **Watch list (read-only, `trader/watch.json`).** For each symbol, never
    trade it. Use `get_stock_snapshot` for today's close and % change, and
    `get_news` for that symbol since yesterday's close. Append
    `date,symbol,close,day_pct,headline` to `journal/watch.csv`. Never write
@@ -94,7 +120,7 @@ Do every step even on a quiet day, and always end by committing and pushing.
    **NEAR BUY ZONE** when the close is within `alert_near_pct` percent above it,
    and **IN BUY ZONE** at or below it, with the price and distance. These are
    alerts only: never place an order for a watched symbol.
-7. `git add -A && git commit -m "close YYYY-MM-DD" && git push`.
+9. `git add -A && git commit -m "close YYYY-MM-DD" && git push`.
 
 ## Never
 
