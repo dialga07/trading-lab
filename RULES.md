@@ -152,6 +152,15 @@ They can only:
   `edge-strategy-designer`. Those skills are **not installed and not needed**;
   the inputs come from `journal/` as above. Don't look for or install them.
 
+## How results are reported to the owner (owner, 2026-12-01)
+
+Every message, summary and review shows each trade's **% change** (exit / entry - 1)
+and its **dollar profit or loss**, plus day / month totals in dollars and the win
+rate in %. Do not show "R" to the owner. R stays internal only (the code and gates
+use it). The go-live gates in plain terms: win rate at least 51% (and not luck),
+**average profit above about $150 a trade after costs** (= +0.30R at $500 risk),
+and the **worst drop from a peak under $7,500** (= 15R).
+
 ## Go-live gate: decision Saturday Feb 20, 2027, go-live Monday Feb 22, 2027
 
 Decided by the owner on 2026-11-30: win-rate bar 51% with a statistical not-luck check, official go-live date Mon Feb 22, 2027. The review uses every v2 trade closed
