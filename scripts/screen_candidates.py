@@ -117,6 +117,7 @@ def main():
     ap.add_argument("--offline", help="folder of saved 5-minute charts (tests)")
     ap.add_argument("--no-news", action="store_true", help="skip the news check (tests)")
     ap.add_argument("--write", action="store_true")
+    ap.add_argument("--json", action="store_true", help="print the GO plans as JSON only (live tests: no files written)")
     a = ap.parse_args()
     global OFFLINE
     OFFLINE = a.offline
@@ -216,6 +217,10 @@ def main():
         if cash - buffer < float(cfg.get("min_order_usd") or 0) or len(orders) >= int(cfg.get("max_trades_per_day") or 20):
             break
 
+    if a.json:
+        print(json.dumps({"date": today.isoformat(), "cutoff": a.cutoff, "since": a.since,
+                          "plans": [plans[o["symbol"]] for o in orders], "skipped": len(skips)}, indent=1))
+        return 0
     news_note = "news skipped" if a.no_news else "news on %d in %.0fs" % (checked, time.time() - t1)
     print("Screened %d candidates in %.0fs (%s): %d GO, %d skipped." % (len(syms), time.time() - t0, news_note, len(orders), len(skips)))
     for i, o in enumerate(orders, 1):

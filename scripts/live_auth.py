@@ -31,9 +31,9 @@ def main():
     if float(a.get("max_capital_usd", 0)) > 50:
         print("NO: max_capital_usd above the $50 the rules allow.")
         return 1
-    print("YES: live test week %s to %s, account ...%s, max $%s, risk $%s/trade, %s trade/day."
+    print("YES: live test week %s to %s, account ...%s, max $%s in use, risk $%s/trade, no trade-count limit, week stop -$%s."
           % (start, end, str(a["account_number"])[-4:], a.get("max_capital_usd"),
-             a.get("max_risk_per_trade_usd"), a.get("max_trades_per_day")))
+             a.get("max_risk_per_trade_usd", 1), a.get("max_weekly_loss_usd", 5)))
     return 0
 
 

@@ -184,7 +184,9 @@ reading the Feb 20 review. Going live means:
 Decided by the owner on 2026-11-30. These test the **real-money order path**
 (Robinhood orders, app approvals, real fills, broker-held stops), not the
 strategy's edge, which is the v2 paper test's job. They're kept out of the v2
-count and the go-live gate.
+count and the go-live gate (tiny whole-share sizes make their R noisy), but each
+row records its R = $ P&L / $ risked, and the monthly checks compare live R with
+paper R on the same days to measure real-fill slippage.
 
 **How a test week starts.** Only when the owner writes **"live test today"** in
 a conversation with Claude. Claude then writes `live/authorization.json` with:
@@ -212,7 +214,7 @@ of every test week and report it.
 | Limit | Setting |
 | --- | --- |
 | Money in use | at most **$50** at any time |
-| Trades | at most **1 new trade per day**, at most **5 per test week** |
+| Trades | **no trade-count limit** (owner, 2026-12-01: gather as much data as possible). Runs hourly at :55 from 9:55 to 14:55 ET, same picks as the paper runs (`screen_candidates.py --json`). One position per symbol, no re-entry in a symbol the same day. The $50, $1 and -$5 limits below still cap everything |
 | Risk | at most **$1 per trade** (2% of $50) |
 | Shares | **whole shares only**. Every position gets a broker-held stop + target (Robinhood OCO, GTC, so the stop survives overnight if a sale isn't approved) |
 | Strategy | the same v2 rules as paper: scan, filters, risk check, double check |

@@ -15,8 +15,9 @@ Template (not active):
   "account_number": "named by the owner",
   "max_capital_usd": 50,
   "max_risk_per_trade_usd": 1,
-  "max_trades_per_day": 1,
-  "max_trades_per_week": 5,
+  "max_trades_per_day": 0,
+  "max_trades_per_week": 0,
+  "_note": "0 = no trade-count limit (owner, 2026-12-01)",
   "max_weekly_loss_usd": 5
 }
 ```

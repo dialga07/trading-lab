@@ -69,3 +69,10 @@ Late manual run from the setup session: the 10:17 routine had no repo access.
   setup `orb-late`. Entry window unchanged: 9:45-15:30; flatten 15:50.
 - Caveat on record: the 60-day ORB backtest found the 9:50 cut best and later
   cuts weaker. The `orb-late` tag lets the monthly checks split them out.
+
+## 2026-12-01: live tests trade all day too (owner's request)
+- Live plumbing tests: no trade-count limit (was 1/day, 5/week). Entry runs hourly
+  at :55, 9:55-14:55 ET, using the same picks as paper (`screen_candidates.py --json`).
+  Unchanged caps: $50 in use at a time, $1 risk a trade, -$5 weekly stop, whole
+  shares with a broker OCO, MCP account only, only after "live test today".
+- Live rows now record R, and monthly checks compare live with paper fills.
