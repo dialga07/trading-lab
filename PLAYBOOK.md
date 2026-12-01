@@ -88,7 +88,10 @@ Do every step even on a quiet day, and always end by committing and pushing.
    the owner's shares, costs or P&L anywhere in this repo. In the run's final
    summary add one line per symbol, starting with **ALERT** if the move is at
    least `alert_day_move_pct`, the close is below `alert_close_below`, or a
-   headline matches an `alert_news` word.
+   headline matches an `alert_news` word. For a symbol with a `buy_zone`, add
+   **NEAR BUY ZONE** when the close is within `alert_near_pct` percent above it,
+   and **IN BUY ZONE** at or below it, with the price and distance. These are
+   alerts only: never place an order for a watched symbol.
 7. `git add -A && git commit -m "close YYYY-MM-DD" && git push`.
 
 ## Never

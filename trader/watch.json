@@ -3,6 +3,32 @@
   "SOFI": {
     "alert_day_move_pct": 5,
     "alert_close_below": 11.95,
-    "alert_news": ["earnings", "guidance", "downgrade", "upgrade", "price target", "offering", "acquisition", "investigation"]
+    "alert_news": [
+      "earnings",
+      "guidance",
+      "downgrade",
+      "upgrade",
+      "price target",
+      "offering",
+      "acquisition",
+      "investigation"
+    ]
+  },
+  "SNDK": {
+    "why": "owner may want to start a position near the buy zone; alerts only, never an order",
+    "buy_zone": 60.0,
+    "alert_near_pct": 10,
+    "split_note": "8-for-1 split on 2026-11-20: use split-adjusted prices (get_stock_bars adjustment 'split')",
+    "alert_day_move_pct": 7,
+    "alert_news": [
+      "earnings",
+      "guidance",
+      "downgrade",
+      "upgrade",
+      "price target",
+      "offering",
+      "NAND",
+      "insider"
+    ]
   }
 }
