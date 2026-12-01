@@ -93,3 +93,11 @@ Late manual run from the setup session: the 10:17 routine had no repo access.
   The live journal gained exit_date, exit, exit_reason, pnl_usd, r_multiple.
 - New "Live testing - close (v2, $20 cap)" routine replaces the owner's close
   routine, which still had the -$5 weekly stop.
+
+## 2026-12-01: daily code check at 8:52 ET (owner's request)
+- `scripts/selftest.py`: offline proof that the code still makes the same
+  decisions (screener on the saved TSLA chart, --since, entry window, live-money
+  lock and $20 cap). Under 1 s.
+- PLAYBOOK C: an hour before trading, review the code; apply only speed / clean-up
+  / bug fixes that keep selftest ALL PASS and change no rule or number, pushed by
+  9:30. Anything that would change trades goes to reviews/proposals.md instead.

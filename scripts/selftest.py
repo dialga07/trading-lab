@@ -1,0 +1,81 @@
+#!/usr/bin/env python3
+"""Offline self-test: proves the trading code still makes the same decisions.
+
+    python3 scripts/selftest.py        # exit 0 = all pass, 1 = something changed
+
+Run it before and after any code change (the 8:52 code check does). No network,
+no orders, writes nothing in the repo.
+"""
+import json, os, py_compile, subprocess, sys, glob, tempfile, shutil, csv
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PY = sys.executable
+fails = []
+
+
+def run(args, **kw):
+    return subprocess.run([PY] + args, capture_output=True, text=True, cwd=ROOT, timeout=120, **kw)
+
+
+def check(name, ok, detail=""):
+    print("%s  %s%s" % ("PASS" if ok else "FAIL", name, ("  (" + detail + ")") if detail and not ok else ""))
+    if not ok:
+        fails.append(name)
+
+
+# 1. every Python file compiles
+bad = []
+for f in glob.glob(os.path.join(ROOT, "scripts", "*.py")) + glob.glob(os.path.join(ROOT, "backtest", "*.py")) + \
+        glob.glob(os.path.join(ROOT, ".claude", "skills", "*", "*.py")):
+    try:
+        py_compile.compile(f, doraise=True, cfile=os.path.join(tempfile.gettempdir(), "selftest.pyc"))
+    except py_compile.PyCompileError as e:
+        bad.append(os.path.relpath(f, ROOT))
+check("all Python files compile", not bad, ", ".join(bad))
+
+# 2. the screener picks the known trade on the saved TSLA chart (Oct 19, 10:15)
+fx = os.path.join(ROOT, "tests", "fixtures")
+hits = os.path.join(tempfile.mkdtemp(), "hits.json")
+json.dump({"hits": [{"symbol": "TSLA"}]}, open(hits, "w"))
+r = run(["scripts/screen_candidates.py", "--hits", hits, "--cash", "100000", "--now", "2026-10-19 10:15",
+         "--cutoff", "10:15", "--offline", fx, "--no-news", "--json"])
+try:
+    p = json.loads(r.stdout)["plans"][0]
+    ok = (p["symbol"], p["qty"], p["stop"], p["target"]) == ("TSLA", 68, 358.32, 375.9)
+    check("screener: TSLA 68 shares, stop 358.32, target 375.90", ok, str((p["qty"], p["stop"], p["target"])))
+except Exception as e:
+    check("screener: TSLA 68 shares, stop 358.32, target 375.90", False, (r.stderr or str(e))[-200:])
+
+# 3. --since skips a breakout an earlier run already saw
+r = run(["scripts/screen_candidates.py", "--hits", hits, "--cash", "100000", "--now", "2026-10-19 10:15",
+         "--cutoff", "10:15", "--since", "10:15", "--offline", fx, "--no-news", "--json"])
+try:
+    check("screener: --since skips an already-seen breakout", json.loads(r.stdout)["plans"] == [])
+except Exception as e:
+    check("screener: --since skips an already-seen breakout", False, str(e))
+
+# 4. final pre-order check: entry window 9:45-15:45
+cfg = json.load(open(os.path.join(ROOT, "trader", "config.json")))
+check("config: entries 09:45-15:45, $500 risk", cfg.get("no_entries_before") == "09:45" and
+      cfg.get("no_entries_after") == "15:45" and float(cfg.get("max_loss_per_trade_usd")) == 500)
+
+# 5. live money stays locked without "live test today", and the $20 cap works
+d = tempfile.mkdtemp()
+for sub in ("scripts", "live", "journal"):
+    os.makedirs(os.path.join(d, sub))
+shutil.copy(os.path.join(ROOT, "scripts", "live_auth.py"), os.path.join(d, "scripts"))
+la = lambda: subprocess.run([PY, os.path.join(d, "scripts", "live_auth.py"), "--today", "2026-12-08"],
+                            capture_output=True, text=True).returncode
+check("live: NO without an authorization file", la() == 1)
+json.dump({"start": "2026-12-07", "end": "2026-12-11", "account_number": "954799037", "max_capital_usd": 50},
+          open(os.path.join(d, "live", "authorization.json"), "w"))
+hdr = open(os.path.join(ROOT, "journal", "live-tests.csv")).readline()
+open(os.path.join(d, "journal", "live-tests.csv"), "w").write(hdr)
+check("live: YES inside an authorized week", la() == 0)
+cols = hdr.strip().split(",")
+with open(os.path.join(d, "journal", "live-tests.csv"), "a", newline="") as fh:
+    csv.DictWriter(fh, fieldnames=cols).writerow({"date": "2026-12-08", "symbol": "X", "pnl_usd": "-20.00"})
+check("live: NO once losses reach $20", la() == 1)
+
+print("\n%s" % ("ALL PASS" if not fails else "FAILED: " + "; ".join(fails)))
+sys.exit(1 if fails else 0)

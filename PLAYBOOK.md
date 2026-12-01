@@ -142,3 +142,24 @@ previous run's CUT, i.e. 30 minutes earlier (9:50 for the 10:22 run, 10:20 for
 - Never change `RULES.md` or `trader/config.json` from a scheduled run.
 - Never place an order that `trader-risk` did not PASS.
 - Never re-enter a symbol that already stopped out today.
+
+## C. Code check (8:52 ET, weekdays, an hour before the first trade)
+
+Goal: find and make safe speed-ups, clean-ups and bug fixes, without changing
+which trades get taken.
+1. `git pull`. Run `python3 scripts/selftest.py`: it must say ALL PASS before you
+   touch anything. If it fails, fix nothing else: report it as urgent.
+2. Look for: slow steps (time `screen_candidates.py` on the last hits file), errors
+   or retries in the last day's run notes (`journal/days.csv`, `journal/skips.csv`,
+   e.g. "scan not done by the cutoff"), duplicate code, and bugs. Use Graphify
+   (query_graph, graphify_callers, graphify_impact) when connected.
+3. **Allowed without asking:** speed, clean-up and bug fixes that leave every
+   decision unchanged: `selftest.py` ALL PASS before and after, and the change
+   touches no number or rule in RULES.md or trader/config.json. Keep it small.
+   Must be pushed by **9:30 ET**; if it isn't ready, revert and report instead.
+4. **Never automatic:** anything that changes which trades are taken, their size,
+   stops, targets, times or limits, or the live-money limits. Write those as a
+   proposal in `reviews/proposals.md` for the owner (and the monthly review).
+5. Append one line to `journal/codecheck.csv` (`date,changed,summary`), commit
+   `code check YYYY-MM-DD`, push. Report in 3 lines, in plain words.
+
