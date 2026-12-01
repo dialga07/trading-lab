@@ -1,22 +1,22 @@
 {
   "created_by": "trader-entry",
-  "symbol": "NFLX",
+  "symbol": "XLK",
   "setup": "orb",
   "side": "buy",
-  "date": "2026-11-30",
+  "date": "2026-12-01",
   "status": "triggered",
-  "time": "10:05 AM",
-  "bar_start": "10:00",
-  "bar_index": 6,
-  "price": 60.79,
-  "level": 60.63,
+  "time": "9:50 AM",
+  "bar_start": "09:45",
+  "bar_index": 3,
+  "price": 164.19,
+  "level": 163.78,
   "interval": "5m",
   "opening_range": {
-    "high": 60.63,
-    "low": 59.87,
+    "high": 163.78,
+    "low": 162.42,
     "minutes": 15
   },
   "source": "yahoo",
-  "checked_at": "2026-11-30T15:44:57Z",
-  "reason": "the 10:00 bar closed above the range high"
+  "checked_at": "2026-12-01T15:01:44Z",
+  "reason": "the 9:45 bar closed above the range high"
 }

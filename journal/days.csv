@@ -1,2 +1,3 @@
 date,status,notes
 2026-11-30,traded 3,"late manual run from the setup session at 10:37-10:45 ET: the 10:17 routine could not clone the private repo (repo not attached to the routine). Scan cut at 10:15. Macro check: no releases (Equibles). Breaker OK. 83 hits; 12 skipped (7 IEX spread, 1 R:R after run-up, 1 up >8%, 1 duplicate company GOOG/GOOGL); preflight double check GO on all 3."
+2026-12-01,traded 3,"v2 day 1, scheduled run started 09:53 ET, orders 10:00-10:02. Scan cut 09:50: 94 stock + 4 ETF hits, ranked by Alpaca price x volume. Macro check: JOLTS only (Equibles), no FOMC/CPI/NFP. Breaker OK. 13 skipped (1 up >8%, 9 R:R under 1.5 at fresh price, 2 preflight NO-GO, 1 same company not reached)."

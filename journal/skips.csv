@@ -11,3 +11,16 @@ date,symbol,reason
 2026-11-30,ASML,spread 0.30% > 0.15% (Alpaca IEX quote)
 2026-11-30,LRCX,spread 2.4% > 0.15% (Alpaca IEX quote)
 2026-11-30,CAT,spread 2.2% > 0.15% (Alpaca IEX quote)
+2026-12-01,BE,up 17.2% from previous close > 8%
+2026-12-01,SPY,reward:risk 1.15 < 1.5 at 738.50 (size.py; price ran past entry)
+2026-12-01,AMZN,reward:risk 1.37 < 1.5 at 257.48 (size.py); $13B convertible notes offering = debt, not a stock offering
+2026-12-01,GOOGL,reward:risk 0.77 < 1.5 at 299.49 (size.py)
+2026-12-01,TSM,reward:risk 0.93 < 1.5 at 374.34 (size.py)
+2026-12-01,SMH,reward:risk 1.02 < 1.5 at 463.16 (size.py)
+2026-12-01,QQQ,reward:risk 1.03 < 1.5 at 666.53 (size.py)
+2026-12-01,META,reward:risk 0.81 < 1.5 at 646.46 (size.py)
+2026-12-01,GOOG,same company as GOOGL (not reached)
+2026-12-01,AMD,preflight NO-GO D4: at ask 452.26 the loss at the stop is $545 > $500
+2026-12-01,PLTR,reward:risk 0.76 < 1.5 at 178.09 (size.py)
+2026-12-01,MRVL,reward:risk 1.26 < 1.5 at 151.77 (size.py)
+2026-12-01,PANW,preflight NO-GO D3/D4: Alpaca IEX ask 414.49 (bid 397.25) above target and over $25k order cap
