@@ -1,18 +1,6 @@
 {
-  "cash": 50680.52,
+  "cash": 50739.0,
   "positions": [
-    {
-      "ticker": "SE",
-      "shares": 352.0,
-      "lots": [
-        {
-          "id": "SE-1",
-          "date": "2026-12-01",
-          "shares": 352.0,
-          "cost": 24977.92
-        }
-      ]
-    },
     {
       "ticker": "NEE",
       "shares": 293.0,
@@ -22,6 +10,18 @@
           "date": "2026-12-01",
           "shares": 293.0,
           "cost": 24998.76
+        }
+      ]
+    },
+    {
+      "ticker": "WDC",
+      "shares": 74.0,
+      "lots": [
+        {
+          "id": "WDC-1",
+          "date": "2026-12-01",
+          "shares": 74.0,
+          "cost": 24663.46
         }
       ]
     }

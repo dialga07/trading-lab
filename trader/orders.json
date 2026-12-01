@@ -1,32 +1,32 @@
 {
   "created_by": "trader-budget",
-  "created_at": "2026-12-01T19:58:08Z",
+  "created_at": "2026-12-01T20:28:00Z",
   "status": "proposed",
   "paper": true,
   "note": "Proposals only. Nothing is placed until trader-risk passes each order and you say yes to it in the chat.",
   "source": "scripts/screen_candidates.py 2026-12-01",
   "orders": [
     {
-      "symbol": "NEE",
+      "symbol": "WDC",
       "side": "buy",
-      "qty": "293",
+      "qty": "74",
       "type": "market",
       "time_in_force": "day",
       "order_class": "bracket",
-      "take_profit_limit_price": "85.83",
-      "stop_loss_stop_price": "85.05",
-      "why": "orb-late on NEE: 293 shares, bound by your position cap (293 x 0.26 = $76.18 at the stop)",
+      "take_profit_limit_price": "345.85",
+      "stop_loss_stop_price": "327.16",
+      "why": "orb-late on WDC: 74 shares, bound by your position cap (74 x 6.23 = $461.02 at the stop)",
       "plan": {
-        "entry": 85.31,
-        "stop": 85.05,
-        "target": 85.83,
-        "risk_per_share": 0.26,
-        "max_loss": 76.18,
+        "entry": 333.39,
+        "stop": 327.16,
+        "target": 345.85,
+        "risk_per_share": 6.23,
+        "max_loss": 461.02,
         "setup": "orb-late",
-        "entry_time": "2:50 PM",
+        "entry_time": "2:55 PM",
         "flat_by": "15:55"
       },
-      "client_order_id": "tl-20261201-NEE-1"
+      "client_order_id": "tl-20261201-WDC-1"
     }
   ]
 }

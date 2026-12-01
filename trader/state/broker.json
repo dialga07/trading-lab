@@ -565,6 +565,58 @@
       "qty": "293",
       "price": 85.32,
       "plain": "BUY 293 NEE at 85.32"
+    },
+    {
+      "at": "2026-12-01T15:22:58-05:00",
+      "date": "2026-12-01",
+      "status": "filled",
+      "symbol": "SE",
+      "side": "sell",
+      "qty": "352",
+      "price": 70.232784,
+      "plain": "SELL 352 SE at 70.23"
+    },
+    {
+      "at": "2026-12-01T15:28:35-05:00",
+      "date": "2026-12-01",
+      "index": 1,
+      "fingerprint": "a1d1a41aa0282f47",
+      "symbol": "WDC",
+      "side": "buy",
+      "qty": "74",
+      "kind": "entry",
+      "max_loss": 461.02,
+      "stop": 327.16,
+      "plain": "BUY 74 WDC, market, good for today / stop-loss 327.16 / take-profit 345.85 / max loss about $461.02 if the stop fills at 327.16 (it can fill worse in a fast market)",
+      "status": "approved",
+      "reply": "yes - standing paper authorization from the account owner",
+      "paper": true,
+      "broker": "alpaca"
+    },
+    {
+      "at": "2026-12-01T15:28:52-05:00",
+      "date": "2026-12-01",
+      "index": 1,
+      "fingerprint": "a1d1a41aa0282f47",
+      "symbol": "WDC",
+      "side": "buy",
+      "plain": "BUY 74 WDC, market, good for today / stop-loss 327.16 / take-profit 345.85 / max loss about $461.02 if the stop fills at 327.16 (it can fill worse in a fast market)",
+      "status": "placed",
+      "qty": "74",
+      "kind": "entry",
+      "max_loss": 461.02,
+      "stop": 327.16,
+      "broker_order_id": "bcd646cd-7935-41f0-bba6-c991824a9670"
+    },
+    {
+      "at": "2026-12-01T15:28:52-05:00",
+      "date": "2026-12-01",
+      "status": "filled",
+      "symbol": "WDC",
+      "side": "buy",
+      "qty": "74",
+      "price": 333.29,
+      "plain": "BUY 74 WDC at 333.29"
     }
   ]
 }

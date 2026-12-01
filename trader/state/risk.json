@@ -1,45 +1,45 @@
 {
   "date": "2026-12-01",
-  "now_new_york": "2026-12-01 14:58",
+  "now_new_york": "2026-12-01 15:28",
   "paper": true,
   "results": [
     {
       "index": 1,
-      "symbol": "NEE",
+      "symbol": "WDC",
       "side": "buy",
       "kind": "entry",
-      "amount": "293 shares",
-      "value_usd": 24995.83,
-      "entry_ref": 85.31,
+      "amount": "74 shares",
+      "value_usd": 24670.86,
+      "entry_ref": 333.39,
       "entry_ref_from": "plan",
-      "stop": 85.05,
-      "target": 85.83,
-      "risk_per_share": 0.26,
-      "max_loss": 76.18,
+      "stop": 327.16,
+      "target": 345.85,
+      "risk_per_share": 6.23,
+      "max_loss": 461.02,
       "reward_risk": 2.0,
-      "fingerprint": "80fbe0037754cb74",
+      "fingerprint": "a1d1a41aa0282f47",
       "verdict": "PASS",
       "reasons": [],
       "warnings": [],
       "info": [
-        "entry 85.31 (the plan's entry), stop 85.05, target 85.83: risk 0.26 a share",
-        "max loss $76.18 (limit $500), reward:risk 2.00 (min 1.5)"
+        "entry 333.39 (the plan's entry), stop 327.16, target 345.85: risk 6.23 a share",
+        "max loss $461.02 (limit $500), reward:risk 2.00 (min 1.5)"
       ]
     }
   ],
   "pass": 1,
   "block": 0,
   "warnings": [
-    "no price for SE: valued at its cost basis $24,977.92"
+    "no price for NEE: valued at its cost basis $24,998.76"
   ],
-  "cash_after": 50683.45,
+  "cash_after": 50731.6,
   "today": {
-    "orders_placed": 6,
-    "entries_placed": 6,
-    "loss_at_risk": 1336.34,
+    "orders_placed": 7,
+    "entries_placed": 7,
+    "loss_at_risk": 1412.52,
     "day_trades_5d": null
   },
-  "prices_as_of": "2026-12-01T19:58:08Z",
-  "checked_at": "2026-12-01T19:58:26Z",
+  "prices_as_of": "2026-12-01T20:28:00Z",
+  "checked_at": "2026-12-01T20:28:27Z",
   "orders_file": "trader/orders.json"
 }
