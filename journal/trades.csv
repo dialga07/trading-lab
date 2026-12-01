@@ -7,3 +7,4 @@ date,symbol,setup,entry_time,entry,stop,target,qty,risk_usd,exit_time,exit,exit_
 2026-12-01,XLK,orb15,10:02,163.88,163.10,166.37,152,118.56,10:13,163.1200,stop,-0.97,v2 scheduled morning run; alpaca 2d0ca317; filled 10:02:11 ET (partial 90 then 152); bracket stop filled 10:13 ET (recorded by 13:52 intraday run from get_orders)
 2026-12-01,JPM,orb-late,13:59,325.65,324.91,328.03,76,56.24,,,,,"v2 intraday 13:52 run (cut 13:50, since 12:50); alpaca bcd6219d; filled 13:59:30 ET (partial 11 then 76)"
 2026-12-01,SN,orb-late,13:59,239.18,237.39,243.57,104,186.16,,,,,"v2 intraday 13:52 run (cut 13:50, since 12:50); alpaca 153858eb; filled 13:59:27 ET"
+2026-12-01,SE,orb-late,14:27,70.96,70.26,72.51,352,246.40,,,,,"v2 intraday 14:22 run (cut 14:20, since 13:50); alpaca 1e1aaf89; filled 14:27:50 ET (partial 314 then 352)"

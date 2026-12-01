@@ -461,6 +461,48 @@
       "qty": "104",
       "price": 239.18,
       "plain": "BUY 104 SN at 239.18"
+    },
+    {
+      "at": "2026-12-01T14:27:37-05:00",
+      "date": "2026-12-01",
+      "index": 1,
+      "fingerprint": "e214663e2288b047",
+      "symbol": "SE",
+      "side": "buy",
+      "qty": "352",
+      "kind": "entry",
+      "max_loss": 264.0,
+      "stop": 70.26,
+      "plain": "BUY 352 SE, market, good for today / stop-loss 70.26 / take-profit 72.51 / max loss about $264 if the stop fills at 70.26 (it can fill worse in a fast market)",
+      "status": "approved",
+      "reply": "yes - standing paper authorization from the account owner",
+      "paper": true,
+      "broker": "alpaca"
+    },
+    {
+      "at": "2026-12-01T14:27:59-05:00",
+      "date": "2026-12-01",
+      "index": 1,
+      "fingerprint": "e214663e2288b047",
+      "symbol": "SE",
+      "side": "buy",
+      "plain": "BUY 352 SE, market, good for today / stop-loss 70.26 / take-profit 72.51 / max loss about $264 if the stop fills at 70.26 (it can fill worse in a fast market)",
+      "status": "placed",
+      "qty": "352",
+      "kind": "entry",
+      "max_loss": 264.0,
+      "stop": 70.26,
+      "broker_order_id": "1e1aaf89-8792-41ad-b8a5-a39fee1d57b8"
+    },
+    {
+      "at": "2026-12-01T14:27:59-05:00",
+      "date": "2026-12-01",
+      "status": "filled",
+      "symbol": "SE",
+      "side": "buy",
+      "qty": "352",
+      "price": 70.96,
+      "plain": "BUY 352 SE at 70.96"
     }
   ]
 }

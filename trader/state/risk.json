@@ -1,114 +1,46 @@
 {
   "date": "2026-12-01",
-  "now_new_york": "2026-12-01 13:59",
+  "now_new_york": "2026-12-01 14:27",
   "paper": true,
   "results": [
     {
       "index": 1,
-      "symbol": "DE",
+      "symbol": "SE",
       "side": "buy",
       "kind": "entry",
-      "amount": "37 shares",
-      "value_usd": 24448.49,
-      "entry_ref": 660.77,
+      "amount": "352 shares",
+      "value_usd": 24995.52,
+      "entry_ref": 71.01,
       "entry_ref_from": "plan",
-      "stop": 655.12,
-      "target": 672.07,
-      "risk_per_share": 5.65,
-      "max_loss": 209.05,
+      "stop": 70.26,
+      "target": 72.51,
+      "risk_per_share": 0.75,
+      "max_loss": 264.0,
       "reward_risk": 2.0,
-      "fingerprint": "c9f7c530d884100b",
+      "fingerprint": "e214663e2288b047",
       "verdict": "PASS",
       "reasons": [],
       "warnings": [],
       "info": [
-        "entry 660.77 (the plan's entry), stop 655.12, target 672.07: risk 5.65 a share",
-        "max loss $209.05 (limit $500), reward:risk 2.00 (min 1.5)"
-      ]
-    },
-    {
-      "index": 2,
-      "symbol": "JPM",
-      "side": "buy",
-      "kind": "entry",
-      "amount": "76 shares",
-      "value_usd": 24772.2,
-      "entry_ref": 325.95,
-      "entry_ref_from": "plan",
-      "stop": 324.91,
-      "target": 328.03,
-      "risk_per_share": 1.04,
-      "max_loss": 79.04,
-      "reward_risk": 2.0,
-      "fingerprint": "3c8eb22e273ea4a5",
-      "verdict": "PASS",
-      "reasons": [],
-      "warnings": [],
-      "info": [
-        "entry 325.95 (the plan's entry), stop 324.91, target 328.03: risk 1.04 a share",
-        "max loss $79.04 (limit $500), reward:risk 2.00 (min 1.5)"
-      ]
-    },
-    {
-      "index": 3,
-      "symbol": "SN",
-      "side": "buy",
-      "kind": "entry",
-      "amount": "104 shares",
-      "value_usd": 24902.8,
-      "entry_ref": 239.45,
-      "entry_ref_from": "plan",
-      "stop": 237.39,
-      "target": 243.57,
-      "risk_per_share": 2.06,
-      "max_loss": 214.24,
-      "reward_risk": 2.0,
-      "fingerprint": "8f1ab40fc8b3b1fa",
-      "verdict": "PASS",
-      "reasons": [],
-      "warnings": [],
-      "info": [
-        "entry 239.45 (the plan's entry), stop 237.39, target 243.57: risk 2.06 a share",
-        "max loss $214.24 (limit $500), reward:risk 2.00 (min 1.5)"
-      ]
-    },
-    {
-      "index": 4,
-      "symbol": "SBUX",
-      "side": "buy",
-      "kind": "entry",
-      "amount": "153 shares",
-      "value_usd": 16758.09,
-      "entry_ref": 109.53,
-      "entry_ref_from": "plan",
-      "stop": 109.13,
-      "target": 110.33,
-      "risk_per_share": 0.4,
-      "max_loss": 61.2,
-      "reward_risk": 2.0,
-      "fingerprint": "e485dbf75fcc677f",
-      "verdict": "BLOCK",
-      "reasons": [
-        "cash: leaves $10,055.56 cash, under your 10% buffer of $10,093.71"
-      ],
-      "warnings": [],
-      "info": [
-        "entry 109.53 (the plan's entry), stop 109.13, target 110.33: risk 0.40 a share",
-        "max loss $61.20 (limit $500), reward:risk 2.00 (min 1.5)"
+        "entry 71.01 (the plan's entry), stop 70.26, target 72.51: risk 0.75 a share",
+        "max loss $264 (limit $500), reward:risk 2.00 (min 1.5)"
       ]
     }
   ],
-  "pass": 3,
-  "block": 1,
-  "warnings": [],
-  "cash_after": 26813.65,
+  "pass": 1,
+  "block": 0,
+  "warnings": [
+    "no price for JPM: valued at its cost basis $24,749.40",
+    "no price for SN: valued at its cost basis $24,874.72"
+  ],
+  "cash_after": 26317.5,
   "today": {
-    "orders_placed": 3,
-    "entries_placed": 3,
-    "loss_at_risk": 779.06,
+    "orders_placed": 5,
+    "entries_placed": 5,
+    "loss_at_risk": 1072.34,
     "day_trades_5d": null
   },
-  "prices_as_of": "2026-12-01T18:57:48Z",
-  "checked_at": "2026-12-01T18:59:04Z",
+  "prices_as_of": "2026-12-01T19:27:12Z",
+  "checked_at": "2026-12-01T19:27:29Z",
   "orders_file": "trader/orders.json"
 }

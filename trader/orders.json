@@ -1,98 +1,32 @@
 {
   "created_by": "trader-budget",
-  "created_at": "2026-12-01T18:57:48Z",
+  "created_at": "2026-12-01T19:27:12Z",
   "status": "proposed",
   "paper": true,
   "note": "Proposals only. Nothing is placed until trader-risk passes each order and you say yes to it in the chat.",
   "source": "scripts/screen_candidates.py 2026-12-01",
   "orders": [
     {
-      "symbol": "DE",
+      "symbol": "SE",
       "side": "buy",
-      "qty": "37",
+      "qty": "352",
       "type": "market",
       "time_in_force": "day",
       "order_class": "bracket",
-      "take_profit_limit_price": "672.07",
-      "stop_loss_stop_price": "655.12",
-      "why": "orb-late on DE: 37 shares, bound by your position cap (37 x 5.65 = $209.05 at the stop)",
+      "take_profit_limit_price": "72.51",
+      "stop_loss_stop_price": "70.26",
+      "why": "orb-late on SE: 352 shares, bound by your position cap (352 x 0.75 = $264 at the stop)",
       "plan": {
-        "entry": 660.77,
-        "stop": 655.12,
-        "target": 672.07,
-        "risk_per_share": 5.65,
-        "max_loss": 209.05,
+        "entry": 71.01,
+        "stop": 70.26,
+        "target": 72.51,
+        "risk_per_share": 0.75,
+        "max_loss": 264.0,
         "setup": "orb-late",
-        "entry_time": "1:20 PM",
+        "entry_time": "2:20 PM",
         "flat_by": "15:55"
       },
-      "client_order_id": "tl-20261201-DE-1"
-    },
-    {
-      "symbol": "JPM",
-      "side": "buy",
-      "qty": "76",
-      "type": "market",
-      "time_in_force": "day",
-      "order_class": "bracket",
-      "take_profit_limit_price": "328.03",
-      "stop_loss_stop_price": "324.91",
-      "why": "orb-late on JPM: 76 shares, bound by your position cap (76 x 1.04 = $79.04 at the stop)",
-      "plan": {
-        "entry": 325.95,
-        "stop": 324.91,
-        "target": 328.03,
-        "risk_per_share": 1.04,
-        "max_loss": 79.04,
-        "setup": "orb-late",
-        "entry_time": "1:45 PM",
-        "flat_by": "15:55"
-      },
-      "client_order_id": "tl-20261201-JPM-1"
-    },
-    {
-      "symbol": "SN",
-      "side": "buy",
-      "qty": "104",
-      "type": "market",
-      "time_in_force": "day",
-      "order_class": "bracket",
-      "take_profit_limit_price": "243.57",
-      "stop_loss_stop_price": "237.39",
-      "why": "orb-late on SN: 104 shares, bound by your position cap (104 x 2.06 = $214.24 at the stop)",
-      "plan": {
-        "entry": 239.45,
-        "stop": 237.39,
-        "target": 243.57,
-        "risk_per_share": 2.06,
-        "max_loss": 214.24,
-        "setup": "orb-late",
-        "entry_time": "1:10 PM",
-        "flat_by": "15:55"
-      },
-      "client_order_id": "tl-20261201-SN-1"
-    },
-    {
-      "symbol": "SBUX",
-      "side": "buy",
-      "qty": "153",
-      "type": "market",
-      "time_in_force": "day",
-      "order_class": "bracket",
-      "take_profit_limit_price": "110.33",
-      "stop_loss_stop_price": "109.13",
-      "why": "orb-late on SBUX: 153 shares, bound by your cash after the buffer (153 x 0.40 = $61.20 at the stop)",
-      "plan": {
-        "entry": 109.53,
-        "stop": 109.13,
-        "target": 110.33,
-        "risk_per_share": 0.4,
-        "max_loss": 61.2,
-        "setup": "orb-late",
-        "entry_time": "1:30 PM",
-        "flat_by": "15:55"
-      },
-      "client_order_id": "tl-20261201-SBUX-1"
+      "client_order_id": "tl-20261201-SE-1"
     }
   ]
 }
