@@ -1,1 +1,1 @@
-date,symbol,qty,entry,stop,target,order_ids,status,notes
+date,symbol,qty,entry,stop,target,order_ids,status,exit_date,exit,exit_reason,pnl_usd,r_multiple,notes

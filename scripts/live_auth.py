@@ -31,9 +31,23 @@ def main():
     if float(a.get("max_capital_usd", 0)) > 50:
         print("NO: max_capital_usd above the $50 the rules allow.")
         return 1
-    print("YES: live test week %s to %s, account ...%s, max $%s in use, risk $%s/trade, no trade-count limit, week stop -$%s."
+    cap = float(a.get("max_total_loss_usd", 20))
+    jp = os.path.join(os.path.dirname(P), "..", "journal", "live-tests.csv")
+    lost = 0.0
+    if os.path.exists(jp):
+        import csv
+        for r in csv.DictReader(open(jp, newline="")):
+            try:
+                lost += float(r.get("pnl_usd") or 0)
+            except ValueError:
+                pass
+    if lost <= -cap:
+        print("NO: live tests have lost $%.2f in total, at or over the $%.0f cap (40%% of $50). Real money stays off." % (-lost, cap))
+        return 1
+    print("Live P&L so far: $%+.2f of the -$%.0f cap." % (lost, cap))
+    print("YES: live test week %s to %s, account ...%s, max $%s in use, risk $%s/trade, no trade-count limit, total loss cap $%s."
           % (start, end, str(a["account_number"])[-4:], a.get("max_capital_usd"),
-             a.get("max_risk_per_trade_usd", 1), a.get("max_weekly_loss_usd", 5)))
+             a.get("max_risk_per_trade_usd", 1), a.get("max_total_loss_usd", 20)))
     return 0
 
 

@@ -33,12 +33,13 @@ kept in the journal but not counted. See `CHANGELOG.md`.)
    - **same company:** another share class of the same company was already
      traded today (GOOG/GOOGL, BRK.A/BRK.B). Checked by `preflight_order.py` D8.
 4. **Entry:** market bracket order at the scan time. Orders are allowed all
-   through the entry window (9:45-15:45 ET), from scheduled runs: the morning run
-   (9:52 ET, scan cut at **9:50**, setup `orb`) and intraday runs at 10:52, 11:52,
-   12:52, 13:52, 14:52, 15:22 and 15:42 (scan cut at the last 5-minute bar close
-   before the run: :50, 15:20, 15:40; setup `orb-late`; owner's request 2026-12-01). An intraday run takes only breakouts whose first close
-   above the range came after the previous run's cut (`--since`), so nothing
-   already passed over is chased. Take **every** candidate that passes, in rank order
+   through the entry window (9:45-15:45 ET), from scheduled runs **every 30
+   minutes**, each one screened first (owner, 2026-12-01: no limit on trades
+   inside that window): the morning run (9:52 ET, scan cut at **9:50**, setup
+   `orb`), then runs at :22 and :52 each hour from 10:22 to 15:22, and 15:42 (scan
+   cut at the last 5-minute bar close before the run, setup `orb-late`). A run
+   takes only breakouts whose first close above the range came after the
+   previous run's cut (`--since`), so nothing already passed over is chased. Take **every** candidate that passes, in rank order
    (no daily limit of any kind since 2026-12-02: no trade count, no order count,
    no daily risk budget; only cash, the $25k order cap and the cash buffer limit it).
 5. **Stop:** the opening-range midpoint (`exit.py` default). **Target:** 2R.
@@ -214,8 +215,9 @@ of every test week and report it.
 | Limit | Setting |
 | --- | --- |
 | Money in use | at most **$50** at any time |
-| Trades | **no trade-count limit** (owner, 2026-12-01: gather as much data as possible). Runs hourly at :55 from 9:55 to 14:55 ET, same picks as the paper runs (`screen_candidates.py --json`). One position per symbol, no re-entry in a symbol the same day. The $50, $1 and -$5 limits below still cap everything |
+| Trades | **no trade-count limit** (owner, 2026-12-01: gather as much data as possible). Entries any time 9:45-15:45 ET from runs every 30 minutes (9:55, then :25 and :55 to 15:25, and 15:44), always screened first, same picks as the paper runs (`screen_candidates.py --json`). One position per symbol, no re-entry in a symbol the same day. The $50, $1 and $20 limits still cap everything |
 | Risk | at most **$1 per trade** (2% of $50) |
+| Loss cap | **$20 in total (40% of $50)** across all live tests (owner, 2026-12-01). Counted from `pnl_usd` in `journal/live-tests.csv`; `scripts/live_auth.py` answers NO once it's reached. Replaces the -$5 weekly stop |
 | Shares | **whole shares only**. Every position gets a broker-held stop + target (Robinhood OCO, GTC, so the stop survives overnight if a sale isn't approved) |
 | Strategy | the same v2 rules as paper: scan, filters, risk check, double check |
 | Exit | stop or target at the broker, or a market sale at 15:50 ET (cancel the OCO first) |
@@ -226,7 +228,7 @@ of every test week and report it.
 **Stop conditions** (stop trading and tell the owner; a new "live test today" is
 needed to restart):
 - any order-path error, a rejected order, or a position still open at 15:55
-- real losses over **$5 in total** for the week
+- total real losses across all live tests reach **$20** (40% of $50)
 - `live/authorization.json` missing, expired, or naming a different account
 
 **Before the first test week:** run preview-only orders (`review_equity_order`)

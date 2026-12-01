@@ -82,3 +82,14 @@ Late manual run from the setup session: the 10:17 routine had no repo access.
   15:22 and 15:42 (paper) and 15:25 and 15:44 (live). Close runs (15:47 paper,
   15:49 live, 15:54 backup) also close today's `tl-` orders not yet journaled.
 - Known cost: a 15:42 entry lives about 5 minutes before the close sells it.
+
+## 2026-12-01: runs every 30 minutes; live loss cap $20 total (owner's request)
+- Entries allowed any time 9:45-15:45 ET with no trade-count limit, each screened
+  first. Paper runs: 9:52, :22 and :52 each hour to 15:22, 15:42. Live runs 3
+  minutes later (9:55, :25/:55 to 15:25, 15:44). SINCE = the previous run's cut.
+- Live tests: the -$5 weekly stop is replaced by a **$20 total loss cap** (40% of
+  the $50). `live_auth.py` answers NO once the sum of `pnl_usd` in
+  `journal/live-tests.csv` reaches -$20; risk per trade = min($1, room left).
+  The live journal gained exit_date, exit, exit_reason, pnl_usd, r_multiple.
+- New "Live testing - close (v2, $20 cap)" routine replaces the owner's close
+  routine, which still had the -$5 weekly stop.

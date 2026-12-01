@@ -18,6 +18,6 @@ Template (not active):
   "max_trades_per_day": 0,
   "max_trades_per_week": 0,
   "_note": "0 = no trade-count limit (owner, 2026-12-01)",
-  "max_weekly_loss_usd": 5
+  "max_total_loss_usd": 20
 }
 ```

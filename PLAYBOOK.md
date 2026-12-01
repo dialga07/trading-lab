@@ -72,11 +72,12 @@ Do every step even on a quiet day, and always end by committing and pushing.
 9. Log the day in `journal/days.csv` (`traded N` / `no setups`), then run
    `git add -A && git commit -m "morning YYYY-MM-DD" && git push`.
 
-## A2. Intraday run (10:52, 11:52, 12:52, 13:52, 14:52, 15:22, 15:42 ET, weekdays)
+## A2. Intraday run (every 30 minutes: :22 and :52 from 10:22 to 15:22, and 15:42 ET)
 
 Same as section A with these differences. CUT = the last 5-minute bar close
-before the run (11:52 -> 11:50, 15:22 -> 15:20, 15:42 -> 15:40). SINCE = the
-previous run's CUT (9:50 for the 10:52 run, 14:50 for 15:22, 15:20 for 15:42).
+before the run (10:22 -> 10:20, 11:52 -> 11:50, 15:42 -> 15:40). SINCE = the
+previous run's CUT, i.e. 30 minutes earlier (9:50 for the 10:22 run, 10:20 for
+10:52, 15:20 for 15:42). Live runs (3 minutes later) use the same CUT and SINCE.
 - Skip A step 3c (swing buys happen in the morning run only).
 - Step 4: `scan.py orb --at CUT` (both scans, ETF hits to `trader/etf_hits.json`).
 - Step 5: `screen_candidates.py ... --cash CASH --cutoff CUT --since SINCE --write`.
