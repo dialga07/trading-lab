@@ -81,7 +81,15 @@ Do every step even on a quiet day, and always end by committing and pushing.
    exit_reason and r_multiple = (exit - entry) / (entry - stop) in
    `journal/trades.csv`.
 5. `python3 scripts/stats.py >> journal/stats.log`.
-6. `git add -A && git commit -m "close YYYY-MM-DD" && git push`.
+6. **Watch list (read-only, `trader/watch.json`).** For each symbol, never
+   trade it. Use `get_stock_snapshot` for today's close and % change, and
+   `get_news` for that symbol since yesterday's close. Append
+   `date,symbol,close,day_pct,headline` to `journal/watch.csv`. Never write
+   the owner's shares, costs or P&L anywhere in this repo. In the run's final
+   summary add one line per symbol, starting with **ALERT** if the move is at
+   least `alert_day_move_pct`, the close is below `alert_close_below`, or a
+   headline matches an `alert_news` word.
+7. `git add -A && git commit -m "close YYYY-MM-DD" && git push`.
 
 ## Never
 

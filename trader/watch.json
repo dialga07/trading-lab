@@ -1,0 +1,8 @@
+{
+  "note": "Symbols the owner holds elsewhere, to WATCH ONLY. Never trade, never place or cancel orders for these, in any account. Holdings stay out of this repo.",
+  "SOFI": {
+    "alert_day_move_pct": 5,
+    "alert_close_below": 11.95,
+    "alert_news": ["earnings", "guidance", "downgrade", "upgrade", "price target", "offering", "acquisition", "investigation"]
+  }
+}
