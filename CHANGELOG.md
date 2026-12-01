@@ -76,3 +76,9 @@ Late manual run from the setup session: the 10:17 routine had no repo access.
   Unchanged caps: $50 in use at a time, $1 risk a trade, -$5 weekly stop, whole
   shares with a broker OCO, MCP account only, only after "live test today".
 - Live rows now record R, and monthly checks compare live with paper fills.
+
+## 2026-12-01: last entry 15:45 (owner's request)
+- Entry window 9:45-15:45 (was 15:30): `no_entries_after` 15:45. New runs at
+  15:22 and 15:42 (paper) and 15:25 and 15:44 (live). Close runs (15:47 paper,
+  15:49 live, 15:54 backup) also close today's `tl-` orders not yet journaled.
+- Known cost: a 15:42 entry lives about 5 minutes before the close sells it.

@@ -29,6 +29,10 @@ You run an entry step of an owner-started LIVE plumbing test with real money on 
 7. Log each trade or skip in journal/live-tests.csv (date,symbol,qty,entry,stop,target,order_ids,status,notes) with "plumbing test" and the setup (orb or orb-late) in notes, commit and push (git pull --rebase first if rejected). Reply with a 3-line summary.
 ```
 
+## 1b. `Live testing - late entries (3:25, 3:44)`  ·  created by Claude 2026-12-01
+
+Same as 1 for the 15:25 (CUT 15:20, SINCE 14:50) and 15:44 (CUT 15:40, SINCE 15:20) runs, entries until 15:45 only, and each fill is journaled and pushed at once so the 15:49 close sees it. Needs the Robinhood connector and this repo attached.
+
 ## 2. Name: `Live test - close`  ·  Time: **3:49 PM** (Eastern)
 
 ```

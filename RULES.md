@@ -33,10 +33,10 @@ kept in the journal but not counted. See `CHANGELOG.md`.)
    - **same company:** another share class of the same company was already
      traded today (GOOG/GOOGL, BRK.A/BRK.B). Checked by `preflight_order.py` D8.
 4. **Entry:** market bracket order at the scan time. Orders are allowed all
-   through the entry window (9:45-15:30 ET), from scheduled runs: the morning run
-   (9:52 ET, scan cut at **9:50**, setup `orb`) and intraday runs every hour at
-   :52 from 10:52 to 14:52 (scan cut at that hour's :50, setup `orb-late`; owner's
-   request 2026-12-01). An intraday run takes only breakouts whose first close
+   through the entry window (9:45-15:45 ET), from scheduled runs: the morning run
+   (9:52 ET, scan cut at **9:50**, setup `orb`) and intraday runs at 10:52, 11:52,
+   12:52, 13:52, 14:52, 15:22 and 15:42 (scan cut at the last 5-minute bar close
+   before the run: :50, 15:20, 15:40; setup `orb-late`; owner's request 2026-12-01). An intraday run takes only breakouts whose first close
    above the range came after the previous run's cut (`--since`), so nothing
    already passed over is chased. Take **every** candidate that passes, in rank order
    (no daily limit of any kind since 2026-12-02: no trade count, no order count,
@@ -47,7 +47,7 @@ kept in the journal but not counted. See `CHANGELOG.md`.)
    **15:50 ET** flatten (market sell).
 8. **Hard limits:** `trader-risk` must PASS (per trade: stop, $500 max loss,
    reward:risk 1.5, order cap, cash, no margin). No daily trade or loss limit. No
-   entries after 15:30.
+   entries after 15:45.
 9. **Circuit breaker (capital protection):** before any new entry, run
    `scripts/guard.py`. HALT means no new entries: after -8R in a week (was -4R
    until 2026-12-01, scaled for the larger number of trades), stop until next Monday. At a 15R drawdown, stop the test and tell the owner.

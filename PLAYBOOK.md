@@ -72,16 +72,19 @@ Do every step even on a quiet day, and always end by committing and pushing.
 9. Log the day in `journal/days.csv` (`traded N` / `no setups`), then run
    `git add -A && git commit -m "morning YYYY-MM-DD" && git push`.
 
-## A2. Intraday run (10:52, 11:52, 12:52, 13:52, 14:52 ET, weekdays)
+## A2. Intraday run (10:52, 11:52, 12:52, 13:52, 14:52, 15:22, 15:42 ET, weekdays)
 
-Same as section A with these differences. CUT = this hour's :50 (e.g. 11:50),
-SINCE = the previous run's cut (9:50 for the 10:52 run, else the previous :50).
+Same as section A with these differences. CUT = the last 5-minute bar close
+before the run (11:52 -> 11:50, 15:22 -> 15:20, 15:42 -> 15:40). SINCE = the
+previous run's CUT (9:50 for the 10:52 run, 14:50 for 15:22, 15:20 for 15:42).
 - Skip A step 3c (swing buys happen in the morning run only).
 - Step 4: `scan.py orb --at CUT` (both scans, ETF hits to `trader/etf_hits.json`).
 - Step 5: `screen_candidates.py ... --cash CASH --cutoff CUT --since SINCE --write`.
 - Steps 6-8 as written; stocks already traded today are refused by preflight D6.
 - Journal rows use setup `orb-late` (from `trader/screen.json`), so stats can
   compare them with the 9:50 entries.
+- The 15:22 and 15:42 runs: append each trade to `journal/trades.csv`, commit and
+  push **right after its fill**, so the 15:47 close run sees it.
 - Step 9: log `intraday HH:MM traded N` (or `no setups`) in `journal/days.csv`,
   commit `intraday YYYY-MM-DD HH:MM` and push (`git pull --rebase` first if the
   push is rejected).
@@ -90,7 +93,9 @@ SINCE = the previous run's cut (9:50 for the 10:52 run, else the previous :50).
 
 1. If the market is closed today, stop.
 2. **Day trades only.** The positions to close are today's open rows in
-   `journal/trades.csv` (no exit yet). For each: `get_orders` (status open,
+   `journal/trades.csv` (no exit yet), plus any position whose entry order has a
+   client_order_id `tl-YYYYMMDD-...` for today but no journal row yet (a late
+   intraday run that hadn't pushed; add its row). For each: `get_orders` (status open,
    nested true) and `cancel_order_by_id` its bracket legs, then
    `ticket.py flatten --symbol SYM --qty <that row's qty>`, record the standing
    yes, `place_stock_order` (market sell of exactly that qty), `ticket.py result`.
