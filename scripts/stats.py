@@ -1,33 +1,22 @@
 #!/usr/bin/env python3
 """Pass/fail report for the frozen v1 test. Reads journal/trades.csv."""
-import csv, json, math, os, sys
+import csv, math, os, sys
 from collections import defaultdict
 
-SLIP = 0.03
-R_USD = 500.0
-PATH = os.path.join(os.path.dirname(__file__), "..", "journal", "trades.csv")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from common import SLIP, count_from, dollar_r, path as repo_path, trade_date
 
-
-def count_from():
-    """First date of the current rules version (trader/config.json). Earlier trades
-    stay in the journal but don't count toward pass/fail."""
-    try:
-        cfg = json.load(open(os.path.join(os.path.dirname(__file__), "..", "trader", "config.json")))
-        return cfg.get("count_from"), cfg.get("rules_version", "v?")
-    except (OSError, ValueError):
-        return None, "v?"
+PATH = repo_path("journal", "trades.csv")
 
 
 def main():
     path = sys.argv[1] if len(sys.argv) > 1 else PATH
-    since, ver = count_from()
-    if os.path.abspath(path) != os.path.abspath(PATH):
-        since, ver = None, "file"          # a backtest or other file: count everything
+    since, ver = count_from(path)   # a backtest or other file counts everything
     rows, earlier = [], 0
     with open(path, newline="") as f:
         for r in csv.DictReader(f):
             if (r.get("exit") or "").strip():
-                if since and r["date"] < since:
+                if since and trade_date(r) < since:
                     earlier += 1
                     continue
                 rows.append(r)
@@ -37,17 +26,7 @@ def main():
     if n == 0:
         print("No closed trades yet.")
         return 0
-    # One R = the $500 planned risk (config max_loss_per_trade_usd). A trade's result
-    # is its dollar P&L / $500, minus 0.03R slippage scaled to the dollars it risked.
-    # (Price-based R overstates trades whose size the $25k order cap shrank.)
-    def dollar_r(r):
-        try:
-            qty, entry, ex = float(r["qty"]), float(r["entry"]), float(r["exit"])
-            risk_usd = float(r.get("risk_usd") or 0) or qty * (entry - float(r["stop"]))
-        except (KeyError, ValueError):
-            return float(r["r_multiple"]) - SLIP
-        return qty * (ex - entry) / R_USD - SLIP * risk_usd / R_USD
-    rs = [dollar_r(r) for r in rows]
+    rs = [dollar_r(r) for r in rows]   # R = dollar P&L / $500 after slippage (scripts/common.py)
     mean = sum(rs) / n
     sd = math.sqrt(sum((x - mean) ** 2 for x in rs) / (n - 1)) if n > 1 else float("nan")
     se = sd / math.sqrt(n) if n > 1 else float("nan")
@@ -59,7 +38,7 @@ def main():
         dd = max(dd, peak - eq)
     months = defaultdict(float)
     for r, x in zip(rows, rs):
-        months[r["date"][:7]] += x
+        months[trade_date(r)[:7]] += x
     wins = sum(1 for x in rs if x > 0)
     good_months = sum(1 for v in months.values() if v > 0)
     print("R = dollar P&L / $500. win rate %.1f%%, mean R after %.2fR slippage %+.3f, 95%% CI [%+.3f, %+.3f]"

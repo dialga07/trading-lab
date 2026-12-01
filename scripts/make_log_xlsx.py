@@ -9,17 +9,13 @@ are overwritten. Open it in Excel, or ask Claude in Excel about it.
 """
 import csv, math, os, sys
 from collections import OrderedDict
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from common import R_USD, SLIP, ROOT, count_from, pnl_usd, risk_usd
 from openpyxl import Workbook
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-R_USD, SLIP = 500.0, 0.03
-import json as _json
-try:
-    V2_START = _json.load(open(os.path.join(ROOT, "trader", "config.json"))).get("count_from") or "2026-12-01"
-except (OSError, ValueError):
-    V2_START = "2026-12-01"   # rule version 2 (RULES.md); earlier trades are v1
+V2_START = count_from()[0] or "2026-12-01"   # earlier trades are v1
 
 GREEN, RED, BLUE, GOLD, GREY, PURPLE = "00B050", "FF5050", "8EA9DB", "FFC000", "808080", "7030A0"
 LIGHT_GREEN, LIGHT_RED, LIGHT_GOLD = "A9D08E", "F4B084", "FFE699"
@@ -71,10 +67,8 @@ def widths(ws, w):
 
 
 def trade_numbers(t):
-    qty, e, x = float(t["qty"]), float(t["entry"]), float(t["exit"])
-    risk = float(t.get("risk_usd") or 0) or qty * (e - float(t["stop"]))
-    pnl = qty * (x - e)
-    return pnl, pnl / R_USD - SLIP * risk / R_USD
+    pnl = pnl_usd(t)
+    return pnl, pnl / R_USD - SLIP * risk_usd(t) / R_USD
 
 
 def main():

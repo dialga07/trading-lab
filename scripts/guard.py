@@ -7,33 +7,31 @@ Prints one line and exits 0 for OK, or 1 for HALT (no new entries):
 R = dollar P&L / $500, the same measure as scripts/stats.py.
 Exits (stops, targets, the 15:50 flatten) are never blocked.
 """
-import csv, json, datetime, os, sys
+import datetime, os, sys
 
-R_USD, WEEK_LIMIT, DD_LIMIT = 500.0, 8.0, 15.0
-PATH = os.path.join(os.path.dirname(__file__), "..", "journal", "trades.csv")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from common import R_USD, closed, count_from, path as repo_path, pnl_usd, rows, trade_date
+
+WEEK_LIMIT, DD_LIMIT = 8.0, 15.0
+PATH = repo_path("journal", "trades.csv")
 
 
 def main():
     path = sys.argv[1] if len(sys.argv) > 1 else PATH
     today = datetime.date.fromisoformat(sys.argv[2]) if len(sys.argv) > 2 else datetime.date.today()
     monday = today - datetime.timedelta(days=today.weekday())
-    since = None
-    try:
-        since = json.load(open(os.path.join(os.path.dirname(__file__), "..", "trader", "config.json"))).get("count_from")
-    except (OSError, ValueError):
-        pass
+    since, _ = count_from(path)   # drawdown: current rules version only (a backtest file: all)
     week = eq = peak = dd = 0.0
-    with open(path, newline="") as f:
-        for r in csv.DictReader(f):
-            if not (r.get("exit") or "").strip():
-                continue
-            pnl = float(r["qty"]) * (float(r["exit"]) - float(r["entry"])) / R_USD
-            if not since or (r.get("date") or r.get("exit_date") or r.get("entry_date") or "") >= since:   # drawdown: current rules version only
-                eq += pnl
-                peak = max(peak, eq)
-                dd = max(dd, peak - eq)
-            if datetime.date.fromisoformat(r.get("exit_date") or r.get("date")) >= monday:
-                week += pnl
+    for r in rows(path):
+        if not closed(r):
+            continue
+        pnl = pnl_usd(r) / R_USD
+        if not since or trade_date(r) >= since:
+            eq += pnl
+            peak = max(peak, eq)
+            dd = max(dd, peak - eq)
+        if datetime.date.fromisoformat(r.get("exit_date") or r.get("date")) >= monday:
+            week += pnl
     if dd >= DD_LIMIT:
         print("HALT: drawdown %.1fR has reached the %.0fR limit. No new entries; tell the owner." % (dd, DD_LIMIT))
         return 1

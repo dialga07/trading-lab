@@ -19,11 +19,10 @@ import argparse, json, math, os, sys, time, gzip
 from collections import defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, HERE)
-import importlib.util
-spec = importlib.util.spec_from_file_location("scan", os.path.join(HERE, "..", ".claude/skills/trader-scanner/scan.py"))
-scan = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(scan)
+sys.path.insert(0, os.path.join(HERE, "..", "scripts"))
+from common import load_module, scanner
+scan = scanner()
+swing = load_module("scripts/swing.py", "swing")   # the live S1 rules
 SLIP = 0.05
 
 
@@ -56,6 +55,7 @@ def fetch(cache, syms, pause=0.25):
 def sim(rows, entry_kind, exit_kind, mkt=None):
     o = [r[1] for r in rows]; h = [r[2] for r in rows]; l = [r[3] for r in rows]; c = [r[4] for r in rows]; v = [r[5] for r in rows]
     n = len(rows); trades = []
+    bars = [{"o": r[1], "h": r[2], "l": r[3], "c": r[4], "v": r[5]} for r in rows]
     tr = [h[0] - l[0]] + [max(h[k] - l[k], abs(h[k] - c[k - 1]), abs(l[k] - c[k - 1])) for k in range(1, n)]
     k = 60
     while k < n - 1:
@@ -63,14 +63,14 @@ def sim(rows, entry_kind, exit_kind, mkt=None):
         hi20 = max(c[k - 20:k]); av20 = sum(c[j] * v[j] for j in range(k - 20, k)) / 20
         atr = sum(tr[k - 13:k + 1]) / 14
         ok_liq = c[k] >= 5 and av20 >= 20e6
-        sig = False
         mkt_ok = True if mkt is None else mkt.get(time.strftime("%Y-%m-%d", time.gmtime(rows[k][0])), False)
-        if ok_liq and c[k] > ma50 and mkt_ok:
-            if entry_kind == "breakout":
-                sig = c[k] > hi20 and v[k] >= 1.5 * (sum(v[k - 20:k]) / 20)
-            else:
-                rng = (max(h[k - 9:k + 1]) - min(l[k - 9:k + 1])) / c[k]
-                sig = hi20 * 0.97 <= c[k] <= hi20 and rng < 0.08
+        if not mkt_ok:
+            sig = False
+        elif entry_kind == "breakout":   # the live S1 rule, exactly (scripts/swing.py)
+            sig = swing.signal(bars, k) is not None
+        else:                            # research only: not a live rule
+            rng = (max(h[k - 9:k + 1]) - min(l[k - 9:k + 1])) / c[k]
+            sig = ok_liq and c[k] > ma50 and hi20 * 0.97 <= c[k] <= hi20 and rng < 0.08
         if not sig:
             k += 1; continue
         e = o[k + 1]; stop = e - 2 * atr
@@ -83,7 +83,7 @@ def sim(rows, entry_kind, exit_kind, mkt=None):
             hiC = max(hiC, c[j])
             atrj = sum(tr[j - 13:j + 1]) / 14
             m50 = sum(c[j - 49:j + 1]) / 50
-            out = (exit_kind == "trail" and c[j] < hiC - 2.5 * atrj) or (exit_kind == "ma50" and c[j] < m50)
+            out = (exit_kind == "trail" and c[j] < swing.trail_level(hiC, atrj)) or (exit_kind == "ma50" and c[j] < m50)
             if out and j + 1 < n:
                 ex = o[j + 1]; j += 1; break
             j += 1

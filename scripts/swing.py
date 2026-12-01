@@ -18,10 +18,9 @@ Daily bars from Yahoo (free, can lag). Read-only: it never places orders.
 """
 import argparse, csv, datetime, gzip, importlib.util, json, os, sys, time
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-spec = importlib.util.spec_from_file_location("scan", os.path.join(ROOT, ".claude/skills/trader-scanner/scan.py"))
-scan = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(scan)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from common import ROOT, scanner
+scan = scanner()
 
 ETFS = ("SPY QQQ IWM DIA MDY RSP XLK XLF XLE XLV XLI XLY XLP XLU XLB XLRE XLC SMH SOXX IBB XBI KRE XHB ITB "
         "XRT IGV KWEB FXI EEM EFA EWJ EWZ INDA EWG GLD SLV GDX GDXJ USO UNG TLT IEF HYG LQD ARKK TAN URA COPX").split()
@@ -42,9 +41,13 @@ def bars(sym, rng="1y"):
     return out
 
 
-def atr14(b):
-    tr = [max(x["h"] - x["l"], abs(x["h"] - p["c"]), abs(x["l"] - p["c"])) for p, x in zip(b, b[1:])]
-    return sum(tr[-14:]) / 14 if len(tr) >= 14 else None
+def atr14(b, k=None):
+    """ATR(14) at bar k (default: the last bar)."""
+    k = len(b) - 1 if k is None else k
+    if k < 14:
+        return None
+    return sum(max(b[j]["h"] - b[j]["l"], abs(b[j]["h"] - b[j - 1]["c"]), abs(b[j]["l"] - b[j - 1]["c"]))
+               for j in range(k - 13, k + 1)) / 14
 
 
 def market_ok():
@@ -54,20 +57,27 @@ def market_ok():
     return c[-1] > ma, c[-1], ma
 
 
-def signal(b):
-    if len(b) < 60:
+def signal(b, k=None):
+    """The S1 entry signal on bar k's close (default: the last bar). The live scan and
+    backtest/swing_backtest.py both call this, so they test the same rule."""
+    k = len(b) - 1 if k is None else k
+    if k < 59:
         return None
-    c = [x["c"] for x in b]; v = [x["v"] for x in b]
-    last = b[-1]
-    hi20 = max(c[-21:-1]); ma50 = sum(c[-50:]) / 50
-    av_v = sum(v[-21:-1]) / 20; av_dv = sum(c[j] * v[j] for j in range(len(b) - 21, len(b) - 1)) / 20
-    a = atr14(b)
+    last = b[k]
+    hi20 = max(x["c"] for x in b[k - 20:k]); ma50 = sum(x["c"] for x in b[k - 49:k + 1]) / 50
+    av_v = sum(x["v"] for x in b[k - 20:k]) / 20; av_dv = sum(x["c"] * x["v"] for x in b[k - 20:k]) / 20
+    a = atr14(b, k)
     if a is None or a / last["c"] < 0.005:   # pinned stocks (pending buyouts) don't trend
         return None
-    if last["c"] < 5 or av_dv < 20e6 or last["c"] <= ma50 or last["c"] <= hi20 or av_v <= 0 or v[-1] < 1.5 * av_v:
+    if last["c"] < 5 or av_dv < 20e6 or last["c"] <= ma50 or last["c"] <= hi20 or av_v <= 0 or last["v"] < 1.5 * av_v:
         return None
-    return {"close": round(last["c"], 4), "hi20": round(hi20, 4), "ma50": round(ma50, 4), "atr": round(atr14(b), 4),
-            "vol_x": round(v[-1] / av_v, 2), "dollar_volume": round(last["c"] * v[-1])}
+    return {"close": round(last["c"], 4), "hi20": round(hi20, 4), "ma50": round(ma50, 4), "atr": round(a, 4),
+            "vol_x": round(last["v"] / av_v, 2), "dollar_volume": round(last["c"] * last["v"])}
+
+
+def trail_level(high_close, atr):
+    """The S1 trailing exit: sell on a close below this."""
+    return high_close - 2.5 * atr
 
 
 def cmd_scan(a):
@@ -132,7 +142,7 @@ def cmd_trail(a):
         b = [x for x in bars(r["symbol"], "6mo")]
         since = [x for x in b if x["d"] >= r["entry_date"]]
         hc = max([float(r.get("high_close") or 0)] + [x["c"] for x in since])
-        atr = atr14(b); trail = hc - 2.5 * atr; last = b[-1]["c"]
+        atr = atr14(b); trail = trail_level(hc, atr); last = b[-1]["c"]
         action = "SELL (close below trail)" if last < trail else "HOLD"
         print("%-6s last %.2f  high close %.2f  trail %.2f  stop %.2f  -> %s" % (r["symbol"], last, hc, trail, float(r["stop"]), action))
         for x in allr:

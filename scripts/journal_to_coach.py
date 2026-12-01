@@ -12,11 +12,12 @@ never go looking for skills that aren't installed.
 One R = $500 (RULES.md). Fields our journal cannot know (emotions, reflection)
 are left out, and the coach marks them as unclear.
 """
-import argparse, csv, json, os
+import argparse, csv, json, os, sys
 from collections import defaultdict
 
-R_USD = 500.0
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from common import R_USD
 
 
 def main():

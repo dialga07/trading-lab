@@ -31,9 +31,9 @@ import argparse, csv, datetime, gzip, importlib.util, json, os, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-spec = importlib.util.spec_from_file_location("scan", os.path.join(ROOT, ".claude/skills/trader-scanner/scan.py"))
-scan = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(scan)
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+from common import scanner
+scan = scanner()
 
 ETFS = ["SPY", "QQQ", "IWM", "DIA", "XLK", "XLF", "XLE", "SMH"]
 N_RANGE = 3                      # 15-minute range = three 5-minute bars
