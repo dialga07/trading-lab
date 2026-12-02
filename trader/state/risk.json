@@ -1,45 +1,160 @@
 {
-  "date": "2026-12-01",
-  "now_new_york": "2026-12-01 15:28",
+  "date": "2026-12-02",
+  "now_new_york": "2026-12-02 09:54",
   "paper": true,
   "results": [
     {
       "index": 1,
-      "symbol": "WDC",
+      "symbol": "QQQ",
       "side": "buy",
       "kind": "entry",
-      "amount": "74 shares",
-      "value_usd": 24670.86,
-      "entry_ref": 333.39,
+      "amount": "37 shares",
+      "value_usd": 24745.97,
+      "entry_ref": 668.81,
       "entry_ref_from": "plan",
-      "stop": 327.16,
-      "target": 345.85,
-      "risk_per_share": 6.23,
-      "max_loss": 461.02,
-      "reward_risk": 2.0,
-      "fingerprint": "a1d1a41aa0282f47",
+      "stop": 665.28,
+      "target": 674.28,
+      "risk_per_share": 3.53,
+      "max_loss": 130.61,
+      "reward_risk": 1.55,
+      "fingerprint": "69708019d739a270",
       "verdict": "PASS",
       "reasons": [],
       "warnings": [],
       "info": [
-        "entry 333.39 (the plan's entry), stop 327.16, target 345.85: risk 6.23 a share",
-        "max loss $461.02 (limit $500), reward:risk 2.00 (min 1.5)"
+        "entry 668.81 (the plan's entry), stop 665.28, target 674.28: risk 3.53 a share",
+        "max loss $130.61 (limit $750), reward:risk 1.55 (min 1.5)"
+      ]
+    },
+    {
+      "index": 2,
+      "symbol": "SPY",
+      "side": "buy",
+      "kind": "entry",
+      "amount": "33 shares",
+      "value_usd": 24440.79,
+      "entry_ref": 740.63,
+      "entry_ref_from": "plan",
+      "stop": 738.01,
+      "target": 744.91,
+      "risk_per_share": 2.62,
+      "max_loss": 86.46,
+      "reward_risk": 1.63,
+      "fingerprint": "21874371cc9b65f6",
+      "verdict": "PASS",
+      "reasons": [],
+      "warnings": [],
+      "info": [
+        "entry 740.63 (the plan's entry), stop 738.01, target 744.91: risk 2.62 a share",
+        "max loss $86.46 (limit $750), reward:risk 1.63 (min 1.5)"
+      ]
+    },
+    {
+      "index": 3,
+      "symbol": "AMD",
+      "side": "buy",
+      "kind": "entry",
+      "amount": "53 shares",
+      "value_usd": 24698.53,
+      "entry_ref": 466.01,
+      "entry_ref_from": "plan",
+      "stop": 457.2,
+      "target": 480.93,
+      "risk_per_share": 8.81,
+      "max_loss": 466.93,
+      "reward_risk": 1.69,
+      "fingerprint": "3949f9241cf5f5e3",
+      "verdict": "PASS",
+      "reasons": [],
+      "warnings": [],
+      "info": [
+        "entry 466.01 (the plan's entry), stop 457.20, target 480.93: risk 8.81 a share",
+        "max loss $466.93 (limit $750), reward:risk 1.69 (min 1.5)"
+      ]
+    },
+    {
+      "index": 4,
+      "symbol": "LLY",
+      "side": "buy",
+      "kind": "entry",
+      "amount": "11 shares",
+      "value_usd": 15601.41,
+      "entry_ref": 1418.31,
+      "entry_ref_from": "plan",
+      "stop": 1404.04,
+      "target": 1446.85,
+      "risk_per_share": 14.27,
+      "max_loss": 156.97,
+      "reward_risk": 2.0,
+      "fingerprint": "3ce4ff8df35b9677",
+      "verdict": "PASS",
+      "reasons": [],
+      "warnings": [],
+      "info": [
+        "entry 1418.31 (the plan's entry), stop 1404.04, target 1446.85: risk 14.27 a share",
+        "max loss $156.97 (limit $750), reward:risk 2.00 (min 1.5)"
+      ]
+    },
+    {
+      "index": 5,
+      "symbol": "MRNA",
+      "side": "buy",
+      "kind": "entry",
+      "amount": "4 shares",
+      "value_usd": 1028.96,
+      "entry_ref": 257.24,
+      "entry_ref_from": "plan",
+      "stop": 244.06,
+      "target": 278.35,
+      "risk_per_share": 13.18,
+      "max_loss": 52.72,
+      "reward_risk": 1.6,
+      "fingerprint": "0fd7e4a8b70dbf0c",
+      "verdict": "PASS",
+      "reasons": [],
+      "warnings": [],
+      "info": [
+        "entry 257.24 (the plan's entry), stop 244.06, target 278.35: risk 13.18 a share",
+        "max loss $52.72 (limit $750), reward:risk 1.60 (min 1.5)"
+      ]
+    },
+    {
+      "index": 6,
+      "symbol": "CRWV",
+      "side": "buy",
+      "kind": "entry",
+      "amount": "3 shares",
+      "value_usd": 159.0,
+      "entry_ref": 53.0,
+      "entry_ref_from": "plan",
+      "stop": 50.3,
+      "target": 57.11,
+      "risk_per_share": 2.7,
+      "max_loss": 8.1,
+      "reward_risk": 1.52,
+      "fingerprint": "c85808804fabac45",
+      "verdict": "BLOCK",
+      "reasons": [
+        "cash: leaves $10,042.41 cash, under your 10% buffer of $10,071.71"
+      ],
+      "warnings": [],
+      "info": [
+        "entry 53.00 (the plan's entry), stop 50.30, target 57.11: risk 2.70 a share",
+        "max loss $8.10 (limit $750), reward:risk 1.52 (min 1.5)"
       ]
     }
   ],
-  "pass": 1,
-  "block": 0,
-  "warnings": [
-    "no price for NEE: valued at its cost basis $24,998.76"
-  ],
-  "cash_after": 50731.6,
+  "pass": 5,
+  "block": 1,
+  "warnings": [],
+  "cash_after": 10201.41,
   "today": {
-    "orders_placed": 7,
-    "entries_placed": 7,
-    "loss_at_risk": 1412.52,
+    "orders_placed": 0,
+    "entries_placed": 0,
+    "loss_at_risk": 0.0,
     "day_trades_5d": null
   },
-  "prices_as_of": "2026-12-01T20:28:00Z",
-  "checked_at": "2026-12-01T20:28:27Z",
+  "prices_as_of": "2026-12-02T14:53:40Z",
+  "checked_at": "2026-12-02T14:54:50Z",
   "orders_file": "trader/orders.json"
 }

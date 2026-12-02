@@ -1,27 +1,27 @@
 {
-  "cash": 50739.0,
+  "cash": 60460.44,
   "positions": [
     {
-      "ticker": "NEE",
-      "shares": 293.0,
+      "ticker": "LLY",
+      "shares": 11.0,
       "lots": [
         {
-          "id": "NEE-1",
-          "date": "2026-12-01",
-          "shares": 293.0,
-          "cost": 24998.76
+          "id": "LLY-1",
+          "date": "2026-12-02",
+          "shares": 11.0,
+          "cost": 15512.2
         }
       ]
     },
     {
-      "ticker": "WDC",
-      "shares": 74.0,
+      "ticker": "QQQ",
+      "shares": 37.0,
       "lots": [
         {
-          "id": "WDC-1",
-          "date": "2026-12-01",
-          "shares": 74.0,
-          "cost": 24663.46
+          "id": "QQQ-1",
+          "date": "2026-12-02",
+          "shares": 37.0,
+          "cost": 24744.43
         }
       ]
     }
