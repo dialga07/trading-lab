@@ -111,11 +111,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--hits", action="append", required=True)
     ap.add_argument("--cash", type=float, required=True, help="paper account cash now (get_account_info)")
-    ap.add_argument("--cutoff", default="09:50", help="latest breakout bar close, New York (RULES step 4)")
+    ap.add_argument("--cutoff", default="09:50", help='latest breakout bar close, New York, or "auto": the latest scan time in config scan_times')
     ap.add_argument("--since", help="intraday runs: only breakouts whose first close came after this (the previous run's cutoff)")
     ap.add_argument("--now", help='New York time "YYYY-MM-DD HH:MM" (tests)')
     ap.add_argument("--offline", help="folder of saved 5-minute charts (tests)")
     ap.add_argument("--no-news", action="store_true", help="skip the news check (tests)")
+    ap.add_argument("--print-cut", action="store_true", help='print "CUT SINCE" for --cutoff/--since auto and exit')
     ap.add_argument("--write", action="store_true")
     ap.add_argument("--json", action="store_true", help="print the GO plans as JSON only (live tests: no files written)")
     a = ap.parse_args()
@@ -125,6 +126,17 @@ def main():
     cfg = config()
     now_utc = entry.parse_now(a.now)
     today = entry.to_eastern(now_utc).date()
+    times = sorted(cfg.get("scan_times") or ["09:50"])
+    hm = entry.to_eastern(now_utc).strftime("%H:%M")
+    if a.cutoff == "auto":  # the scheduled scan this run belongs to: the latest one at or before now
+        past = [t for t in times if t <= hm]
+        a.cutoff = past[-1] if past else times[0]
+    if a.since == "auto":   # the scan before it (none for the first scan of the day)
+        i = times.index(a.cutoff) if a.cutoff in times else 0
+        a.since = times[i - 1] if i > 0 else None
+    if a.print_cut:
+        print(a.cutoff, a.since or "none")
+        return 0
     cut = datetime.datetime.combine(today, datetime.time(*map(int, a.cutoff.split(":"))))
 
     syms = hits_from(a.hits)

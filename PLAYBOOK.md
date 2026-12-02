@@ -72,12 +72,14 @@ Do every step even on a quiet day, and always end by committing and pushing.
 9. Log the day in `journal/days.csv` (`traded N` / `no setups`), then run
    `git add -A && git commit -m "morning YYYY-MM-DD" && git push`.
 
-## A2. Intraday run (every 30 minutes: :22 and :52 from 10:22 to 15:22, and 15:35 ET)
+## A2. Intraday run (every 10 minutes, 10:00 to 15:40 ET)
 
-Same as section A with these differences. CUT = the last 5-minute bar close
-before the run (10:22 -> 10:20, 11:52 -> 11:50, 15:35 -> 15:30). SINCE = the
-previous run's CUT, i.e. 30 minutes earlier (9:50 for the 10:22 run, 10:20 for
-10:52, 15:20 for 15:35). Live runs (3 minutes later; 15:37 for the last) use the same CUT and SINCE.
+Same as section A with these differences. Get this run's scan times with
+`python3 scripts/screen_candidates.py --hits trader/watchlist.json --cash 1 --cutoff auto --since auto --print-cut`:
+it prints `CUT SINCE` (e.g. `11:30 11:20`): CUT is this run's scan time, SINCE the
+previous one, both from `scan_times` in trader/config.json. Live runs use the same.
+Runs overlap now: before each order also check `get_orders` (open) for that symbol,
+and never buy a symbol another run already holds or has an open order for.
 - **First, sync with Alpaca:** for each of today's rows in `journal/trades.csv`
   with no exit, check `get_orders` (closed, today, nested). If its bracket stop
   or target filled, fill in the exit in the journal and record it with
@@ -85,11 +87,11 @@ previous run's CUT, i.e. 30 minutes earlier (9:50 for the 10:22 run, 10:20 for
   before trader-risk runs (otherwise it blocks everything on stale cash).
 - Skip A step 3c (swing buys happen in the morning run only).
 - Step 4: `scan.py orb --at CUT` (both scans, ETF hits to `trader/etf_hits.json`).
-- Step 5: `screen_candidates.py ... --cash CASH --cutoff CUT --since SINCE --write`.
+- Step 5: `screen_candidates.py ... --cash CASH --cutoff auto --since auto --write`.
 - Steps 6-8 as written; stocks already traded today are refused by preflight D6.
 - Journal rows use setup `orb-late` (from `trader/screen.json`), so stats can
   compare them with the 9:50 entries.
-- The 15:22 and 15:35 runs: append each trade to `journal/trades.csv`, commit and
+- Every intraday run: append each trade to `journal/trades.csv`, commit and
   push **right after its fill**, so the 15:47 close run sees it.
 - Step 9: log `intraday HH:MM traded N` (or `no setups`) in `journal/days.csv`,
   commit `intraday YYYY-MM-DD HH:MM` and push (`git pull --rebase` first if the
@@ -162,4 +164,10 @@ which trades get taken.
    proposal in `reviews/proposals.md` for the owner (and the monthly review).
 5. Append one line to `journal/codecheck.csv` (`date,changed,summary`), commit
    `code check YYYY-MM-DD`, push. Report in 3 lines, in plain words.
+
+## Saving work (all runs)
+
+Commit, then `git push`. If the push is rejected because another run pushed first:
+`git pull --rebase -X theirs` and push again. Journal CSVs merge by keeping both
+sides' rows (.gitattributes); for working files in trader/ the newer run's copy wins.
 

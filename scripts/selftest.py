@@ -54,6 +54,12 @@ try:
 except Exception as e:
     check("screener: --since skips an already-seen breakout", False, str(e))
 
+# 3b. scan times: each run finds its own cut and the previous one
+outs = [run(["scripts/screen_candidates.py", "--hits", hits, "--cash", "1", "--cutoff", "auto", "--since", "auto",
+             "--print-cut", "--now", "2026-12-02 " + t]).stdout.strip() for t in ("09:51", "10:03", "15:41")]
+check("scan times: 9:51->09:50/none, 10:03->10:00/09:50, 15:41->15:40/15:30",
+      outs == ["09:50 none", "10:00 09:50", "15:40 15:30"], str(outs))
+
 # 4. final pre-order check: entry window 9:45-15:45
 cfg = json.load(open(os.path.join(ROOT, "trader", "config.json")))
 check("config: entries 09:45-15:45, $500 risk", cfg.get("no_entries_before") == "09:45" and

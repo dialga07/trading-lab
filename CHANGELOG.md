@@ -106,3 +106,13 @@ Late manual run from the setup session: the 10:17 routine had no repo access.
 - The 15:42/15:44 runs could never order before the 15:45 cutoff (a run needs
   5-7 minutes; the 15:42 run on Dec 1 ran out of time). Now 15:35 / 15:37, CUT
   15:30, SINCE 15:20. Entry window unchanged (9:45-15:45).
+
+## 2026-12-02: scans every 10 minutes (owner's request: equal intervals)
+- Scan times 9:50, 10:00 ... 15:40 every 10 minutes, paper and live
+  (`scan_times` in trader/config.json). `screen_candidates.py --cutoff auto
+  --since auto` finds each run's own window, so routines carry no hard-coded times.
+- Runs can overlap: journal CSVs merge by union (.gitattributes), pushes use
+  `git pull --rebase -X theirs`, and each order first checks Alpaca for an open
+  position or order in that symbol.
+- Last buys 15:40 (orders by 15:45), paper sell-all 15:47, live sell-all 15:49,
+  paper safety sell 15:55.
