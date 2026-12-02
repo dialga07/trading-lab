@@ -1,5 +1,5 @@
 {
-  "cash": 41405.14,
+  "cash": 43134.18,
   "positions": [
     {
       "ticker": "MSCI",
@@ -10,18 +10,6 @@
           "date": "2026-12-02",
           "shares": 36.0,
           "cost": 23705.28
-        }
-      ]
-    },
-    {
-      "ticker": "CVX",
-      "shares": 8.0,
-      "lots": [
-        {
-          "id": "CVX-1",
-          "date": "2026-12-02",
-          "shares": 8.0,
-          "cost": 1737.44
         }
       ]
     },

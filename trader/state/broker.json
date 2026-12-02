@@ -1319,6 +1319,16 @@
       "reply": "yes - standing paper authorization from the account owner",
       "paper": true,
       "broker": "alpaca"
+    },
+    {
+      "at": "2026-12-02T13:36:14-05:00",
+      "date": "2026-12-02",
+      "status": "filled",
+      "symbol": "CVX",
+      "side": "sell",
+      "qty": "8",
+      "price": 216.13,
+      "plain": "SELL 8 CVX at 216.13"
     }
   ]
 }

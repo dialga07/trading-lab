@@ -1,32 +1,9 @@
 {
   "created_by": "trader-budget",
-  "created_at": "2026-12-02T18:23:13Z",
+  "created_at": "2026-12-02T18:39:01Z",
   "status": "proposed",
   "paper": true,
   "note": "Proposals only. Nothing is placed until trader-risk passes each order and you say yes to it in the chat.",
   "source": "scripts/screen_candidates.py 2026-12-02",
-  "orders": [
-    {
-      "symbol": "BKNG",
-      "side": "buy",
-      "qty": "139",
-      "type": "market",
-      "time_in_force": "day",
-      "order_class": "bracket",
-      "take_profit_limit_price": "154.50",
-      "stop_loss_stop_price": "150.90",
-      "why": "orb-late on BKNG: 139 shares, bound by your $187.50 max loss per trade (139 x 1.34 = $186.26 at the stop)",
-      "plan": {
-        "entry": 152.24,
-        "stop": 150.9,
-        "target": 154.5,
-        "risk_per_share": 1.34,
-        "max_loss": 186.26,
-        "setup": "orb-late",
-        "entry_time": "1:20 PM",
-        "flat_by": "15:55"
-      },
-      "client_order_id": "tl-20261202-BKNG-1"
-    }
-  ]
+  "orders": []
 }
