@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Profit lock (RULES step 7b, owner 2026-12-02): once an open day trade has been up
-by its full risk (1R), raise its stop to entry + 0.5R, so half that gain is kept.
+"""Profit lock + trailing stop (RULES step 7b, owner 2026-12-02): once an open day
+trade has been up by its full risk (1R), raise its stop to entry + 0.5R, so half that
+gain is kept, then trail it 1R below the highest price since entry.
 
     python3 scripts/profit_lock.py [--live] [--now "YYYY-MM-DD HH:MM"] [--mark SYM --stop P]
 
@@ -12,8 +13,9 @@ that needs action:
               the OCO with the same target and the new stop)
   sell_now    it reached +1R but the price is already at or below new_stop: sell
               at market now (the raised stop would trigger at once)
-Trades already locked (notes contain "locked_stop=") are skipped. After the broker
-change, record it: --mark SYM --stop P adds "locked_stop=P" to that trade's notes.
+Then the stop TRAILS: every run it moves up to the highest high since entry minus 1R
+whenever that is higher (it never moves down). After each broker change, record it:
+--mark SYM --stop P adds "locked_stop=P" to that trade's notes (the last one counts).
 The journal's stop column keeps the original stop, so R stays the original risk.
 """
 import argparse, csv, datetime, json, math, os, sys
@@ -21,17 +23,23 @@ import argparse, csv, datetime, json, math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import path, scanner
 
-LOCK_AT_R, KEEP_R = 1.0, 0.5
+LOCK_AT_R, KEEP_R, TRAIL_R = 1.0, 0.5, 1.0
 
 
-def decide(entry, stop, highs, last):
-    """Pure rule (tested in selftest): None, or (action, new_stop)."""
+def decide(entry, stop, highs, last, current=None):
+    """Pure rule (tested in selftest): None, or (action, new_stop).
+    Once the high since entry reaches entry + 1R: stop = the higher of entry + 0.5R
+    (profit lock) and the highest high - 1R (trailing stop). It only ever moves up:
+    nothing is returned unless the new stop is above `current` (the stop in place now)."""
     risk = entry - stop
     if risk <= 0 or not highs:
         return None
-    if max(highs) < entry + LOCK_AT_R * risk:
+    hi = max(highs)
+    if hi < entry + LOCK_AT_R * risk:
         return None
-    new_stop = math.floor((entry + KEEP_R * risk) * 100) / 100.0
+    new_stop = math.floor(max(entry + KEEP_R * risk, hi - TRAIL_R * risk) * 100) / 100.0
+    if current is not None and new_stop <= current + 0.004:
+        return None
     return ("sell_now" if last is not None and last <= new_stop else "raise_stop"), new_stop
 
 
@@ -51,8 +59,14 @@ def journal(live):
 
 
 def open_today(rows, day):
-    return [r for r in rows if r.get("date") == day and not (r.get("exit") or "").strip()
-            and "locked_stop=" not in (r.get("notes") or "")]
+    return [r for r in rows if r.get("date") == day and not (r.get("exit") or "").strip()]
+
+
+def current_stop(r):
+    """The stop in place now: the last locked_stop= in the notes, else the original stop."""
+    import re
+    m = re.findall(r"locked_stop=([0-9.]+)", r.get("notes") or "")
+    return float(m[-1]) if m else float(r["stop"])
 
 
 def mark(file, sym, day, stop):
@@ -97,7 +111,7 @@ def main():
         bars = [b for b in scan.session_bars(series, now.date(), now) if b["start"] >= start]
         highs = [b["h"] for b in bars if b.get("h") is not None]
         last = (series.get("meta") or {}).get("regularMarketPrice") or (bars[-1]["c"] if bars else None)
-        d = decide(entry, stop, highs, last)
+        d = decide(entry, stop, highs, last, current_stop(r) if "locked_stop=" in (r.get("notes") or "") else None)
         if d:
             out.append({"symbol": sym, "action": d[0], "new_stop": d[1], "entry": entry, "stop": stop,
                         "qty": r.get("qty"), "high_since_entry": max(highs), "last": last})

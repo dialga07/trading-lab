@@ -49,7 +49,9 @@ kept in the journal but not counted. See `CHANGELOG.md`.)
    **15:50 ET** flatten (market sell).
    **7b. Profit lock (owner, 2026-12-02, from 2026-12-02 on, paper and live):** once
    an open trade's high since entry reaches entry + 1R (R = entry - original stop),
-   its stop is raised to entry + 0.5R, so half that gain is kept. Every 10-minute
+   its stop is raised to entry + 0.5R, so half that gain is kept, and from then on
+   it TRAILS 1R below the highest price since entry (it only moves up; owner
+   2026-12-02: "trailing stop to secure profits"). Every 10-minute
    run checks with `python3 scripts/profit_lock.py` (`--live` for live trades) and
    moves the broker stop; if the price is already below the new stop it sells at
    once. Backtest (backtest/lock_test.py, 59 days, top 3 a day): win rate 38% ->

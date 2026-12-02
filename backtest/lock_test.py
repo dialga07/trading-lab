@@ -55,7 +55,7 @@ def exit_with(after, fill, stop0, target, flat, how):
             return b["o"], "stop"
         if b["l"] <= stop:
             return stop, ("stop" if stop < fill else "locked")
-        if b["h"] >= target:
+        if target is not None and b["h"] >= target:
             return (b["o"] if b["o"] > target else target), "target"
         hi = max(hi, b["h"])
         # move the stop for the NEXT bar
@@ -68,6 +68,13 @@ def exit_with(after, fill, stop0, target, flat, how):
         elif how == "trail 1R" and (armed or hi >= fill + risk):
             armed = True
             stop = max(stop, hi - risk)
+        elif how.startswith("lock+trail") and (armed or hi >= fill + risk):
+            armed = True
+            gap = float(how.split()[1].rstrip("R"))
+            stop = max(stop, fill + 0.5 * risk, hi - gap * risk)
+        elif how.startswith("trail-from-start") :
+            gap = float(how.split()[1].rstrip("R"))
+            stop = max(stop, hi - gap * risk)
     return after[-1]["c"], "flatten"
 
 
@@ -86,7 +93,9 @@ def main():
         t, _, _ = orb.simulate_day(d, data, prev)
         for tr in t:
             entries.append((d, tr))
-    ways = ("fixed", "BE at +1R", "BE at +0.5R", "lock 0.5R at 1R", "trail 1R")
+    ways = ("fixed", "lock 0.5R at 1R", "trail 1R", "lock+trail 1R", "lock+trail 0.75R", "lock+trail 0.5R",
+            "trail-from-start 1R", "trail-from-start 0.75R",
+            "lock+trail 1R no target", "lock+trail 1.5R no target", "lock+trail 2R no target")
     res = {w: [] for w in ways}
     reasons = {w: {} for w in ways}
     for d, tr in entries:
@@ -96,7 +105,8 @@ def main():
         after = [b for b in orb.bars_with_open(data[tr["symbol"]][d], d) if b["start"] >= cut]
         fill, stop, target = float(tr["entry"]), float(tr["stop"]), float(tr["target"])
         for w in ways:
-            ex, why = exit_with(after, fill, stop, target, flat, w)
+            runner = w.endswith("no target")
+            ex, why = exit_with(after, fill, stop, None if runner else target, flat, w.replace(" no target", ""))
             res[w].append((ex - fill) / (fill - stop) - COST_R)
             reasons[w][why] = reasons[w].get(why, 0) + 1
     n = len(entries)

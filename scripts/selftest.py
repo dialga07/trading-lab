@@ -75,6 +75,8 @@ import profit_lock as pl
 check("profit lock: not yet +1R -> no change", pl.decide(100, 98, [101.5, 101.9], 101.8) is None)
 check("profit lock: reached +1R -> raise stop to 101.00", pl.decide(100, 98, [101.0, 102.1], 101.7) == ("raise_stop", 101.0))
 check("profit lock: reached +1R, now 100.90 -> sell now", pl.decide(100, 98, [102.3], 100.9) == ("sell_now", 101.0))
+check("trailing stop: high 104.50 -> stop 102.50 (high - 1R)", pl.decide(100, 98, [104.5], 104.0, 101.0) == ("raise_stop", 102.5))
+check("trailing stop: never moves down (already 102.50)", pl.decide(100, 98, [103.9], 103.0, 102.5) is None)
 
 # 4. final pre-order check: entry window 9:45-15:45
 cfg = json.load(open(os.path.join(ROOT, "trader", "config.json")))

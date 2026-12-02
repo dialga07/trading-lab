@@ -167,3 +167,11 @@ Late manual run from the setup session: the 10:17 routine had no repo access.
 - Backtest (backtest/lock_test.py, top 3 a day, 59 days): win 38% -> 47%, average
   -0.05R -> +0.01R, worst losing run 31.9R -> 18.3R. Not yet statistically proven.
 - Selftest covers the rule; debug_check runs the script daily.
+
+## 2026-12-02: trailing stop after the profit lock (owner's request)
+- profit_lock.py: after +1R the stop is max(entry + 0.5R, highest high - 1R) and
+  keeps rising every run (never down); paper moves the Alpaca stop leg, live
+  replaces the Robinhood OCO. Selftest covers trail and no-move-down.
+- Backtest (lock_test.py, top 3 a day): with the 2R target kept, lock+trail is about
+  the same as the lock alone (+0.003R vs +0.007R). Without a fixed target it was
+  +0.063R, worst run 15.2R: proposed to the owner, not applied.
