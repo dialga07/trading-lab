@@ -1178,6 +1178,37 @@
       "qty": "11",
       "price": 1412.877273,
       "plain": "SELL 11 LLY at 1412.88"
+    },
+    {
+      "at": "2026-12-02T12:15:28-05:00",
+      "date": "2026-12-02",
+      "index": 1,
+      "fingerprint": "f0233c91af3131f2",
+      "symbol": "DDOG",
+      "side": "buy",
+      "qty": "51",
+      "kind": "entry",
+      "max_loss": 185.64,
+      "stop": 180.44,
+      "plain": "BUY 51 DDOG, market, good for today / stop-loss 180.44 / take-profit 190.76 / max loss about $185.64 if the stop fills at 180.44 (it can fill worse in a fast market)",
+      "status": "approved",
+      "reply": "yes - standing paper authorization from the account owner",
+      "paper": true,
+      "broker": "alpaca"
+    },
+    {
+      "at": "2026-12-02T12:15:38-05:00",
+      "date": "2026-12-02",
+      "index": 1,
+      "fingerprint": "f0233c91af3131f2",
+      "symbol": "DDOG",
+      "side": "buy",
+      "plain": "BUY 51 DDOG, market, good for today / stop-loss 180.44 / take-profit 190.76 / max loss about $185.64 if the stop fills at 180.44 (it can fill worse in a fast market)",
+      "status": "denied",
+      "qty": "51",
+      "kind": "entry",
+      "max_loss": 185.64,
+      "stop": 180.44
     }
   ]
 }
