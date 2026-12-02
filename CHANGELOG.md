@@ -158,3 +158,12 @@ Late manual run from the setup session: the 10:17 routine had no repo access.
   for strong picks (reward:risk >= 2 and target profit >= 2% of the balance);
   every live trade must have target profit >= 1% of the balance. The 40% cap, cash
   only, broker stops and the MCP-only rule never flex. Paper rules stay fixed.
+
+## 2026-12-02: profit lock on winning trades, paper and live (owner's choice)
+- RULES 7b: once a trade's high since entry reaches +1R, its stop moves to
+  entry + 0.5R. `scripts/profit_lock.py` finds the trades (raise_stop / sell_now)
+  every 10-minute run; paper moves the Alpaca bracket stop, live replaces the
+  Robinhood OCO. Entries unchanged; exits before/after this date are reported apart.
+- Backtest (backtest/lock_test.py, top 3 a day, 59 days): win 38% -> 47%, average
+  -0.05R -> +0.01R, worst losing run 31.9R -> 18.3R. Not yet statistically proven.
+- Selftest covers the rule; debug_check runs the script daily.

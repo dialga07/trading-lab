@@ -39,3 +39,4 @@ Caveat: the 95% ranges overlap, so it is a likely improvement, not a proven one.
 Needs the owner's yes; to run it, each 10-minute run would raise the stop of any
 open trade that reached +1R (Alpaca: replace the bracket's stop leg; Robinhood:
 replace the OCO).
+Owner (2026-12-02): yes, option 2 (paper and live). Applied as RULES 7b from 2026-12-02.

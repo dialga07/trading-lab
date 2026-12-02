@@ -70,6 +70,12 @@ kept, removed = jd.dedupe([{"date": "d", "symbol": "JPM", "entry_time": "10:01",
 check("journal: merge duplicate removed, closed copy kept in place",
       removed == 1 and [(r["symbol"], r["exit"]) for r in kept] == [("JPM", "325.10"), ("SN", "")])
 
+# 3d. profit lock: up 1R -> stop to entry + 0.5R; already back below it -> sell now
+import profit_lock as pl
+check("profit lock: not yet +1R -> no change", pl.decide(100, 98, [101.5, 101.9], 101.8) is None)
+check("profit lock: reached +1R -> raise stop to 101.00", pl.decide(100, 98, [101.0, 102.1], 101.7) == ("raise_stop", 101.0))
+check("profit lock: reached +1R, now 100.90 -> sell now", pl.decide(100, 98, [102.3], 100.9) == ("sell_now", 101.0))
+
 # 4. final pre-order check: entry window 9:45-15:45
 cfg = json.load(open(os.path.join(ROOT, "trader", "config.json")))
 check("config: entries 09:45-15:45, risk ceiling $750", cfg.get("no_entries_before") == "09:45" and

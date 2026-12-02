@@ -47,6 +47,14 @@ kept in the journal but not counted. See `CHANGELOG.md`.)
 6. **Size:** `size.py`, risking the **risk budget** for that run ($125-$750; $500 x time x market x today, see "Risk budget").
 7. **Exit:** whichever comes first: the bracket's stop, its target, or the
    **15:50 ET** flatten (market sell).
+   **7b. Profit lock (owner, 2026-12-02, from 2026-12-02 on, paper and live):** once
+   an open trade's high since entry reaches entry + 1R (R = entry - original stop),
+   its stop is raised to entry + 0.5R, so half that gain is kept. Every 10-minute
+   run checks with `python3 scripts/profit_lock.py` (`--live` for live trades) and
+   moves the broker stop; if the price is already below the new stop it sells at
+   once. Backtest (backtest/lock_test.py, 59 days, top 3 a day): win rate 38% ->
+   47%, average about -0.05R -> +0.01R, worst losing run 31.9R -> 18.3R. Entries
+   are unchanged; report cards show results before and after this date.
 8. **Hard limits:** `trader-risk` must PASS (per trade: stop, $500 max loss,
    reward:risk 1.5, order cap, cash, no margin). No daily trade or loss limit. No
    entries after 15:45.
@@ -305,7 +313,12 @@ Every live entry routine follows these, with the limits from
 5. **Skip:** already traded today, held, open order on the account, earnings today
    or since yesterday's close, fresh price not between stop and target,
    reward:risk under 1.5, qty under 1, cash under $10, or after 15:45 ET.
-6. **Never flexible:** the 40% loss cap (open risk counted), cash only, a broker
+6. **Profit lock first:** before any buy, run `python3 scripts/profit_lock.py --live`.
+   For each raise_stop: replace that position's OCO (cancel it, then
+   review_advanced_order + place_advanced_order with the same qty and target and
+   stop_loss_stop_price = new_stop); for each sell_now: cancel the OCO and sell the
+   qty at market. Then `python3 scripts/profit_lock.py --live --mark SYM --stop P`.
+7. **Never flexible:** the 40% loss cap (open risk counted), cash only, a broker
    stop + target (OCO) on every position, the MCP account only, sold by 15:49.
 Paper trading keeps its fixed rules, so the paper test stays a fair measure.
 

@@ -81,6 +81,12 @@ it prints `CUT SINCE` (e.g. `11:30 11:20`): CUT is this run's scan time, SINCE t
 previous one, both from `scan_times` in trader/config.json. Live runs use the same.
 Runs overlap now: before each order also check `get_orders` (open) for that symbol,
 and never buy a symbol another run already holds or has an open order for.
+- **Profit lock (RULES 7b), right after the sync below:** run
+  `python3 scripts/profit_lock.py`. For each "raise_stop": `get_orders` (open,
+  nested, that symbol), find the bracket's stop leg and `replace_order_by_id` it
+  with stop_price = new_stop. For each "sell_now": cancel that symbol's bracket legs
+  and market-sell the journal qty (exit_reason "locked"). After each change run
+  `python3 scripts/profit_lock.py --mark SYM --stop NEW_STOP`, then commit and push.
 - **First, sync with Alpaca:** for each of today's rows in `journal/trades.csv`
   with no exit, check `get_orders` (closed, today, nested). If its bracket stop
   or target filled, fill in the exit in the journal and record it with
@@ -115,7 +121,7 @@ and never buy a symbol another run already holds or has an open order for.
    `date,symbol,entry,stop,target,px_1545,qualified` to `journal/hold_shadow.csv`.
    Also fill `next_close` on yesterday's qualified rows from `get_stock_snapshot`.
 4. For every day trade opened today, use `get_orders` (closed, today) to find how
-   it ended: `stop`, `target` or `flatten`. Fill in exit_time, exit, exit_reason
+   it ended: `stop`, `locked` (the raised stop filled, at or above the entry), `target` or `flatten`. Fill in exit_time, exit, exit_reason
    and r_multiple = (exit - entry) / (entry - stop) in `journal/trades.csv`.
 5. **S1 swing exits.** `python3 scripts/swing.py trail --write`. For each SELL:
    cancel its GTC stop order (`stop_order_id`), market sell its qty, and fill in

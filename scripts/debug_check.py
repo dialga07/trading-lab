@@ -57,6 +57,7 @@ for name, args, good in [
     ("risk budget", ["scripts/risk_budget.py", "--now", "2026-12-02 09:50", "--market", "neutral"],
      lambda c, o: '"risk_usd"' in o),
     ("swing trail", ["scripts/swing.py", "trail"], lambda c, o: c == 0),
+    ("profit lock", ["scripts/profit_lock.py"], lambda c, o: c == 0 and o.lstrip().startswith("[")),
     ("journal dedupe", ["scripts/journal_dedupe.py"], lambda c, o: c == 0),
 ]:
     c, o = run(args)
