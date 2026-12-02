@@ -1,29 +1,29 @@
 {
   "date": "2026-12-02",
-  "now_new_york": "2026-12-02 12:15",
+  "now_new_york": "2026-12-02 12:39",
   "paper": true,
   "results": [
     {
       "index": 1,
-      "symbol": "DDOG",
+      "symbol": "SAP",
       "side": "buy",
       "kind": "entry",
-      "amount": "51 shares",
-      "value_usd": 9388.08,
-      "entry_ref": 184.08,
+      "amount": "121 shares",
+      "value_usd": 24832.83,
+      "entry_ref": 205.23,
       "entry_ref_from": "plan",
-      "stop": 180.44,
-      "target": 190.76,
-      "risk_per_share": 3.64,
-      "max_loss": 185.64,
-      "reward_risk": 1.84,
-      "fingerprint": "f0233c91af3131f2",
+      "stop": 204.48,
+      "target": 206.73,
+      "risk_per_share": 0.75,
+      "max_loss": 90.75,
+      "reward_risk": 2.0,
+      "fingerprint": "369c4a171174ec21",
       "verdict": "PASS",
       "reasons": [],
       "warnings": [],
       "info": [
-        "entry 184.08 (the plan's entry), stop 180.44, target 190.76: risk 3.64 a share",
-        "max loss $185.64 (limit $750), reward:risk 1.84 (min 1.5)"
+        "entry 205.23 (the plan's entry), stop 204.48, target 206.73: risk 0.75 a share",
+        "max loss $90.75 (limit $750), reward:risk 2.00 (min 1.5)"
       ]
     }
   ],
@@ -35,14 +35,14 @@
     "no price for MRSH: valued at its cost basis $9,211.46",
     "no price for V: valued at its cost basis $24,645.66"
   ],
-  "cash_after": 32017.06,
+  "cash_after": 16572.31,
   "today": {
     "orders_placed": 9,
     "entries_placed": 9,
     "loss_at_risk": 1218.9,
     "day_trades_5d": null
   },
-  "prices_as_of": "2026-12-02T17:14:45Z",
-  "checked_at": "2026-12-02T17:15:15Z",
+  "prices_as_of": "2026-12-02T17:39:02Z",
+  "checked_at": "2026-12-02T17:39:41Z",
   "orders_file": "trader/orders.json"
 }

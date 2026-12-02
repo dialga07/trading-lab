@@ -1209,6 +1209,37 @@
       "kind": "entry",
       "max_loss": 185.64,
       "stop": 180.44
+    },
+    {
+      "at": "2026-12-02T12:39:48-05:00",
+      "date": "2026-12-02",
+      "index": 1,
+      "fingerprint": "369c4a171174ec21",
+      "symbol": "SAP",
+      "side": "buy",
+      "qty": "121",
+      "kind": "entry",
+      "max_loss": 90.75,
+      "stop": 204.48,
+      "plain": "BUY 121 SAP, market, good for today / stop-loss 204.48 / take-profit 206.73 / max loss about $90.75 if the stop fills at 204.48 (it can fill worse in a fast market)",
+      "status": "approved",
+      "reply": "yes - standing paper authorization from the account owner",
+      "paper": true,
+      "broker": "alpaca"
+    },
+    {
+      "at": "2026-12-02T12:39:58-05:00",
+      "date": "2026-12-02",
+      "index": 1,
+      "fingerprint": "369c4a171174ec21",
+      "symbol": "SAP",
+      "side": "buy",
+      "plain": "BUY 121 SAP, market, good for today / stop-loss 204.48 / take-profit 206.73 / max loss about $90.75 if the stop fills at 204.48 (it can fill worse in a fast market)",
+      "status": "denied",
+      "qty": "121",
+      "kind": "entry",
+      "max_loss": 90.75,
+      "stop": 204.48
     }
   ]
 }
