@@ -1,98 +1,54 @@
 {
   "created_by": "trader-budget",
-  "created_at": "2026-12-02T15:14:06Z",
+  "created_at": "2026-12-02T15:23:56Z",
   "status": "proposed",
   "paper": true,
   "note": "Proposals only. Nothing is placed until trader-risk passes each order and you say yes to it in the chat.",
   "source": "scripts/screen_candidates.py 2026-12-02",
   "orders": [
     {
-      "symbol": "PG",
+      "symbol": "ABNB",
       "side": "buy",
-      "qty": "144",
+      "qty": "133",
       "type": "market",
       "time_in_force": "day",
       "order_class": "bracket",
-      "take_profit_limit_price": "173.46",
-      "stop_loss_stop_price": "172.32",
-      "why": "orb-late on PG: 144 shares, bound by your position cap (144 x 0.38 = $54.72 at the stop)",
+      "take_profit_limit_price": "187.14",
+      "stop_loss_stop_price": "183.99",
+      "why": "orb-late on ABNB: 133 shares, bound by your $140.62 max loss per trade (133 x 1.05 = $139.65 at the stop)",
       "plan": {
-        "entry": 172.7,
-        "stop": 172.32,
-        "target": 173.46,
-        "risk_per_share": 0.38,
-        "max_loss": 54.72,
+        "entry": 185.04,
+        "stop": 183.99,
+        "target": 187.14,
+        "risk_per_share": 1.05,
+        "max_loss": 139.65,
         "setup": "orb-late",
-        "entry_time": "10:05 AM",
+        "entry_time": "10:15 AM",
         "flat_by": "15:55"
       },
-      "client_order_id": "tl-20261202-PG-1"
+      "client_order_id": "tl-20261202-ABNB-1"
     },
     {
-      "symbol": "MSCI",
-      "side": "buy",
-      "qty": "36",
-      "type": "market",
-      "time_in_force": "day",
-      "order_class": "bracket",
-      "take_profit_limit_price": "679.38",
-      "stop_loss_stop_price": "648.57",
-      "why": "orb-late on MSCI: 36 shares, bound by your $375 max loss per trade (36 x 10.27 = $369.72 at the stop)",
-      "plan": {
-        "entry": 658.84,
-        "stop": 648.57,
-        "target": 679.38,
-        "risk_per_share": 10.27,
-        "max_loss": 369.72,
-        "setup": "orb-late",
-        "entry_time": "10:05 AM",
-        "flat_by": "15:55"
-      },
-      "client_order_id": "tl-20261202-MSCI-1"
-    },
-    {
-      "symbol": "CVX",
-      "side": "buy",
-      "qty": "8",
-      "type": "market",
-      "time_in_force": "day",
-      "order_class": "bracket",
-      "take_profit_limit_price": "219.53",
-      "stop_loss_stop_price": "216.17",
-      "why": "orb-late on CVX: 8 shares, bound by your cash after the buffer (8 x 1.16 = $9.28 at the stop)",
-      "plan": {
-        "entry": 217.33,
-        "stop": 216.17,
-        "target": 219.53,
-        "risk_per_share": 1.16,
-        "max_loss": 9.28,
-        "setup": "orb-late",
-        "entry_time": "10:05 AM",
-        "flat_by": "15:55"
-      },
-      "client_order_id": "tl-20261202-CVX-1"
-    },
-    {
-      "symbol": "RBRK",
+      "symbol": "INSM",
       "side": "buy",
       "qty": "1",
       "type": "market",
       "time_in_force": "day",
       "order_class": "bracket",
-      "take_profit_limit_price": "106.07",
-      "stop_loss_stop_price": "99.08",
-      "why": "orb-late on RBRK: 1 shares, bound by your cash after the buffer (1 x 2.33 = $2.33 at the stop)",
+      "take_profit_limit_price": "171.39",
+      "stop_loss_stop_price": "170.91",
+      "why": "orb-late on INSM: 1 shares, bound by your cash after the buffer (1 x 0.16 = $0.16 at the stop)",
       "plan": {
-        "entry": 101.41,
-        "stop": 99.08,
-        "target": 106.07,
-        "risk_per_share": 2.33,
-        "max_loss": 2.33,
+        "entry": 171.07,
+        "stop": 170.91,
+        "target": 171.39,
+        "risk_per_share": 0.16,
+        "max_loss": 0.16,
         "setup": "orb-late",
-        "entry_time": "10:05 AM",
+        "entry_time": "10:15 AM",
         "flat_by": "15:55"
       },
-      "client_order_id": "tl-20261202-RBRK-1"
+      "client_order_id": "tl-20261202-INSM-1"
     }
   ]
 }

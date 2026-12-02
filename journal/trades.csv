@@ -15,3 +15,4 @@ date,symbol,setup,entry_time,entry,stop,target,qty,risk_usd,exit_time,exit,exit_
 2026-12-02,PG,orb-late,10:15,172.47,172.32,173.46,144,21.60,,,,,"v2 scheduled intraday run (cut 10:10, since 10:00); alpaca 1aff4609; filled 10:15:39 ET (partial 126 then 144); risk PASS, preflight GO at ask 172.41 locked_stop=172.54"
 2026-12-02,MSCI,orb-late,10:15,658.48,648.57,679.38,36,356.76,,,,,"v2 scheduled intraday run (cut 10:10, since 10:00); alpaca 843afa9f; filled 10:15:39 ET; risk PASS, preflight GO at ask 658.48"
 2026-12-02,CVX,orb-late,10:15,217.18,216.17,219.53,8,8.08,,,,,"v2 scheduled intraday run (cut 10:10, since 10:00); alpaca a4db4889; filled 10:15:39 ET; risk PASS, preflight GO at ask 217.11"
+2026-12-02,ABNB,orb-late,10:24,184.71,183.99,187.14,133,95.76,,,,,"v2 scheduled intraday run (cut 10:20, since 10:10); alpaca 7d93d119; filled 10:24:39 ET; risk PASS, preflight GO at ask 184.73"

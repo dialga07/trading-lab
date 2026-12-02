@@ -908,6 +908,48 @@
       "qty": "37",
       "price": 665.25,
       "plain": "SELL 37 QQQ at 665.25"
+    },
+    {
+      "at": "2026-12-02T10:24:27-05:00",
+      "date": "2026-12-02",
+      "index": 1,
+      "fingerprint": "d50eb7148ea9482a",
+      "symbol": "ABNB",
+      "side": "buy",
+      "qty": "133",
+      "kind": "entry",
+      "max_loss": 139.65,
+      "stop": 183.99,
+      "plain": "BUY 133 ABNB, market, good for today / stop-loss 183.99 / take-profit 187.14 / max loss about $139.65 if the stop fills at 183.99 (it can fill worse in a fast market)",
+      "status": "approved",
+      "reply": "yes - standing paper authorization from the account owner",
+      "paper": true,
+      "broker": "alpaca"
+    },
+    {
+      "at": "2026-12-02T10:24:43-05:00",
+      "date": "2026-12-02",
+      "index": 1,
+      "fingerprint": "d50eb7148ea9482a",
+      "symbol": "ABNB",
+      "side": "buy",
+      "plain": "BUY 133 ABNB, market, good for today / stop-loss 183.99 / take-profit 187.14 / max loss about $139.65 if the stop fills at 183.99 (it can fill worse in a fast market)",
+      "status": "placed",
+      "qty": "133",
+      "kind": "entry",
+      "max_loss": 139.65,
+      "stop": 183.99,
+      "broker_order_id": "7d93d119-5aa5-4e59-a08b-6cc409bdeead"
+    },
+    {
+      "at": "2026-12-02T10:24:43-05:00",
+      "date": "2026-12-02",
+      "status": "filled",
+      "symbol": "ABNB",
+      "side": "buy",
+      "qty": "133",
+      "price": 184.71,
+      "plain": "BUY 133 ABNB at 184.71"
     }
   ]
 }

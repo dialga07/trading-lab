@@ -1,5 +1,5 @@
 {
-  "cash": 34796.29,
+  "cash": 10229.86,
   "positions": [
     {
       "ticker": "LLY",
@@ -46,6 +46,18 @@
           "date": "2026-12-02",
           "shares": 8.0,
           "cost": 1737.44
+        }
+      ]
+    },
+    {
+      "ticker": "ABNB",
+      "shares": 133.0,
+      "lots": [
+        {
+          "id": "ABNB-1",
+          "date": "2026-12-02",
+          "shares": 133.0,
+          "cost": 24566.43
         }
       ]
     }

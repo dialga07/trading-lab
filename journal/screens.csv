@@ -2,3 +2,4 @@ date,cut,since,market,risk_mult,risk_usd,candidates,go,symbols
 2026-12-02,09:50,,neutral,1.0,500.0,125,6,QQQ SPY AMD LLY MRNA CRWV
 2026-12-02,10:00,09:50,neutral,0.75,375.0,151,4,SKHY LITE C XLF
 2026-12-02,10:10,10:00,neutral,0.75,375.0,156,4,PG MSCI CVX RBRK
+2026-12-02,10:20,10:10,bearish,0.281,140.62,160,2,ABNB INSM
