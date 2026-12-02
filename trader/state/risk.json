@@ -1,51 +1,42 @@
 {
   "date": "2026-12-02",
-  "now_new_york": "2026-12-02 14:54",
+  "now_new_york": "2026-12-02 15:49",
   "paper": true,
   "results": [
     {
       "index": 1,
-      "symbol": "ORCL",
-      "side": "buy",
-      "kind": "entry",
-      "amount": "1 shares",
-      "value_usd": 108.09,
-      "entry_ref": 108.09,
-      "entry_ref_from": "plan",
-      "stop": 106.79,
-      "target": 110.69,
-      "risk_per_share": 1.3,
-      "max_loss": 1.3,
-      "reward_risk": 2.0,
-      "fingerprint": "eaa170711dfcb349",
-      "verdict": "BLOCK",
-      "reasons": [
-        "cash: leaves $10,048.51 cash, under your 10% buffer of $10,069.66"
-      ],
+      "symbol": "MSFT",
+      "side": "sell",
+      "kind": "exit",
+      "amount": "21 shares",
+      "value_usd": null,
+      "entry_ref": null,
+      "entry_ref_from": null,
+      "stop": null,
+      "target": null,
+      "risk_per_share": null,
+      "max_loss": null,
+      "reward_risk": null,
+      "fingerprint": "5a14b68dd8811d42",
+      "verdict": "PASS",
+      "reasons": [],
       "warnings": [],
-      "info": [
-        "entry 108.09 (the plan's entry), stop 106.79, target 110.69: risk 1.30 a share",
-        "max loss $1.30 (limit $750), reward:risk 2.00 (min 1.5)"
-      ]
+      "info": []
     }
   ],
-  "pass": 0,
-  "block": 1,
+  "pass": 1,
+  "block": 0,
   "warnings": [
-    "no price for MSCI: valued at its cost basis $23,705.28",
-    "no price for MRSH: valued at its cost basis $9,211.46",
-    "no price for V: valued at its cost basis $24,645.66",
-    "no price for MA: valued at its cost basis $22,971.08",
     "no price for MSFT: valued at its cost basis $10,006.50"
   ],
-  "cash_after": 10156.6,
+  "cash_after": 91023.76,
   "today": {
-    "orders_placed": 11,
+    "orders_placed": 15,
     "entries_placed": 11,
     "loss_at_risk": 1497.33,
     "day_trades_5d": null
   },
-  "prices_as_of": "2026-12-02T19:54:35Z",
-  "checked_at": "2026-12-02T19:54:56Z",
+  "prices_as_of": "2026-12-02T20:38:25Z",
+  "checked_at": "2026-12-02T20:49:00Z",
   "orders_file": "trader/orders.json"
 }

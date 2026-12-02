@@ -1,9 +1,18 @@
 {
-  "created_by": "trader-budget",
-  "created_at": "2026-12-02T20:38:25Z",
+  "created_by": "trader-broker",
+  "created_at": "2026-12-02T20:49:00Z",
   "status": "proposed",
   "paper": true,
-  "note": "Proposals only. Nothing is placed until trader-risk passes each order and you say yes to it in the chat.",
-  "source": "scripts/screen_candidates.py 2026-12-02",
-  "orders": []
+  "note": "Flatten ticket. Nothing is placed until trader-risk passes it and you say yes in the chat.",
+  "source": "ticket.py flatten MSFT on 2026-12-02",
+  "orders": [
+    {
+      "symbol": "MSFT",
+      "side": "sell",
+      "qty": "21",
+      "type": "market",
+      "time_in_force": "day",
+      "why": "flat by 15:55 New York: closes the MSFT day trade before the close (qty from the broker, get_open_position)"
+    }
+  ]
 }

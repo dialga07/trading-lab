@@ -23,3 +23,19 @@ GO-LIVE GATE (decision Sat Feb 20 2027, trades through Fri Feb 19; go-live Mon F
   drawdown < 15R, never halted                   1.75R      PASS
 GO-LIVE: NOT READY - keep paper trading
 VERDICT: NOT READY - do not go live
+v2 closed trades: 19  (journal/trades.csv); 3 earlier-version trades not counted
+R = dollar P&L / $500. win rate 47.4%, mean R after 0.03R slippage +0.035, 95% CI [-0.151, +0.222]
+total +0.67R, max drawdown 1.75R, months 1 (1 profitable)
+  sample (>=200 trades, >=3 months)          not yet / FAIL
+  edge (mean > +0.20R)                       not yet / FAIL
+  confidence (CI low > 0)                    not yet / FAIL
+  drawdown (< 15R)                           PASS
+  consistency (>= 2/3 months profitable)     PASS
+GO-LIVE GATE (decision Sat Feb 20 2027, trades through Fri Feb 19; go-live Mon Feb 22 2027):
+  win rate >= 51%                                47.4%      not yet / FAIL
+  win rate not luck (95% low > break-even 41%)   27.3%      not yet / FAIL
+  average R > +0.30                              +0.035     not yet / FAIL
+  95% low > 0                                    -0.151     not yet / FAIL
+  drawdown < 15R, never halted                   1.75R      PASS
+GO-LIVE: NOT READY - keep paper trading
+VERDICT: NOT READY - do not go live
