@@ -23,3 +23,19 @@ half the cash each) had the smallest dips and the best or least-bad result in 3 
 4 tests. Proposed for live weeks; needs the owner's yes.
 Owner (2026-12-02): yes, as "top 3" (more flexible, still not spread thin). Applied:
 at most 3 live trades open at once, each up to a third of the starting balance.
+
+## 2026-12-02: lock in profit on winning trades (backtest/lock_test.py)
+Same ORB entries, 59 days, stop moved only from the next 5-minute bar, 0.03R costs.
+Top 3 picks a day (177 trades):
+| way | avg R | win% | worst losing run |
+| fixed (now) | -0.052 | 38% | 31.9R |
+| stop to entry at +1R | -0.028 | 33% | 22.5R |
+| stop to entry at +0.5R | -0.010 | 23% | 21.6R |
+| stop to +0.5R at +1R | +0.007 | 47% | 18.3R |
+| trail 1R after +1R | -0.010 | 47% | 19.8R |
+All signals (5,649 trades) show the same order: every lock beats "fixed".
+Best: once a trade is up 1R, move its stop to entry + 0.5R (half the gain locked).
+Caveat: the 95% ranges overlap, so it is a likely improvement, not a proven one.
+Needs the owner's yes; to run it, each 10-minute run would raise the stop of any
+open trade that reached +1R (Alpaca: replace the bracket's stop leg; Robinhood:
+replace the OCO).
