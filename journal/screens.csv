@@ -31,3 +31,4 @@ date,cut,since,market,risk_mult,risk_usd,candidates,go,symbols
 2026-12-02,14:40,14:30,neutral,0.375,187.5,176,1,MSFT
 2026-12-02,14:50,14:40,neutral,0.375,187.5,177,1,ORCL
 2026-12-02,14:50,14:40,neutral,0.375,187.5,177,1,ORCL
+2026-12-02,15:00,14:50,neutral,0.375,187.5,177,0,
