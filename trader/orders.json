@@ -1,32 +1,32 @@
 {
   "created_by": "trader-budget",
-  "created_at": "2026-12-02T19:43:45Z",
+  "created_at": "2026-12-02T19:54:35Z",
   "status": "proposed",
   "paper": true,
   "note": "Proposals only. Nothing is placed until trader-risk passes each order and you say yes to it in the chat.",
   "source": "scripts/screen_candidates.py 2026-12-02",
   "orders": [
     {
-      "symbol": "MSFT",
+      "symbol": "ORCL",
       "side": "buy",
-      "qty": "21",
+      "qty": "1",
       "type": "market",
       "time_in_force": "day",
       "order_class": "bracket",
-      "take_profit_limit_price": "485.17",
-      "stop_loss_stop_price": "472.12",
-      "why": "orb-late on MSFT: 21 shares, bound by your cash after the buffer (21 x 4.37 = $91.77 at the stop)",
+      "take_profit_limit_price": "110.69",
+      "stop_loss_stop_price": "106.79",
+      "why": "orb-late on ORCL: 1 shares, bound by your cash after the buffer (1 x 1.30 = $1.30 at the stop)",
       "plan": {
-        "entry": 476.49,
-        "stop": 472.12,
-        "target": 485.17,
-        "risk_per_share": 4.37,
-        "max_loss": 91.77,
+        "entry": 108.09,
+        "stop": 106.79,
+        "target": 110.69,
+        "risk_per_share": 1.3,
+        "max_loss": 1.3,
         "setup": "orb-late",
-        "entry_time": "2:40 PM",
+        "entry_time": "2:50 PM",
         "flat_by": "15:55"
       },
-      "client_order_id": "tl-20261202-MSFT-1"
+      "client_order_id": "tl-20261202-ORCL-1"
     }
   ]
 }
