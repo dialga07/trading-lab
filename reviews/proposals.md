@@ -42,3 +42,11 @@ replace the OCO).
 Owner (2026-12-02): yes, option 2 (paper and live). Applied as RULES 7b from 2026-12-02.
 Owner (2026-12-02): "remove the target for both" (priority: profitability and capital
 protection, medium-to-high risk). Applied: take-profit at 10R, trailing stop exits.
+
+## 2026-12-02: fractional shares for live weeks (deferred)
+Robinhood takes fractional shares only on plain market orders; stop and OCO orders
+take whole shares, so a fractional position cannot have a broker-held stop (only a
+10-minute "watched" stop). Owner chose A: whole shares only for the first live week
+(Dec 7-11). Option B (fractional for stocks above the per-trade limit, watched stop
+checked first every run, counted at double risk against the 40% cap) can be tried
+in a later live week if the owner asks.

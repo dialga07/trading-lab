@@ -295,7 +295,7 @@ of every test week and report it.
 | Trades | **no trade-count limit** (owner, 2026-12-01: gather as much data as possible). Entries any time 9:45-15:45 ET from runs every 10 minutes (9:50 to 15:40, the same scan times as paper), always screened first, same picks as the paper runs (`screen_candidates.py --json`). One position per symbol, no re-entry in a symbol the same day. The money, risk and 40% loss limits still cap everything |
 | Risk | **2% of C per trade**, times the risk budget's live multiplier (never above 2%), and never more than the loss room left. So money is spread over many small-risk trades |
 | Loss cap | **40% of C** for the week (owner, 2026-12-01/02: "risk it, but lose at most 40%, nothing more"). Counted from `pnl_usd` of the week's rows in `journal/live-tests.csv`; `scripts/live_auth.py` answers NO once it's reached and the Liquidation run ends the week. With $50 that is $20; with $200, $80 |
-| Shares | **whole shares only**. Every position gets a broker-held stop + target (Robinhood OCO, GTC, so the stop survives overnight if a sale isn't approved) |
+| Shares | **whole shares only** (owner, 2026-12-02: kept for the first live week; Robinhood stop/OCO orders take whole shares only, so fractional positions could not have a broker-held stop). Every position gets a broker-held stop + target (Robinhood OCO, GTC, so the stop survives overnight if a sale isn't approved) |
 | Strategy | the same v2 rules as paper: scan, filters, risk check, double check |
 | Exit | stop or target at the broker, or a market sale at 15:50 ET (cancel the OCO first) |
 | Funding | the owner funds the MCP account; with less than $10 cash, no trade. All live routines read their limits from `python3 scripts/live_auth.py --json` |
