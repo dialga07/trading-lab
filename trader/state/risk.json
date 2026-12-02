@@ -1,73 +1,71 @@
 {
   "date": "2026-12-02",
-  "now_new_york": "2026-12-02 10:24",
+  "now_new_york": "2026-12-02 10:41",
   "paper": true,
   "results": [
     {
       "index": 1,
-      "symbol": "ABNB",
+      "symbol": "AZN",
       "side": "buy",
       "kind": "entry",
-      "amount": "133 shares",
-      "value_usd": 24610.32,
-      "entry_ref": 185.04,
+      "amount": "82 shares",
+      "value_usd": 15337.28,
+      "entry_ref": 187.04,
       "entry_ref_from": "plan",
-      "stop": 183.99,
-      "target": 187.14,
-      "risk_per_share": 1.05,
-      "max_loss": 139.65,
+      "stop": 185.33,
+      "target": 190.46,
+      "risk_per_share": 1.71,
+      "max_loss": 140.22,
       "reward_risk": 2.0,
-      "fingerprint": "d50eb7148ea9482a",
+      "fingerprint": "6878a10d0d6b976e",
       "verdict": "PASS",
       "reasons": [],
       "warnings": [],
       "info": [
-        "entry 185.04 (the plan's entry), stop 183.99, target 187.14: risk 1.05 a share",
-        "max loss $139.65 (limit $750), reward:risk 2.00 (min 1.5)"
+        "entry 187.04 (the plan's entry), stop 185.33, target 190.46: risk 1.71 a share",
+        "max loss $140.22 (limit $750), reward:risk 2.00 (min 1.5)"
       ]
     },
     {
       "index": 2,
-      "symbol": "INSM",
+      "symbol": "MRSH",
       "side": "buy",
       "kind": "entry",
-      "amount": "1 shares",
-      "value_usd": 171.07,
-      "entry_ref": 171.07,
+      "amount": "43 shares",
+      "value_usd": 9214.9,
+      "entry_ref": 214.3,
       "entry_ref_from": "plan",
-      "stop": 170.91,
-      "target": 171.39,
-      "risk_per_share": 0.16,
-      "max_loss": 0.16,
+      "stop": 213.2,
+      "target": 216.5,
+      "risk_per_share": 1.1,
+      "max_loss": 47.3,
       "reward_risk": 2.0,
-      "fingerprint": "47410e2476234967",
-      "verdict": "BLOCK",
-      "reasons": [
-        "cash: leaves $10,014.90 cash, under your 10% buffer of $10,058.69"
-      ],
+      "fingerprint": "c1acbe968943aab9",
+      "verdict": "PASS",
+      "reasons": [],
       "warnings": [],
       "info": [
-        "entry 171.07 (the plan's entry), stop 170.91, target 171.39: risk 0.16 a share",
-        "max loss $0.16 (limit $750), reward:risk 2.00 (min 1.5)"
+        "entry 214.30 (the plan's entry), stop 213.20, target 216.50: risk 1.10 a share",
+        "max loss $47.30 (limit $750), reward:risk 2.00 (min 1.5)"
       ]
     }
   ],
-  "pass": 1,
-  "block": 1,
+  "pass": 2,
+  "block": 0,
   "warnings": [
     "no price for LLY: valued at its cost basis $15,512.20",
     "no price for PG: valued at its cost basis $24,835.68",
     "no price for MSCI: valued at its cost basis $23,705.28",
     "no price for CVX: valued at its cost basis $1,737.44"
   ],
-  "cash_after": 10185.97,
+  "cash_after": 10143.03,
   "today": {
-    "orders_placed": 5,
-    "entries_placed": 5,
-    "loss_at_risk": 721.3,
+    "orders_placed": 6,
+    "entries_placed": 6,
+    "loss_at_risk": 860.95,
     "day_trades_5d": null
   },
-  "prices_as_of": "2026-12-02T15:23:56Z",
-  "checked_at": "2026-12-02T15:24:19Z",
+  "prices_as_of": "2026-12-02T15:40:45Z",
+  "checked_at": "2026-12-02T15:41:13Z",
   "orders_file": "trader/orders.json"
 }

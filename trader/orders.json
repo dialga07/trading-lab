@@ -1,54 +1,54 @@
 {
   "created_by": "trader-budget",
-  "created_at": "2026-12-02T15:23:56Z",
+  "created_at": "2026-12-02T15:40:45Z",
   "status": "proposed",
   "paper": true,
   "note": "Proposals only. Nothing is placed until trader-risk passes each order and you say yes to it in the chat.",
   "source": "scripts/screen_candidates.py 2026-12-02",
   "orders": [
     {
-      "symbol": "ABNB",
+      "symbol": "AZN",
       "side": "buy",
-      "qty": "133",
+      "qty": "82",
       "type": "market",
       "time_in_force": "day",
       "order_class": "bracket",
-      "take_profit_limit_price": "187.14",
-      "stop_loss_stop_price": "183.99",
-      "why": "orb-late on ABNB: 133 shares, bound by your $140.62 max loss per trade (133 x 1.05 = $139.65 at the stop)",
+      "take_profit_limit_price": "190.46",
+      "stop_loss_stop_price": "185.33",
+      "why": "orb-late on AZN: 82 shares, bound by your $140.62 max loss per trade (82 x 1.71 = $140.22 at the stop)",
       "plan": {
-        "entry": 185.04,
-        "stop": 183.99,
-        "target": 187.14,
-        "risk_per_share": 1.05,
-        "max_loss": 139.65,
+        "entry": 187.04,
+        "stop": 185.33,
+        "target": 190.46,
+        "risk_per_share": 1.71,
+        "max_loss": 140.22,
         "setup": "orb-late",
-        "entry_time": "10:15 AM",
+        "entry_time": "10:25 AM",
         "flat_by": "15:55"
       },
-      "client_order_id": "tl-20261202-ABNB-1"
+      "client_order_id": "tl-20261202-AZN-1"
     },
     {
-      "symbol": "INSM",
+      "symbol": "MRSH",
       "side": "buy",
-      "qty": "1",
+      "qty": "43",
       "type": "market",
       "time_in_force": "day",
       "order_class": "bracket",
-      "take_profit_limit_price": "171.39",
-      "stop_loss_stop_price": "170.91",
-      "why": "orb-late on INSM: 1 shares, bound by your cash after the buffer (1 x 0.16 = $0.16 at the stop)",
+      "take_profit_limit_price": "216.50",
+      "stop_loss_stop_price": "213.20",
+      "why": "orb-late on MRSH: 43 shares, bound by your cash after the buffer (43 x 1.10 = $47.30 at the stop)",
       "plan": {
-        "entry": 171.07,
-        "stop": 170.91,
-        "target": 171.39,
-        "risk_per_share": 0.16,
-        "max_loss": 0.16,
+        "entry": 214.3,
+        "stop": 213.2,
+        "target": 216.5,
+        "risk_per_share": 1.1,
+        "max_loss": 47.3,
         "setup": "orb-late",
-        "entry_time": "10:15 AM",
+        "entry_time": "10:25 AM",
         "flat_by": "15:55"
       },
-      "client_order_id": "tl-20261202-INSM-1"
+      "client_order_id": "tl-20261202-MRSH-1"
     }
   ]
 }
