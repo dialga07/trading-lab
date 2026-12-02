@@ -1,5 +1,5 @@
 {
-  "cash": 20163.1,
+  "cash": 10156.6,
   "positions": [
     {
       "ticker": "MSCI",
@@ -46,6 +46,18 @@
           "date": "2026-12-02",
           "shares": 34.0,
           "cost": 22971.08
+        }
+      ]
+    },
+    {
+      "ticker": "MSFT",
+      "shares": 21.0,
+      "lots": [
+        {
+          "id": "MSFT-1",
+          "date": "2026-12-02",
+          "shares": 21.0,
+          "cost": 10006.5
         }
       ]
     }

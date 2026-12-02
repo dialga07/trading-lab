@@ -1405,6 +1405,48 @@
       "qty": "34",
       "price": 675.62,
       "plain": "BUY 34 MA at 675.62"
+    },
+    {
+      "at": "2026-12-02T14:44:23-05:00",
+      "date": "2026-12-02",
+      "index": 1,
+      "fingerprint": "7ecccbaecffb8f97",
+      "symbol": "MSFT",
+      "side": "buy",
+      "qty": "21",
+      "kind": "entry",
+      "max_loss": 91.77,
+      "stop": 472.12,
+      "plain": "BUY 21 MSFT, market, good for today / stop-loss 472.12 / take-profit 485.17 / max loss about $91.77 if the stop fills at 472.12 (it can fill worse in a fast market)",
+      "status": "approved",
+      "reply": "yes - standing paper authorization from the account owner",
+      "paper": true,
+      "broker": "alpaca"
+    },
+    {
+      "at": "2026-12-02T14:44:40-05:00",
+      "date": "2026-12-02",
+      "index": 1,
+      "fingerprint": "7ecccbaecffb8f97",
+      "symbol": "MSFT",
+      "side": "buy",
+      "plain": "BUY 21 MSFT, market, good for today / stop-loss 472.12 / take-profit 485.17 / max loss about $91.77 if the stop fills at 472.12 (it can fill worse in a fast market)",
+      "status": "placed",
+      "qty": "21",
+      "kind": "entry",
+      "max_loss": 91.77,
+      "stop": 472.12,
+      "broker_order_id": "95e51942-044c-400c-86ed-7584116ba32e"
+    },
+    {
+      "at": "2026-12-02T14:44:40-05:00",
+      "date": "2026-12-02",
+      "status": "filled",
+      "symbol": "MSFT",
+      "side": "buy",
+      "qty": "21",
+      "price": 476.5,
+      "plain": "BUY 21 MSFT at 476.50"
     }
   ]
 }
