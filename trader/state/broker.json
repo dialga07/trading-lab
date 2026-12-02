@@ -1240,6 +1240,37 @@
       "kind": "entry",
       "max_loss": 90.75,
       "stop": 204.48
+    },
+    {
+      "at": "2026-12-02T12:45:15-05:00",
+      "date": "2026-12-02",
+      "index": 1,
+      "fingerprint": "d394114eef868f32",
+      "symbol": "AVGO",
+      "side": "buy",
+      "qty": "57",
+      "kind": "entry",
+      "max_loss": 185.25,
+      "stop": 339.32,
+      "plain": "BUY 57 AVGO, market, good for today / stop-loss 339.32 / take-profit 347.84 / max loss about $185.25 if the stop fills at 339.32 (it can fill worse in a fast market)",
+      "status": "approved",
+      "reply": "yes - standing paper authorization from the account owner",
+      "paper": true,
+      "broker": "alpaca"
+    },
+    {
+      "at": "2026-12-02T12:45:22-05:00",
+      "date": "2026-12-02",
+      "index": 1,
+      "fingerprint": "d394114eef868f32",
+      "symbol": "AVGO",
+      "side": "buy",
+      "plain": "BUY 57 AVGO, market, good for today / stop-loss 339.32 / take-profit 347.84 / max loss about $185.25 if the stop fills at 339.32 (it can fill worse in a fast market)",
+      "status": "denied",
+      "qty": "57",
+      "kind": "entry",
+      "max_loss": 185.25,
+      "stop": 339.32
     }
   ]
 }
