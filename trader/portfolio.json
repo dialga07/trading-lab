@@ -1,5 +1,5 @@
 {
-  "cash": 60460.44,
+  "cash": 10182.04,
   "positions": [
     {
       "ticker": "LLY",
@@ -22,6 +22,42 @@
           "date": "2026-12-02",
           "shares": 37.0,
           "cost": 24744.43
+        }
+      ]
+    },
+    {
+      "ticker": "PG",
+      "shares": 144.0,
+      "lots": [
+        {
+          "id": "PG-1",
+          "date": "2026-12-02",
+          "shares": 144.0,
+          "cost": 24835.68
+        }
+      ]
+    },
+    {
+      "ticker": "MSCI",
+      "shares": 36.0,
+      "lots": [
+        {
+          "id": "MSCI-1",
+          "date": "2026-12-02",
+          "shares": 36.0,
+          "cost": 23705.28
+        }
+      ]
+    },
+    {
+      "ticker": "CVX",
+      "shares": 8.0,
+      "lots": [
+        {
+          "id": "CVX-1",
+          "date": "2026-12-02",
+          "shares": 8.0,
+          "cost": 1737.44
         }
       ]
     }

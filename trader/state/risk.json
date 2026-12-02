@@ -1,100 +1,100 @@
 {
   "date": "2026-12-02",
-  "now_new_york": "2026-12-02 10:05",
+  "now_new_york": "2026-12-02 10:15",
   "paper": true,
   "results": [
     {
       "index": 1,
-      "symbol": "SKHY",
+      "symbol": "PG",
       "side": "buy",
       "kind": "entry",
-      "amount": "159 shares",
-      "value_usd": 21511.11,
-      "entry_ref": 135.29,
+      "amount": "144 shares",
+      "value_usd": 24868.8,
+      "entry_ref": 172.7,
       "entry_ref_from": "plan",
-      "stop": 132.94,
-      "target": 139.99,
-      "risk_per_share": 2.35,
-      "max_loss": 373.65,
+      "stop": 172.32,
+      "target": 173.46,
+      "risk_per_share": 0.38,
+      "max_loss": 54.72,
       "reward_risk": 2.0,
-      "fingerprint": "f5a802b474bdcb3d",
+      "fingerprint": "30d42e8251a58715",
       "verdict": "PASS",
       "reasons": [],
       "warnings": [],
       "info": [
-        "entry 135.29 (the plan's entry), stop 132.94, target 139.99: risk 2.35 a share",
-        "max loss $373.65 (limit $750), reward:risk 2.00 (min 1.5)"
+        "entry 172.70 (the plan's entry), stop 172.32, target 173.46: risk 0.38 a share",
+        "max loss $54.72 (limit $750), reward:risk 2.00 (min 1.5)"
       ]
     },
     {
       "index": 2,
-      "symbol": "LITE",
+      "symbol": "MSCI",
       "side": "buy",
       "kind": "entry",
-      "amount": "17 shares",
-      "value_usd": 9997.87,
-      "entry_ref": 588.11,
+      "amount": "36 shares",
+      "value_usd": 23718.24,
+      "entry_ref": 658.84,
       "entry_ref_from": "plan",
-      "stop": 567.2,
-      "target": 629.93,
-      "risk_per_share": 20.91,
-      "max_loss": 355.47,
+      "stop": 648.57,
+      "target": 679.38,
+      "risk_per_share": 10.27,
+      "max_loss": 369.72,
       "reward_risk": 2.0,
-      "fingerprint": "4ff6f353b0d40c2c",
+      "fingerprint": "21f554fa4cde27c2",
       "verdict": "PASS",
       "reasons": [],
       "warnings": [],
       "info": [
-        "entry 588.11 (the plan's entry), stop 567.20, target 629.93: risk 20.91 a share",
-        "max loss $355.47 (limit $750), reward:risk 2.00 (min 1.5)"
+        "entry 658.84 (the plan's entry), stop 648.57, target 679.38: risk 10.27 a share",
+        "max loss $369.72 (limit $750), reward:risk 2.00 (min 1.5)"
       ]
     },
     {
       "index": 3,
-      "symbol": "C",
+      "symbol": "CVX",
       "side": "buy",
       "kind": "entry",
-      "amount": "156 shares",
-      "value_usd": 18830.76,
-      "entry_ref": 120.71,
+      "amount": "8 shares",
+      "value_usd": 1738.64,
+      "entry_ref": 217.33,
       "entry_ref_from": "plan",
-      "stop": 119.69,
-      "target": 122.75,
-      "risk_per_share": 1.02,
-      "max_loss": 159.12,
-      "reward_risk": 2.0,
-      "fingerprint": "e0f30718ceac06fb",
+      "stop": 216.17,
+      "target": 219.53,
+      "risk_per_share": 1.16,
+      "max_loss": 9.28,
+      "reward_risk": 1.9,
+      "fingerprint": "db8c6932c278d78f",
       "verdict": "PASS",
       "reasons": [],
       "warnings": [],
       "info": [
-        "entry 120.71 (the plan's entry), stop 119.69, target 122.75: risk 1.02 a share",
-        "max loss $159.12 (limit $750), reward:risk 2.00 (min 1.5)"
+        "entry 217.33 (the plan's entry), stop 216.17, target 219.53: risk 1.16 a share",
+        "max loss $9.28 (limit $750), reward:risk 1.90 (min 1.5)"
       ]
     },
     {
       "index": 4,
-      "symbol": "XLF",
+      "symbol": "RBRK",
       "side": "buy",
       "kind": "entry",
-      "amount": "2 shares",
-      "value_usd": 115.0,
-      "entry_ref": 57.5,
+      "amount": "1 shares",
+      "value_usd": 101.41,
+      "entry_ref": 101.41,
       "entry_ref_from": "plan",
-      "stop": 57.18,
-      "target": 58.11,
-      "risk_per_share": 0.32,
-      "max_loss": 0.64,
-      "reward_risk": 1.91,
-      "fingerprint": "4d2d82f82f1d1280",
+      "stop": 99.08,
+      "target": 106.07,
+      "risk_per_share": 2.33,
+      "max_loss": 2.33,
+      "reward_risk": 2.0,
+      "fingerprint": "55ac8e6480d776d2",
       "verdict": "BLOCK",
       "reasons": [
-        "cash: leaves $10,005.70 cash, under your 10% buffer of $10,071.71"
+        "cash: leaves $10,033.35 cash, under your 10% buffer of $10,071.71"
       ],
       "warnings": [],
       "info": [
-        "entry 57.50 (the plan's entry), stop 57.18, target 58.11: risk 0.32 a share",
-        "max loss $0.64 (limit $750), reward:risk 1.91 (min 1.5)"
+        "entry 101.41 (the plan's entry), stop 99.08, target 106.07: risk 2.33 a share",
+        "max loss $2.33 (limit $750), reward:risk 2.00 (min 1.5)"
       ]
     }
   ],
@@ -104,14 +104,14 @@
     "no price for LLY: valued at its cost basis $15,512.20",
     "no price for QQQ: valued at its cost basis $24,744.43"
   ],
-  "cash_after": 10120.7,
+  "cash_after": 10134.76,
   "today": {
     "orders_placed": 2,
     "entries_placed": 2,
     "loss_at_risk": 287.58,
     "day_trades_5d": null
   },
-  "prices_as_of": "2026-12-02T15:04:40Z",
-  "checked_at": "2026-12-02T15:05:33Z",
+  "prices_as_of": "2026-12-02T15:14:06Z",
+  "checked_at": "2026-12-02T15:15:11Z",
   "orders_file": "trader/orders.json"
 }
