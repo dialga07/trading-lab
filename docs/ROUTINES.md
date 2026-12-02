@@ -18,7 +18,7 @@ each run finds its own window with `screen_candidates.py --cutoff auto --since a
 | Last Screening | 15:40 | Alpaca, Equibles | last scan + buys (orders by 15:45) |
 | Practice - sell all + summary 3:47 | 15:47 | Alpaca, Equibles | sells day trades, journal, swing, summary (PLAYBOOK B) |
 | Paper Liquidation | 15:55 | (this session) | paper safety sell of anything left |
-| Initial Order | 9:50 | Robinhood | live morning checks, sells any leftover from an earlier day, first scan + buys |
+| Initial Order (OFF between test weeks) | 9:50 | Robinhood | live morning checks, sells any leftover from an earlier day, first scan + buys |
 | :50's Order | 10:50-14:50 | Robinhood | live scan + buys |
 | :00's Order | 10:00-15:00 | Robinhood | live scan + buys |
 | :10's Order | 10:10-15:10 | Robinhood | live scan + buys |

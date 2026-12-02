@@ -249,7 +249,10 @@ row records its R = $ P&L / $ risked, and the monthly checks compare live R with
 paper R on the same days to measure real-fill slippage.
 
 **How a test week starts.** Only when the owner writes **"live test today"** in
-a conversation with Claude. Claude then writes `live/authorization.json` with:
+a conversation with Claude. Claude then switches ON the 7 live order routines
+(Initial Order and the :00/:10/:20/:30/:40/:50's Order; they stay OFF between test
+weeks so they don't send "Live test off" every 10 minutes; the 15:49 Liquidation
+stays on all the time) and writes `live/authorization.json` with:
 - `start`: that day
 - `end`: the Friday of that week, or 4 trading days later if it starts on a
   Friday. **The authority expires at the end of `end`. A new week needs a new
