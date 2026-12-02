@@ -9,7 +9,7 @@ for this week and total live losses are under the $20 cap.
 | --- | --- | --- |
 | Live :55 | 9:55, 10:55 ... 14:55 | screen + buy, CUT :50, SINCE :20 |
 | Live :25 | 10:25 ... 15:25 | screen + buy, CUT :20, SINCE previous :50 |
-| Live 3:44 | 15:44 | screen + buy, CUT 15:40, SINCE 15:20; nothing after 15:45 |
+| Real $ – last buys 3:37 | 15:37 | screen + buy, CUT 15:30, SINCE 15:20; nothing after 15:45 |
 | Live close | 15:49 | sell every live-test position, fill P&L, enforce the $20 cap |
 
 Retired (owner turns these off): "Live testing - morning" (10:21) and

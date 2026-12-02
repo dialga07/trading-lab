@@ -36,7 +36,7 @@ kept in the journal but not counted. See `CHANGELOG.md`.)
    through the entry window (9:45-15:45 ET), from scheduled runs **every 30
    minutes**, each one screened first (owner, 2026-12-01: no limit on trades
    inside that window): the morning run (9:52 ET, scan cut at **9:50**, setup
-   `orb`), then runs at :22 and :52 each hour from 10:22 to 15:22, and 15:42 (scan
+   `orb`), then runs at :22 and :52 each hour from 10:22 to 15:22, and 15:35 (scan
    cut at the last 5-minute bar close before the run, setup `orb-late`). A run
    takes only breakouts whose first close above the range came after the
    previous run's cut (`--since`), so nothing already passed over is chased. Take **every** candidate that passes, in rank order
@@ -224,7 +224,7 @@ of every test week and report it.
 | Limit | Setting |
 | --- | --- |
 | Money in use | at most **$50** at any time |
-| Trades | **no trade-count limit** (owner, 2026-12-01: gather as much data as possible). Entries any time 9:45-15:45 ET from runs every 30 minutes (9:55, then :25 and :55 to 15:25, and 15:44), always screened first, same picks as the paper runs (`screen_candidates.py --json`). One position per symbol, no re-entry in a symbol the same day. The $50, $1 and $20 limits still cap everything |
+| Trades | **no trade-count limit** (owner, 2026-12-01: gather as much data as possible). Entries any time 9:45-15:45 ET from runs every 30 minutes (9:55, then :25 and :55 to 15:25, and 15:37), always screened first, same picks as the paper runs (`screen_candidates.py --json`). One position per symbol, no re-entry in a symbol the same day. The $50, $1 and $20 limits still cap everything |
 | Risk | at most **$1 per trade** (2% of $50) |
 | Loss cap | **$20 in total (40% of $50)** across all live tests (owner, 2026-12-01). Counted from `pnl_usd` in `journal/live-tests.csv`; `scripts/live_auth.py` answers NO once it's reached. Replaces the -$5 weekly stop |
 | Shares | **whole shares only**. Every position gets a broker-held stop + target (Robinhood OCO, GTC, so the stop survives overnight if a sale isn't approved) |

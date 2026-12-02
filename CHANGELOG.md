@@ -101,3 +101,8 @@ Late manual run from the setup session: the 10:17 routine had no repo access.
 - PLAYBOOK C: an hour before trading, review the code; apply only speed / clean-up
   / bug fixes that keep selftest ALL PASS and change no rule or number, pushed by
   9:30. Anything that would change trades goes to reviews/proposals.md instead.
+
+## 2026-12-02: last runs moved to 15:35 (paper) and 15:37 (live)
+- The 15:42/15:44 runs could never order before the 15:45 cutoff (a run needs
+  5-7 minutes; the 15:42 run on Dec 1 ran out of time). Now 15:35 / 15:37, CUT
+  15:30, SINCE 15:20. Entry window unchanged (9:45-15:45).

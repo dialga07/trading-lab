@@ -72,12 +72,12 @@ Do every step even on a quiet day, and always end by committing and pushing.
 9. Log the day in `journal/days.csv` (`traded N` / `no setups`), then run
    `git add -A && git commit -m "morning YYYY-MM-DD" && git push`.
 
-## A2. Intraday run (every 30 minutes: :22 and :52 from 10:22 to 15:22, and 15:42 ET)
+## A2. Intraday run (every 30 minutes: :22 and :52 from 10:22 to 15:22, and 15:35 ET)
 
 Same as section A with these differences. CUT = the last 5-minute bar close
-before the run (10:22 -> 10:20, 11:52 -> 11:50, 15:42 -> 15:40). SINCE = the
+before the run (10:22 -> 10:20, 11:52 -> 11:50, 15:35 -> 15:30). SINCE = the
 previous run's CUT, i.e. 30 minutes earlier (9:50 for the 10:22 run, 10:20 for
-10:52, 15:20 for 15:42). Live runs (3 minutes later) use the same CUT and SINCE.
+10:52, 15:20 for 15:35). Live runs (3 minutes later; 15:37 for the last) use the same CUT and SINCE.
 - **First, sync with Alpaca:** for each of today's rows in `journal/trades.csv`
   with no exit, check `get_orders` (closed, today, nested). If its bracket stop
   or target filled, fill in the exit in the journal and record it with
@@ -89,7 +89,7 @@ previous run's CUT, i.e. 30 minutes earlier (9:50 for the 10:22 run, 10:20 for
 - Steps 6-8 as written; stocks already traded today are refused by preflight D6.
 - Journal rows use setup `orb-late` (from `trader/screen.json`), so stats can
   compare them with the 9:50 entries.
-- The 15:22 and 15:42 runs: append each trade to `journal/trades.csv`, commit and
+- The 15:22 and 15:35 runs: append each trade to `journal/trades.csv`, commit and
   push **right after its fill**, so the 15:47 close run sees it.
 - Step 9: log `intraday HH:MM traded N` (or `no setups`) in `journal/days.csv`,
   commit `intraday YYYY-MM-DD HH:MM` and push (`git pull --rebase` first if the
