@@ -1271,6 +1271,37 @@
       "kind": "entry",
       "max_loss": 185.25,
       "stop": 339.32
+    },
+    {
+      "at": "2026-12-02T12:54:56-05:00",
+      "date": "2026-12-02",
+      "index": 1,
+      "fingerprint": "5f3adaab7f59eee6",
+      "symbol": "DIS",
+      "side": "buy",
+      "qty": "190",
+      "kind": "entry",
+      "max_loss": 163.4,
+      "stop": 130.09,
+      "plain": "BUY 190 DIS, market, good for today / stop-loss 130.09 / take-profit 132.25 / max loss about $163.40 if the stop fills at 130.09 (it can fill worse in a fast market)",
+      "status": "approved",
+      "reply": "yes - standing paper authorization from the account owner",
+      "paper": true,
+      "broker": "alpaca"
+    },
+    {
+      "at": "2026-12-02T12:55:02-05:00",
+      "date": "2026-12-02",
+      "index": 1,
+      "fingerprint": "5f3adaab7f59eee6",
+      "symbol": "DIS",
+      "side": "buy",
+      "plain": "BUY 190 DIS, market, good for today / stop-loss 130.09 / take-profit 132.25 / max loss about $163.40 if the stop fills at 130.09 (it can fill worse in a fast market)",
+      "status": "denied",
+      "qty": "190",
+      "kind": "entry",
+      "max_loss": 163.4,
+      "stop": 130.09
     }
   ]
 }

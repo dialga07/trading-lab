@@ -1,73 +1,48 @@
 {
   "date": "2026-12-02",
-  "now_new_york": "2026-12-02 12:45",
+  "now_new_york": "2026-12-02 12:54",
   "paper": true,
   "results": [
     {
       "index": 1,
-      "symbol": "AVGO",
+      "symbol": "DIS",
       "side": "buy",
       "kind": "entry",
-      "amount": "57 shares",
-      "value_usd": 19526.49,
-      "entry_ref": 342.57,
+      "amount": "190 shares",
+      "value_usd": 24880.5,
+      "entry_ref": 130.95,
       "entry_ref_from": "plan",
-      "stop": 339.32,
-      "target": 347.84,
-      "risk_per_share": 3.25,
-      "max_loss": 185.25,
-      "reward_risk": 1.62,
-      "fingerprint": "d394114eef868f32",
+      "stop": 130.09,
+      "target": 132.25,
+      "risk_per_share": 0.86,
+      "max_loss": 163.4,
+      "reward_risk": 1.51,
+      "fingerprint": "5f3adaab7f59eee6",
       "verdict": "PASS",
       "reasons": [],
       "warnings": [],
       "info": [
-        "entry 342.57 (the plan's entry), stop 339.32, target 347.84: risk 3.25 a share",
-        "max loss $185.25 (limit $750), reward:risk 1.62 (min 1.5)"
-      ]
-    },
-    {
-      "index": 2,
-      "symbol": "CSCO",
-      "side": "buy",
-      "kind": "entry",
-      "amount": "116 shares",
-      "value_usd": 11811.12,
-      "entry_ref": 101.82,
-      "entry_ref_from": "plan",
-      "stop": 101.28,
-      "target": 102.9,
-      "risk_per_share": 0.54,
-      "max_loss": 62.64,
-      "reward_risk": 2.0,
-      "fingerprint": "a497fc6f32436aef",
-      "verdict": "BLOCK",
-      "reasons": [
-        "cash: leaves $10,067.53 cash, under your 10% buffer of $10,070.50"
-      ],
-      "warnings": [],
-      "info": [
-        "entry 101.82 (the plan's entry), stop 101.28, target 102.90: risk 0.54 a share",
-        "max loss $62.64 (limit $750), reward:risk 2.00 (min 1.5)"
+        "entry 130.95 (the plan's entry), stop 130.09, target 132.25: risk 0.86 a share",
+        "max loss $163.40 (limit $750), reward:risk 1.51 (min 1.5)"
       ]
     }
   ],
   "pass": 1,
-  "block": 1,
+  "block": 0,
   "warnings": [
     "no price for MSCI: valued at its cost basis $23,705.28",
     "no price for CVX: valued at its cost basis $1,737.44",
     "no price for MRSH: valued at its cost basis $9,211.46",
     "no price for V: valued at its cost basis $24,645.66"
   ],
-  "cash_after": 21878.65,
+  "cash_after": 16524.64,
   "today": {
     "orders_placed": 9,
     "entries_placed": 9,
     "loss_at_risk": 1218.9,
     "day_trades_5d": null
   },
-  "prices_as_of": "2026-12-02T17:44:18Z",
-  "checked_at": "2026-12-02T17:45:03Z",
+  "prices_as_of": "2026-12-02T17:54:20Z",
+  "checked_at": "2026-12-02T17:54:48Z",
   "orders_file": "trader/orders.json"
 }
