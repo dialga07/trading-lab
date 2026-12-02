@@ -15,7 +15,7 @@ minus SLIP R for costs. Liquid names only ($5+, $20M+ average daily value).
 
     python3 backtest/swing_backtest.py --cache DIR [--symbols-file liquid.txt]
 """
-import argparse, json, math, os, sys, time, gzip
+import argparse, math, os, sys, time, gzip
 from collections import defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))

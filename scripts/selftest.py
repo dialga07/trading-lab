@@ -29,7 +29,7 @@ for f in glob.glob(os.path.join(ROOT, "scripts", "*.py")) + glob.glob(os.path.jo
         glob.glob(os.path.join(ROOT, ".claude", "skills", "*", "*.py")):
     try:
         py_compile.compile(f, doraise=True, cfile=os.path.join(tempfile.gettempdir(), "selftest.pyc"))
-    except py_compile.PyCompileError as e:
+    except py_compile.PyCompileError:
         bad.append(os.path.relpath(f, ROOT))
 check("all Python files compile", not bad, ", ".join(bad))
 

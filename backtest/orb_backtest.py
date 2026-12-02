@@ -27,7 +27,7 @@ earnings-day skips, news halts and offerings, the bid/ask spread filter,
 FOMC/CPI/NFP days. The universe is today's liquid names (mild survivorship
 bias). Data: Yahoo 5-minute bars, about the last 60 days only.
 """
-import argparse, csv, datetime, gzip, importlib.util, json, os, sys, time
+import argparse, csv, datetime, gzip, os, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)

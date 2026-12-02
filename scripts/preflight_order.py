@@ -11,7 +11,7 @@ check and the order.
 --price is the ask from Alpaca get_stock_latest_quote, taken just now.
 Prints GO or NO-GO with every reason. Exit 0 = GO, 1 = NO-GO. Read-only.
 """
-import argparse, csv, datetime, importlib.util, json, os, sys
+import argparse, csv, datetime, json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 

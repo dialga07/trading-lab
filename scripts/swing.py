@@ -16,7 +16,7 @@ Rules (same as backtest/swing_backtest.py, 2 years, stocks + ETFs):
   size    risk $500 a trade, at most $10,000 a position, swing total <= $40,000
 Daily bars from Yahoo (free, can lag). Read-only: it never places orders.
 """
-import argparse, csv, datetime, gzip, importlib.util, json, os, sys, time
+import argparse, csv, datetime, json, os, sys, time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import ROOT, scanner
