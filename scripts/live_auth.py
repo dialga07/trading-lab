@@ -26,6 +26,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 P = os.path.join(HERE, "..", "live", "authorization.json")
 J = os.path.join(HERE, "..", "journal", "live-tests.csv")
 RISK_PCT, LOSS_PCT, MAX_POSITIONS = 2.0, 40.0, 3
+MIN_POSITION_USD = 100.0  # a position may always use up to $100 (or all of C if less): small accounts need it for whole shares
 
 
 def say(ok, msg, limits=None, as_json=False):
@@ -74,7 +75,7 @@ def main():
     max_loss = round(cap * LOSS_PCT / 100, 2)
     room = round(max_loss + week_pnl - open_risk, 2)
     limits = {"start_capital_usd": cap, "max_in_use_usd": cap, "max_positions": MAX_POSITIONS, "open_positions": open_n,
-              "slots_left": max(0, MAX_POSITIONS - open_n), "max_per_trade_usd": round(cap / MAX_POSITIONS, 2),
+              "slots_left": max(0, MAX_POSITIONS - open_n), "max_per_trade_usd": round(min(cap, max(cap / MAX_POSITIONS, MIN_POSITION_USD)), 2),
               "min_target_profit_usd": round(cap * 0.01, 2), "extra_slot_min_profit_usd": round(cap * 0.02, 2),
               "extra_slot_min_rr": 2.0, "risk_per_trade_usd": round(min(cap * RISK_PCT / 100, max(room, 0)), 2),
               "max_loss_usd": max_loss, "week_pnl_usd": round(week_pnl, 2), "open_risk_usd": round(open_risk, 2), "loss_room_usd": room,

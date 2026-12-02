@@ -111,8 +111,8 @@ json.dump({"start": "2026-12-07", "end": "2026-12-11", "account_number": "954799
 hdr = open(os.path.join(ROOT, "journal", "live-tests.csv")).readline()
 open(os.path.join(d, "journal", "live-tests.csv"), "w").write(hdr)
 code, lim = la(True)
-check("live: YES in an authorized week, all $200 usable, top 3 ($66.67 each), $4 risk a trade, $80 loss cap",
-      code == 0 and lim["max_in_use_usd"] == 200 and lim["max_per_trade_usd"] == 66.67 and lim["slots_left"] == 3
+check("live: YES in an authorized week, all $200 usable, up to $100 a position, $4 risk a trade, $80 loss cap",
+      code == 0 and lim["max_in_use_usd"] == 200 and lim["max_per_trade_usd"] == 100 and lim["slots_left"] == 3
       and lim["risk_per_trade_usd"] == 4 and lim["max_loss_usd"] == 80
       and lim["min_target_profit_usd"] == 2 and lim["extra_slot_min_profit_usd"] == 4, str(lim))
 cols = hdr.strip().split(",")
@@ -127,6 +127,13 @@ code, lim = la(True)
 check("live: open trades' risk counts against the 40% ($80 - $30 open = $50 room), 2 slots left",
       code == 0 and lim["loss_room_usd"] == 50 and lim["slots_left"] == 2, str(lim))
 open(os.path.join(d, "journal", "live-tests.csv"), "w").write(hdr)
+json.dump({"start": "2026-12-07", "end": "2026-12-11", "account_number": "954799037", "start_capital_usd": 100},
+          open(os.path.join(d, "live", "authorization.json"), "w"))
+code, lim100 = la(True)
+check("live: a $100 week may put all $100 in one position, risks $2 a trade, stops at -$40",
+      code == 0 and lim100["max_per_trade_usd"] == 100 and lim100["risk_per_trade_usd"] == 2 and lim100["max_loss_usd"] == 40, str(lim100))
+json.dump({"start": "2026-12-07", "end": "2026-12-11", "account_number": "954799037", "start_capital_usd": 200},
+          open(os.path.join(d, "live", "authorization.json"), "w"))
 add("2026-11-30", "-500")   # an older week does not count against this one
 add("2026-12-07", "-78.50")
 code, lim = la(True)
