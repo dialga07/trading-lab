@@ -1,12 +1,12 @@
 {
   "created_by": "trader-scanner",
-  "created_at": "2026-12-02T17:51:51Z",
+  "created_at": "2026-12-02T18:03:08Z",
   "mode": "orb",
-  "as_of": "2026-12-02 12:50 ET",
+  "as_of": "2026-12-02 13:00 ET",
   "universe": 5920,
-  "scanned": 1193,
+  "scanned": 1167,
   "failed": 0,
-  "unconfirmed": 876,
+  "unconfirmed": 853,
   "source": "yahoo",
   "or_minutes": 15,
   "interval": "5m",
@@ -194,9 +194,9 @@
       "at": "9:50 AM",
       "bar_start": "09:45",
       "bar_index": 3,
-      "or_high": 118.37,
-      "or_low": 113.23,
-      "pct_over": 1.48
+      "or_high": 118.23,
+      "or_low": 114.17,
+      "pct_over": 1.6
     },
     {
       "symbol": "CEG",
@@ -238,6 +238,19 @@
       "pct_over": 0.16
     },
     {
+      "symbol": "CMI",
+      "setups": [
+        "orb"
+      ],
+      "price": 460.19,
+      "at": "9:50 AM",
+      "bar_start": "09:45",
+      "bar_index": 3,
+      "or_high": 459.81,
+      "or_low": 452.53,
+      "pct_over": 0.08
+    },
+    {
       "symbol": "COF",
       "setups": [
         "orb"
@@ -264,17 +277,17 @@
       "pct_over": 1.88
     },
     {
-      "symbol": "CTAS",
+      "symbol": "CSX",
       "setups": [
         "orb"
       ],
-      "price": 226.27,
+      "price": 52.53,
       "at": "9:50 AM",
       "bar_start": "09:45",
       "bar_index": 3,
-      "or_high": 225.75,
-      "or_low": 222.29,
-      "pct_over": 0.23
+      "or_high": 52.49,
+      "or_low": 52.04,
+      "pct_over": 0.08
     },
     {
       "symbol": "CVNA",
@@ -667,6 +680,19 @@
       "pct_over": 0.45
     },
     {
+      "symbol": "PH",
+      "setups": [
+        "orb"
+      ],
+      "price": 961.39,
+      "at": "9:50 AM",
+      "bar_start": "09:45",
+      "bar_index": 3,
+      "or_high": 959.1,
+      "or_low": 953.13,
+      "pct_over": 0.24
+    },
+    {
       "symbol": "PWR",
       "setups": [
         "orb"
@@ -730,6 +756,19 @@
       "or_high": 45.84,
       "or_low": 45.18,
       "pct_over": 0.3
+    },
+    {
+      "symbol": "SBUX",
+      "setups": [
+        "orb"
+      ],
+      "price": 110.61,
+      "at": "9:50 AM",
+      "bar_start": "09:45",
+      "bar_index": 3,
+      "or_high": 110.07,
+      "or_low": 109.43,
+      "pct_over": 0.49
     },
     {
       "symbol": "SHOP",
@@ -899,19 +938,6 @@
       "or_high": 116.5,
       "or_low": 115.72,
       "pct_over": 0.14
-    },
-    {
-      "symbol": "URI",
-      "setups": [
-        "orb"
-      ],
-      "price": 1126.65,
-      "at": "9:50 AM",
-      "bar_start": "09:45",
-      "bar_index": 3,
-      "or_high": 1124.99,
-      "or_low": 1107.99,
-      "pct_over": 0.15
     },
     {
       "symbol": "USAR",
@@ -1499,19 +1525,6 @@
       "pct_over": 0.87
     },
     {
-      "symbol": "OXY",
-      "setups": [
-        "orb"
-      ],
-      "price": 56.83,
-      "at": "10:00 AM",
-      "bar_start": "09:55",
-      "bar_index": 5,
-      "or_high": 56.74,
-      "or_low": 56.1,
-      "pct_over": 0.17
-    },
-    {
       "symbol": "RTX",
       "setups": [
         "orb"
@@ -1967,19 +1980,6 @@
       "pct_over": 0.04
     },
     {
-      "symbol": "ADP",
-      "setups": [
-        "orb"
-      ],
-      "price": 316.37,
-      "at": "11:30 AM",
-      "bar_start": "11:25",
-      "bar_index": 23,
-      "or_high": 316.19,
-      "or_low": 312.6,
-      "pct_over": 0.06
-    },
-    {
       "symbol": "PEP",
       "setups": [
         "orb"
@@ -2071,6 +2071,19 @@
       "pct_over": 0.55
     },
     {
+      "symbol": "AVGO",
+      "setups": [
+        "orb"
+      ],
+      "price": 341.34,
+      "at": "12:30 PM",
+      "bar_start": "12:25",
+      "bar_index": 35,
+      "or_high": 341.0,
+      "or_low": 336.95,
+      "pct_over": 0.1
+    },
+    {
       "symbol": "SAP",
       "setups": [
         "orb"
@@ -2095,19 +2108,6 @@
       "or_high": 1317.89,
       "or_low": 1301.4,
       "pct_over": 0.08
-    },
-    {
-      "symbol": "AVGO",
-      "setups": [
-        "orb"
-      ],
-      "price": 342.16,
-      "at": "12:35 PM",
-      "bar_start": "12:30",
-      "bar_index": 36,
-      "or_high": 341.7,
-      "or_low": 336.95,
-      "pct_over": 0.13
     },
     {
       "symbol": "CSCO",

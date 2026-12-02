@@ -18,3 +18,4 @@ date,cut,since,market,risk_mult,risk_usd,candidates,go,symbols
 2026-12-02,12:30,12:20,neutral,0.375,187.5,167,1,SAP
 2026-12-02,12:40,12:30,neutral,0.375,187.5,171,2,AVGO CSCO
 2026-12-02,12:50,12:40,neutral,0.375,187.5,172,1,DIS
+2026-12-02,13:00,12:50,neutral,0.375,187.5,172,0,
