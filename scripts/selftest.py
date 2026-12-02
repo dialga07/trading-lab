@@ -108,6 +108,13 @@ cols = hdr.strip().split(",")
 def add(day, pnl):
     with open(os.path.join(d, "journal", "live-tests.csv"), "a", newline="") as fh:
         csv.DictWriter(fh, fieldnames=cols).writerow({"date": day, "symbol": "X", "pnl_usd": pnl})
+def add_open(day, qty, entry, stop):
+    with open(os.path.join(d, "journal", "live-tests.csv"), "a", newline="") as fh:
+        csv.DictWriter(fh, fieldnames=cols).writerow({"date": day, "symbol": "Y", "qty": qty, "entry": entry, "stop": stop, "status": "open"})
+add_open("2026-12-08", "10", "20", "17")   # open trade risking $30
+code, lim = la(True)
+check("live: open trades' risk counts against the 40% ($80 - $30 open = $50 room)", code == 0 and lim["loss_room_usd"] == 50, str(lim))
+open(os.path.join(d, "journal", "live-tests.csv"), "w").write(hdr)
 add("2026-11-30", "-500")   # an older week does not count against this one
 add("2026-12-07", "-78.50")
 code, lim = la(True)

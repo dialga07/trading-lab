@@ -13,7 +13,9 @@ Limits for the week (all from the starting balance C):
   risk a trade   2% of C, times the risk budget's live multiplier (at most 1)
   loss cap       40% of C: losses of this week's trades (pnl_usd in
                  journal/live-tests.csv, dated inside the week) may not reach it
-  loss room      40% of C + this week's P&L; a trade never risks more than this
+  loss room      40% of C + this week's P&L - the risk of trades still open; a new
+                 trade never risks more than this, so even if every open stop is hit
+                 the week cannot lose more than 40%
 With --json it prints the limits for the live routines to use.
 """
 import csv, datetime, json, os, sys
@@ -55,18 +57,21 @@ def main():
         cap = 0.0
     if cap <= 0:
         return say(False, "no starting balance recorded (start_capital_usd). Real money stays off.", as_json=as_json)
-    week_pnl = 0.0
+    week_pnl, open_risk = 0.0, 0.0
     if os.path.exists(J):
         for r in csv.DictReader(open(J, newline="")):
             if start.isoformat() <= (r.get("date") or "") <= end.isoformat():
                 try:
-                    week_pnl += float(r.get("pnl_usd") or 0)
+                    if (r.get("exit") or "").strip() or (r.get("pnl_usd") or "").strip():
+                        week_pnl += float(r.get("pnl_usd") or 0)
+                    else:  # still open: its stop could still be hit, so its risk is already spoken for
+                        open_risk += max(0.0, float(r.get("qty") or 0) * (float(r.get("entry") or 0) - float(r.get("stop") or 0)))
                 except ValueError:
                     pass
     max_loss = round(cap * LOSS_PCT / 100, 2)
-    room = round(max_loss + week_pnl, 2)
+    room = round(max_loss + week_pnl - open_risk, 2)
     limits = {"start_capital_usd": cap, "max_in_use_usd": cap, "risk_per_trade_usd": round(min(cap * RISK_PCT / 100, max(room, 0)), 2),
-              "max_loss_usd": max_loss, "week_pnl_usd": round(week_pnl, 2), "loss_room_usd": room,
+              "max_loss_usd": max_loss, "week_pnl_usd": round(week_pnl, 2), "open_risk_usd": round(open_risk, 2), "loss_room_usd": room,
               "account": str(a["account_number"]), "start": str(start), "end": str(end)}
     if room <= 0:
         return say(False, "this week's live trades lost $%.2f, at or over the cap of $%.2f (40%% of the $%.2f starting balance). Real money stays off."
