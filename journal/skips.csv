@@ -779,3 +779,121 @@ date,symbol,reason
 2026-12-02,AMD,"preflight NO-GO: D4 at 468.28 reward:risk is 1.14, under 1.5: the move already ran"
 2026-12-02,MRNA,"preflight NO-GO: D4 at 258.19 reward:risk is 1.43, under 1.5: the move already ran"
 2026-12-02,CRWV,"data mismatch: 9:45 IEX bar close 52.375 vs trigger 52.57 (0.37%); also risk BLOCK (cash buffer)"
+2026-12-02,QQQ,breakout at 09:50 was screened by an earlier run
+2026-12-02,MU,breakout at 09:50 was screened by an earlier run
+2026-12-02,SPY,breakout at 09:50 was screened by an earlier run
+2026-12-02,SNDK,breakout at 09:50 was screened by an earlier run
+2026-12-02,AMD,breakout at 09:50 was screened by an earlier run
+2026-12-02,SPCX,breakout at 09:50 was screened by an earlier run
+2026-12-02,BE,breakout at 09:50 was screened by an earlier run
+2026-12-02,LLY,breakout at 09:50 was screened by an earlier run
+2026-12-02,IWM,breakout at 09:50 was screened by an earlier run
+2026-12-02,SMH,"at 457.79 the plan no longer works (stop 457.99, target 466.96, reward:risk under 1.5)"
+2026-12-02,OKTA,"at 210.66 the plan no longer works (stop 197.44, target 225.10, reward:risk under 1.5)"
+2026-12-02,MRNA,breakout at 09:50 was screened by an earlier run
+2026-12-02,CRWV,breakout at 09:50 was screened by an earlier run
+2026-12-02,FCX,breakout at 09:50 was screened by an earlier run
+2026-12-02,NBIS,breakout at 09:50 was screened by an earlier run
+2026-12-02,DELL,breakout at 09:50 was screened by an earlier run
+2026-12-02,GEV,breakout at 09:50 was screened by an earlier run
+2026-12-02,CBRS,breakout at 09:50 was screened by an earlier run
+2026-12-02,STX,breakout at 09:50 was screened by an earlier run
+2026-12-02,XLE,"at 64.09 the plan no longer works (stop 63.73, target 64.51, reward:risk under 1.5)"
+2026-12-02,IREN,breakout at 09:50 was screened by an earlier run
+2026-12-02,DIA,breakout at 09:50 was screened by an earlier run
+2026-12-02,WMT,breakout at 09:50 was screened by an earlier run
+2026-12-02,CVNA,breakout at 09:50 was screened by an earlier run
+2026-12-02,WDC,breakout at 09:50 was screened by an earlier run
+2026-12-02,PCG,breakout at 09:50 was screened by an earlier run
+2026-12-02,AMGN,breakout at 09:50 was screened by an earlier run
+2026-12-02,QCOM,breakout at 09:50 was screened by an earlier run
+2026-12-02,CAT,breakout at 09:50 was screened by an earlier run
+2026-12-02,GS,breakout at 09:50 was screened by an earlier run
+2026-12-02,BA,breakout at 09:50 was screened by an earlier run
+2026-12-02,RKLB,breakout at 09:50 was screened by an earlier run
+2026-12-02,JPM,breakout at 09:50 was screened by an earlier run
+2026-12-02,HOOD,breakout at 09:50 was screened by an earlier run
+2026-12-02,ARM,breakout at 09:50 was screened by an earlier run
+2026-12-02,SHOP,breakout at 09:50 was screened by an earlier run
+2026-12-02,KLAC,breakout at 09:50 was screened by an earlier run
+2026-12-02,ABBV,breakout at 09:50 was screened by an earlier run
+2026-12-02,VRT,breakout at 09:50 was screened by an earlier run
+2026-12-02,PWR,breakout at 09:50 was screened by an earlier run
+2026-12-02,IONQ,breakout at 09:50 was screened by an earlier run
+2026-12-02,SMCI,breakout at 09:50 was screened by an earlier run
+2026-12-02,MCD,"at 274.96 the plan no longer works (stop 272.95, target 275.86, reward:risk under 1.5)"
+2026-12-02,BABA,breakout at 09:50 was screened by an earlier run
+2026-12-02,APH,breakout at 09:50 was screened by an earlier run
+2026-12-02,SBUX,breakout at 09:50 was screened by an earlier run
+2026-12-02,COIN,breakout at 09:50 was screened by an earlier run
+2026-12-02,DD,breakout at 09:50 was screened by an earlier run
+2026-12-02,NTAP,breakout at 09:50 was screened by an earlier run
+2026-12-02,GE,"at 341.27 the plan no longer works (stop 337.71, target 346.59, reward:risk under 1.5)"
+2026-12-02,SHEL,"at 99.79 the plan no longer works (stop 99.18, target 100.59, reward:risk under 1.5)"
+2026-12-02,NKE,breakout at 09:50 was screened by an earlier run
+2026-12-02,TMO,breakout at 09:50 was screened by an earlier run
+2026-12-02,CEG,breakout at 09:50 was screened by an earlier run
+2026-12-02,AXP,breakout at 09:50 was screened by an earlier run
+2026-12-02,TER,breakout at 09:50 was screened by an earlier run
+2026-12-02,GLW,breakout at 09:50 was screened by an earlier run
+2026-12-02,TGT,breakout at 09:50 was screened by an earlier run
+2026-12-02,HPE,breakout at 09:50 was screened by an earlier run
+2026-12-02,DASH,breakout at 09:50 was screened by an earlier run
+2026-12-02,IBN,breakout at 09:50 was screened by an earlier run
+2026-12-02,VLO,"at 358.61 the plan no longer works (stop 352.38, target 366.63, reward:risk under 1.5)"
+2026-12-02,VRTX,breakout at 09:50 was screened by an earlier run
+2026-12-02,Q,breakout at 09:50 was screened by an earlier run
+2026-12-02,ETN,breakout at 09:50 was screened by an earlier run
+2026-12-02,MPC,"at 385.20 the plan no longer works (stop 379.08, target 392.31, reward:risk under 1.5)"
+2026-12-02,SOFI,breakout at 09:50 was screened by an earlier run
+2026-12-02,CCL,breakout at 09:50 was screened by an earlier run
+2026-12-02,APLD,breakout at 09:50 was screened by an earlier run
+2026-12-02,LNG,"at 328.65 the plan no longer works (stop 324.13, target 334.27, reward:risk under 1.5)"
+2026-12-02,SN,breakout at 09:50 was screened by an earlier run
+2026-12-02,TJX,breakout at 09:50 was screened by an earlier run
+2026-12-02,FIX,breakout at 09:50 was screened by an earlier run
+2026-12-02,MTZ,breakout at 09:50 was screened by an earlier run
+2026-12-02,ASTS,breakout at 09:50 was screened by an earlier run
+2026-12-02,WULF,breakout at 09:50 was screened by an earlier run
+2026-12-02,IBM,"at 250.07 the plan no longer works (stop 248.18, target 251.39, reward:risk under 1.5)"
+2026-12-02,MS,breakout at 09:50 was screened by an earlier run
+2026-12-02,XYZ,breakout at 09:50 was screened by an earlier run
+2026-12-02,B,breakout at 09:50 was screened by an earlier run
+2026-12-02,EL,breakout at 09:50 was screened by an earlier run
+2026-12-02,CLS,breakout at 09:50 was screened by an earlier run
+2026-12-02,RCL,breakout at 09:50 was screened by an earlier run
+2026-12-02,DHR,breakout at 09:50 was screened by an earlier run
+2026-12-02,MP,breakout at 09:50 was screened by an earlier run
+2026-12-02,TECK,breakout at 09:50 was screened by an earlier run
+2026-12-02,SPGI,breakout at 09:50 was screened by an earlier run
+2026-12-02,HUT,breakout at 09:50 was screened by an earlier run
+2026-12-02,CTAS,breakout at 09:50 was screened by an earlier run
+2026-12-02,TEM,breakout at 09:50 was screened by an earlier run
+2026-12-02,NCLH,breakout at 09:50 was screened by an earlier run
+2026-12-02,ROIV,breakout at 09:50 was screened by an earlier run
+2026-12-02,WAT,breakout at 09:50 was screened by an earlier run
+2026-12-02,HONA,breakout at 09:50 was screened by an earlier run
+2026-12-02,TT,breakout at 09:50 was screened by an earlier run
+2026-12-02,VIK,breakout at 09:50 was screened by an earlier run
+2026-12-02,VST,breakout at 09:50 was screened by an earlier run
+2026-12-02,URI,breakout at 09:50 was screened by an earlier run
+2026-12-02,UNP,"at 305.37 the plan no longer works (stop 303.11, target 306.56, reward:risk under 1.5)"
+2026-12-02,CIFR,breakout at 09:50 was screened by an earlier run
+2026-12-02,ASX,breakout at 09:50 was screened by an earlier run
+2026-12-02,USAR,up 11.0% from the previous close (> 8%)
+2026-12-02,HDB,breakout at 09:50 was screened by an earlier run
+2026-12-02,UPS,breakout at 09:50 was screened by an earlier run
+2026-12-02,KMB,"at 108.50 the plan no longer works (stop 107.78, target 109.01, reward:risk under 1.5)"
+2026-12-02,CMI,breakout at 09:50 was screened by an earlier run
+2026-12-02,RIVN,"at 12.37 the plan no longer works (stop 12.19, target 12.55, reward:risk under 1.5)"
+2026-12-02,AFRM,breakout at 09:50 was screened by an earlier run
+2026-12-02,DE,"at 658.29 the plan no longer works (stop 651.70, target 666.55, reward:risk under 1.5)"
+2026-12-02,AGI,breakout at 09:50 was screened by an earlier run
+2026-12-02,ULTA,breakout at 09:50 was screened by an earlier run
+2026-12-02,COF,breakout at 09:50 was screened by an earlier run
+2026-12-02,STRL,breakout at 09:50 was screened by an earlier run
+2026-12-02,XEL,breakout at 09:50 was screened by an earlier run
+2026-12-02,ENTG,breakout at 09:50 was screened by an earlier run
+2026-12-02,WST,breakout at 09:50 was screened by an earlier run
+2026-12-02,PLD,breakout at 09:50 was screened by an earlier run
+2026-12-02,ANT,earnings headline (verify): Salesforce Stock Needs Help. A Strong Earnings Report Would Be a Start.
