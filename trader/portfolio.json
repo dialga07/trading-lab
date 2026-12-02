@@ -1,18 +1,6 @@
 {
-  "cash": 25863.49,
+  "cash": 41405.14,
   "positions": [
-    {
-      "ticker": "LLY",
-      "shares": 11.0,
-      "lots": [
-        {
-          "id": "LLY-1",
-          "date": "2026-12-02",
-          "shares": 11.0,
-          "cost": 15512.2
-        }
-      ]
-    },
     {
       "ticker": "MSCI",
       "shares": 36.0,

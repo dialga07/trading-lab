@@ -1168,6 +1168,16 @@
       "qty": "82",
       "price": 187.0,
       "plain": "SELL 82 AZN at 187.00"
+    },
+    {
+      "at": "2026-12-02T12:03:04-05:00",
+      "date": "2026-12-02",
+      "status": "filled",
+      "symbol": "LLY",
+      "side": "sell",
+      "qty": "11",
+      "price": 1412.877273,
+      "plain": "SELL 11 LLY at 1412.88"
     }
   ]
 }
