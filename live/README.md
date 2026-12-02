@@ -13,11 +13,7 @@ Template (not active):
   "start": "YYYY-MM-DD",
   "end": "YYYY-MM-DD",
   "account_number": "named by the owner",
-  "max_capital_usd": 50,
-  "max_risk_per_trade_usd": 1,
-  "max_trades_per_day": 0,
-  "max_trades_per_week": 0,
-  "_note": "0 = no trade-count limit (owner, 2026-12-01)",
-  "max_total_loss_usd": 20
+  "start_capital_usd": 50,
+  "_note": "all of it may be used; risk 2% a trade; stop at a 40% loss (scripts/live_auth.py)"
 }
 ```

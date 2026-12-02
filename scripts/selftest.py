@@ -87,23 +87,33 @@ cases = [("best: opening + bullish", B("2026-12-03 09:50", "bullish"), 750.0),
 for name, got, want in cases:
     check("risk budget: %s -> $%.0f" % (name, want), got["risk_usd"] == want and got["live_mult"] <= 1.0, str(got["risk_usd"]))
 
-# 5. live money stays locked without "live test today", and the $20 cap works
+# 5. live money stays locked without "live test today"; a week uses all its capital and may lose at most 40%
 d = tempfile.mkdtemp()
 for sub in ("scripts", "live", "journal"):
     os.makedirs(os.path.join(d, sub))
 shutil.copy(os.path.join(ROOT, "scripts", "live_auth.py"), os.path.join(d, "scripts"))
-la = lambda: subprocess.run([PY, os.path.join(d, "scripts", "live_auth.py"), "--today", "2026-12-08"],
-                            capture_output=True, text=True).returncode
-check("live: NO without an authorization file", la() == 1)
-json.dump({"start": "2026-12-07", "end": "2026-12-11", "account_number": "954799037", "max_capital_usd": 50},
+def la(json_out=False):
+    r = subprocess.run([PY, os.path.join(d, "scripts", "live_auth.py"), "--today", "2026-12-08"] + (["--json"] if json_out else []),
+                       capture_output=True, text=True)
+    return r.returncode, (json.loads(r.stdout) if json_out else None)
+check("live: NO without an authorization file", la()[0] == 1)
+json.dump({"start": "2026-12-07", "end": "2026-12-11", "account_number": "954799037", "start_capital_usd": 200},
           open(os.path.join(d, "live", "authorization.json"), "w"))
 hdr = open(os.path.join(ROOT, "journal", "live-tests.csv")).readline()
 open(os.path.join(d, "journal", "live-tests.csv"), "w").write(hdr)
-check("live: YES inside an authorized week", la() == 0)
+code, lim = la(True)
+check("live: YES in an authorized week, all $200 usable, $4 risk a trade, $80 loss cap",
+      code == 0 and lim["max_in_use_usd"] == 200 and lim["risk_per_trade_usd"] == 4 and lim["max_loss_usd"] == 80, str(lim))
 cols = hdr.strip().split(",")
-with open(os.path.join(d, "journal", "live-tests.csv"), "a", newline="") as fh:
-    csv.DictWriter(fh, fieldnames=cols).writerow({"date": "2026-12-08", "symbol": "X", "pnl_usd": "-20.00"})
-check("live: NO once losses reach $20", la() == 1)
+def add(day, pnl):
+    with open(os.path.join(d, "journal", "live-tests.csv"), "a", newline="") as fh:
+        csv.DictWriter(fh, fieldnames=cols).writerow({"date": day, "symbol": "X", "pnl_usd": pnl})
+add("2026-11-30", "-500")   # an older week does not count against this one
+add("2026-12-07", "-78.50")
+code, lim = la(True)
+check("live: near the cap, risk shrinks to the $1.50 room left", code == 0 and lim["risk_per_trade_usd"] == 1.5, str(lim))
+add("2026-12-08", "-1.50")
+check("live: NO once this week's losses reach 40% ($80 of $200)", la()[0] == 1)
 
 print("\n%s" % ("ALL PASS" if not fails else "FAILED: " + "; ".join(fails)))
 sys.exit(1 if fails else 0)

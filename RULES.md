@@ -173,7 +173,7 @@ how much to risk, so all runs work from the same picture of the day:
   it. The $25,000 order cap, the cash buffer, -8R week and 15R drawdown breakers
   (R = $500) all still apply. `max_loss_per_trade_usd` 750 is the ceiling.
 - **Live tests:** the same weights can only lower risk: risk = min($1 x the
-  multiplier capped at 1.0, the loss room left of the $20 cap).
+  multiplier capped at 1.0, the loss room left of the week's 40% cap).
 - Each run logs its window, market state and budget in `journal/screens.csv`.
   The go-live gates still measure results in $500 units; reports show the budget
   used so results can be compared fairly.
@@ -194,9 +194,9 @@ with an emoji. % and dollars, never "R". Real-money messages start with "LIVE:".
 | nothing to sell | `All clear` | `✅ No open trades left.` |
 | problem | `Run failed` | `⚠️ The 10:40 run couldn't reach Alpaca. Nothing was bought.` |
 | urgent | `URGENT: <what>` | `🚨 <what is wrong and what you must do>.` |
-| live bought | `LIVE: AAPL bought` | `💵 Bought 1 share of AAPL at $195.20, risking $0.80 of your $50.` |
+| live bought | `LIVE: AAPL bought` | `💵 Bought 1 share of AAPL at $195.20, risking $3.20.` |
 | live, no test week | `Live test off` | `💤 No live test this week, nothing to do.` |
-| live day summary | `LIVE: day +$1.20` | `💵 3 real trades, 2 up. $18.80 of the $20 loss limit left.` |
+| live day summary | `LIVE: day +$1.20` | `💵 3 real trades, 2 up. $78.80 of the $80 loss limit left.` |
 | optimization | `Code check clean` | `🛠 All tests passed. Made the scan 2s faster.` |
 | report card | `December report card` | `📋 48 trades, 56% wins, +$1,240 so far. On track.` |
 
@@ -259,7 +259,8 @@ stays on all the time) and writes `live/authorization.json` with:
   "live test today".**
 - `account_number`: the Robinhood account the owner names. Claude never picks
   one, and it must be an agent-allowed account.
-- `max_capital_usd`: 50, and `owner_phrase`: the exact words, with the date
+- `start_capital_usd`: the MCP account's cash at that moment (Robinhood
+  get_portfolio), and `owner_phrase`: the exact words, with the date
 
 Within that window Claude may trade without asking again in chat, inside these
 limits. **Robinhood trade approvals are OFF on the MCP account** (checked
@@ -269,28 +270,28 @@ of every test week and report it.
 
 - **The only live account is "MCP" (account ending 9037)**, the one account the
   Robinhood connector lets Claude trade. Never any other account.
-- **Cash only:** spend at most min(the account's cash, $50). Never use margin
+- **Cash only:** spend up to all of the week's starting balance. Never use margin
   buying power, even though the account is limited margin.
 - First test week planned: **Mon Dec 7 to Fri Dec 11, 2026**. It starts only when
   the owner writes "live test today" on Dec 7.
 
 | Limit | Setting |
 | --- | --- |
-| Money in use | at most **$50** at any time |
-| Trades | **no trade-count limit** (owner, 2026-12-01: gather as much data as possible). Entries any time 9:45-15:45 ET from runs every 10 minutes (9:50 to 15:40, the same scan times as paper), always screened first, same picks as the paper runs (`screen_candidates.py --json`). One position per symbol, no re-entry in a symbol the same day. The $50, $1 and $20 limits still cap everything |
-| Risk | at most **$1 per trade** (2% of $50) |
-| Loss cap | **$20 in total (40% of $50)** across all live tests (owner, 2026-12-01). Counted from `pnl_usd` in `journal/live-tests.csv`; `scripts/live_auth.py` answers NO once it's reached. Replaces the -$5 weekly stop |
+| Money in use | **all of the account** (owner, 2026-12-02): up to the week's starting balance C, in as many trades as the cash allows, to get the most data |
+| Trades | **no trade-count limit** (owner, 2026-12-01: gather as much data as possible). Entries any time 9:45-15:45 ET from runs every 10 minutes (9:50 to 15:40, the same scan times as paper), always screened first, same picks as the paper runs (`screen_candidates.py --json`). One position per symbol, no re-entry in a symbol the same day. The money, risk and 40% loss limits still cap everything |
+| Risk | **2% of C per trade**, times the risk budget's live multiplier (never above 2%), and never more than the loss room left. So money is spread over many small-risk trades |
+| Loss cap | **40% of C** for the week (owner, 2026-12-01/02: "risk it, but lose at most 40%, nothing more"). Counted from `pnl_usd` of the week's rows in `journal/live-tests.csv`; `scripts/live_auth.py` answers NO once it's reached and the Liquidation run ends the week. With $50 that is $20; with $200, $80 |
 | Shares | **whole shares only**. Every position gets a broker-held stop + target (Robinhood OCO, GTC, so the stop survives overnight if a sale isn't approved) |
 | Strategy | the same v2 rules as paper: scan, filters, risk check, double check |
 | Exit | stop or target at the broker, or a market sale at 15:50 ET (cancel the OCO first) |
-| Funding | the owner funds the MCP account; with less than $10 cash, no trade |
-| Never | fractional positions without a stop, options, margin, shorts, more than $50 |
+| Funding | the owner funds the MCP account; with less than $10 cash, no trade. All live routines read their limits from `python3 scripts/live_auth.py --json` |
+| Never | fractional positions without a stop, options, margin, shorts, more than the starting balance |
 | Record | `journal/live-tests.csv`, labelled "plumbing test" |
 
 **Stop conditions** (stop trading and tell the owner; a new "live test today" is
 needed to restart):
 - any order-path error, a rejected order, or a position still open at 15:55
-- total real losses across all live tests reach **$20** (40% of $50)
+- the week's real losses reach **40% of its starting balance**
 - `live/authorization.json` missing, expired, or naming a different account
 
 **Leftovers:** the 9:50 Initial Order run first sells any live-test position

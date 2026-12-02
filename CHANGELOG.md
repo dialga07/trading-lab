@@ -139,3 +139,10 @@ Late manual run from the setup session: the 10:17 routine had no repo access.
   everyday script on the real data, journal consistency (open trades from earlier
   days, missing exits, entries after 15:45, duplicates) and yesterday's run notes
   that mention errors. PLAYBOOK C runs it before any optimization.
+
+## 2026-12-02: live weeks use the whole MCP balance, stop at -40% (owner's request)
+- A live week records the account's starting balance C (start_capital_usd). It may
+  use all of C (cash only), risks 2% of C a trade (x the risk budget's live
+  multiplier, never more than the loss room), and stops at a 40% loss of C for the
+  week. `live_auth.py --json` gives every live routine these limits; selftest covers
+  a $200 week ($4 risk, $80 cap, shrinking risk near the cap, NO at -$80).
