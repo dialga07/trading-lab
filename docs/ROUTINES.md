@@ -8,7 +8,7 @@ each run finds its own window with `screen_candidates.py --cutoff auto --since a
 | Routine | When | Needs | Does |
 | --- | --- | --- | --- |
 | Optimization | 8:50 | repo, Graphify | code check (PLAYBOOK C); never trades |
-| First Screening | 9:50 | Alpaca, Equibles | first scan + buys, swing buys (PLAYBOOK A) |
+| Initial Screening | 9:50 | Alpaca, Equibles | first scan + buys, swing buys (PLAYBOOK A) |
 | :00 Screening | 10:00-15:00 | Alpaca, Equibles | scan + buys (A2) |
 | :10 Screening | 10:10-15:10 | Alpaca, Equibles | scan + buys |
 | Second Screening | 10:20-15:20 | Alpaca, Equibles | scan + buys |
