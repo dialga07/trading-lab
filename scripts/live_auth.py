@@ -9,8 +9,9 @@ live/authorization.json holds that starting balance (start_capital_usd, read fro
 Robinhood get_portfolio when the owner says "live test today").
 
 Limits for the week (all from the starting balance C):
-  money in use   up to all of C (cash only, never margin), in at most 3 trades
-                 open at once, each up to a third of C (owner: "top 3")
+  money in use   up to all of C (cash only, never margin), normally up to 3 trades
+                 open at once, each up to a third of C; more only for strong picks
+                 (RULES.md "Live position rules")
   risk a trade   2% of C, times the risk budget's live multiplier (at most 1)
   loss cap       40% of C: losses of this week's trades (pnl_usd in
                  journal/live-tests.csv, dated inside the week) may not reach it
@@ -73,7 +74,9 @@ def main():
     max_loss = round(cap * LOSS_PCT / 100, 2)
     room = round(max_loss + week_pnl - open_risk, 2)
     limits = {"start_capital_usd": cap, "max_in_use_usd": cap, "max_positions": MAX_POSITIONS, "open_positions": open_n,
-              "slots_left": max(0, MAX_POSITIONS - open_n), "max_per_trade_usd": round(cap / MAX_POSITIONS, 2), "risk_per_trade_usd": round(min(cap * RISK_PCT / 100, max(room, 0)), 2),
+              "slots_left": max(0, MAX_POSITIONS - open_n), "max_per_trade_usd": round(cap / MAX_POSITIONS, 2),
+              "min_target_profit_usd": round(cap * 0.01, 2), "extra_slot_min_profit_usd": round(cap * 0.02, 2),
+              "extra_slot_min_rr": 2.0, "risk_per_trade_usd": round(min(cap * RISK_PCT / 100, max(room, 0)), 2),
               "max_loss_usd": max_loss, "week_pnl_usd": round(week_pnl, 2), "open_risk_usd": round(open_risk, 2), "loss_room_usd": room,
               "account": str(a["account_number"]), "start": str(start), "end": str(end)}
     if room <= 0:

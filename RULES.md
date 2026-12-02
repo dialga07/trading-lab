@@ -277,7 +277,7 @@ of every test week and report it.
 
 | Limit | Setting |
 | --- | --- |
-| Money in use | **all of the account** (owner, 2026-12-02): up to the week's starting balance C, in **at most 3 trades open at once, each up to a third of C** ("top 3": the 3 best-ranked picks; backtest/size_test.py showed concentrating in the top 2-3 had smaller dips than one all-in trade or many thin ones) |
+| Money in use | **all of the account** (owner, 2026-12-02): up to the week's starting balance C, normally **up to 3 trades open at once, each up to a third of C, more for strong picks** (see "Live position rules") ("top 3": the 3 best-ranked picks; backtest/size_test.py showed concentrating in the top 2-3 had smaller dips than one all-in trade or many thin ones) |
 | Trades | **no trade-count limit** (owner, 2026-12-01: gather as much data as possible). Entries any time 9:45-15:45 ET from runs every 10 minutes (9:50 to 15:40, the same scan times as paper), always screened first, same picks as the paper runs (`screen_candidates.py --json`). One position per symbol, no re-entry in a symbol the same day. The money, risk and 40% loss limits still cap everything |
 | Risk | **2% of C per trade**, times the risk budget's live multiplier (never above 2%), and never more than the loss room left. So money is spread over many small-risk trades |
 | Loss cap | **40% of C** for the week (owner, 2026-12-01/02: "risk it, but lose at most 40%, nothing more"). Counted from `pnl_usd` of the week's rows in `journal/live-tests.csv`; `scripts/live_auth.py` answers NO once it's reached and the Liquidation run ends the week. With $50 that is $20; with $200, $80 |
@@ -287,6 +287,27 @@ of every test week and report it.
 | Funding | the owner funds the MCP account; with less than $10 cash, no trade. All live routines read their limits from `python3 scripts/live_auth.py --json` |
 | Never | fractional positions without a stop, options, margin, shorts, more than the starting balance |
 | Record | `journal/live-tests.csv`, labelled "plumbing test" |
+
+### Live position rules (owner, 2026-12-02: "not absolute: 1-3 or more, if it passes the screening and has a decent locked-in profit")
+
+Every live entry routine follows these, with the limits from
+`python3 scripts/live_auth.py --json`:
+1. Picks in rank order (best first), each already screened (`screen_candidates.py`).
+2. **Size:** risk = risk_per_trade_usd x risk.live_mult, never more than
+   loss_room_usd; qty = floor(min(risk / (entry - stop), max_per_trade_usd / price,
+   (max_in_use_usd - money in use) / price, cash / price)) at the fresh price.
+3. **Decent profit:** profit at target = qty x (target - fresh price) must be at
+   least min_target_profit_usd (1% of the starting balance); smaller = skip.
+4. **How many:** normally up to 3 open at once (slots_left). A 4th or more is
+   allowed only for a strong pick: reward:risk at the fresh price at least
+   extra_slot_min_rr (2.0) AND profit at target at least extra_slot_min_profit_usd
+   (2% of the balance), and only if cash and the loss room still cover it.
+5. **Skip:** already traded today, held, open order on the account, earnings today
+   or since yesterday's close, fresh price not between stop and target,
+   reward:risk under 1.5, qty under 1, cash under $10, or after 15:45 ET.
+6. **Never flexible:** the 40% loss cap (open risk counted), cash only, a broker
+   stop + target (OCO) on every position, the MCP account only, sold by 15:49.
+Paper trading keeps its fixed rules, so the paper test stays a fair measure.
 
 **Stop conditions** (stop trading and tell the owner; a new "live test today" is
 needed to restart):

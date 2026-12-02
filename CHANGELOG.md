@@ -152,3 +152,9 @@ Late manual run from the setup session: the 10:17 routine had no repo access.
   (`live_auth.py --json`: max_positions, slots_left, max_per_trade_usd). Based on
   backtest/size_test.py: concentrating in the top 2-3 picks had smaller dips than
   one all-in trade or many thin ones. 40% cap and all protections unchanged.
+
+## 2026-12-02: flexible live position count, "decent profit" floor (owner)
+- RULES "Live position rules": normally up to 3 live trades open; a 4th or more
+  for strong picks (reward:risk >= 2 and target profit >= 2% of the balance);
+  every live trade must have target profit >= 1% of the balance. The 40% cap, cash
+  only, broker stops and the MCP-only rule never flex. Paper rules stay fixed.

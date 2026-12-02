@@ -104,7 +104,8 @@ open(os.path.join(d, "journal", "live-tests.csv"), "w").write(hdr)
 code, lim = la(True)
 check("live: YES in an authorized week, all $200 usable, top 3 ($66.67 each), $4 risk a trade, $80 loss cap",
       code == 0 and lim["max_in_use_usd"] == 200 and lim["max_per_trade_usd"] == 66.67 and lim["slots_left"] == 3
-      and lim["risk_per_trade_usd"] == 4 and lim["max_loss_usd"] == 80, str(lim))
+      and lim["risk_per_trade_usd"] == 4 and lim["max_loss_usd"] == 80
+      and lim["min_target_profit_usd"] == 2 and lim["extra_slot_min_profit_usd"] == 4, str(lim))
 cols = hdr.strip().split(",")
 def add(day, pnl):
     with open(os.path.join(d, "journal", "live-tests.csv"), "a", newline="") as fh:
