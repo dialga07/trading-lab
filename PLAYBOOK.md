@@ -4,7 +4,7 @@ Read `RULES.md` first. Follow it exactly; never improvise a trade. Work from
 the repo root. The skills are in `.claude/skills/` (`S=.claude/skills`).
 Do every step even on a quiet day, and always end by committing and pushing.
 
-## A. Morning run (about 9:52 ET, weekdays)
+## A. Morning run (9:50 ET, weekdays: "First Screening")
 
 1. Get the Alpaca `get_clock`. If the market is closed today, log a row in
    `journal/days.csv` (`date,status,notes` -> `closed`), then commit and stop.
