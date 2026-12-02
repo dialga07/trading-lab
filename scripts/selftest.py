@@ -41,10 +41,11 @@ r = run(["scripts/screen_candidates.py", "--hits", hits, "--cash", "100000", "--
          "--cutoff", "10:15", "--offline", fx, "--no-news", "--risk-mult", "1", "--json"])
 try:
     p = json.loads(r.stdout)["plans"][0]
-    ok = (p["symbol"], p["qty"], p["stop"], p["target"]) == ("TSLA", 68, 358.32, 375.9)
-    check("screener: TSLA 68 shares, stop 358.32, target 375.90", ok, str((p["qty"], p["stop"], p["target"])))
+    ok = (p["symbol"], p["qty"], p["stop"], p["target_2r"], p["target"]) == ("TSLA", 68, 358.32, 375.9, 422.78)
+    check("screener: TSLA 68 shares, stop 358.32, 2R check 375.90, take-profit far at 10R 422.78", ok,
+          str((p["qty"], p["stop"], p.get("target_2r"), p["target"])))
 except Exception as e:
-    check("screener: TSLA 68 shares, stop 358.32, target 375.90", False, (r.stderr or str(e))[-200:])
+    check("screener: TSLA 68 shares, stop 358.32, 2R check 375.90, take-profit far at 10R 422.78", False, (r.stderr or str(e))[-200:])
 
 # 3. --since skips a breakout an earlier run already saw
 r = run(["scripts/screen_candidates.py", "--hits", hits, "--cash", "100000", "--now", "2026-10-19 10:15",

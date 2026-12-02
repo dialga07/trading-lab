@@ -43,10 +43,14 @@ kept in the journal but not counted. See `CHANGELOG.md`.)
    previous run's cut (`--since`), so nothing already passed over is chased. Take **every** candidate that passes, in rank order
    (no daily limit of any kind since 2026-12-02: no trade count, no order count,
    no daily risk budget; only cash, the $25k order cap and the cash buffer limit it).
-5. **Stop:** the opening-range midpoint (`exit.py` default). **Target:** 2R.
+5. **Stop:** the opening-range midpoint (`exit.py` default). **No fixed target**
+   (owner, 2026-12-02: "remove the target for both"): the price must still have room
+   to 2R at entry (reward:risk >= 1.5 to that level), but the broker take-profit sits
+   far away at 10R, so winners are ridden by the trailing stop (7b) until the close.
 6. **Size:** `size.py`, risking the **risk budget** for that run ($125-$750; $500 x time x market x today, see "Risk budget").
-7. **Exit:** whichever comes first: the bracket's stop, its target, or the
-   **15:50 ET** flatten (market sell).
+7. **Exit:** whichever comes first: the stop (raised by the profit lock and the
+   trailing stop, 7b), the far 10R take-profit, or the **15:47 ET** close-out
+   (market sell).
    **7b. Profit lock (owner, 2026-12-02, from 2026-12-02 on, paper and live):** once
    an open trade's high since entry reaches entry + 1R (R = entry - original stop),
    its stop is raised to entry + 0.5R, so half that gain is kept, and from then on
@@ -314,7 +318,9 @@ Every live entry routine follows these, with the limits from
    (2% of the balance), and only if cash and the loss room still cover it.
 5. **Skip:** already traded today, held, open order on the account, earnings today
    or since yesterday's close, fresh price not between stop and target,
-   reward:risk under 1.5, qty under 1, cash under $10, or after 15:45 ET.
+   reward:risk under 1.5 (measured to the plan's target_2r, not the far 10R
+   take-profit), qty under 1, cash under $10, or after 15:45 ET. The OCO's
+   take_profit_limit_price is the plan's "target" (10R, far away).
 6. **Profit lock first:** before any buy, run `python3 scripts/profit_lock.py --live`.
    For each raise_stop: replace that position's OCO (cancel it, then
    review_advanced_order + place_advanced_order with the same qty and target and

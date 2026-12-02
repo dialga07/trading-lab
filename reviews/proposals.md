@@ -40,3 +40,5 @@ Needs the owner's yes; to run it, each 10-minute run would raise the stop of any
 open trade that reached +1R (Alpaca: replace the bracket's stop leg; Robinhood:
 replace the OCO).
 Owner (2026-12-02): yes, option 2 (paper and live). Applied as RULES 7b from 2026-12-02.
+Owner (2026-12-02): "remove the target for both" (priority: profitability and capital
+protection, medium-to-high risk). Applied: take-profit at 10R, trailing stop exits.

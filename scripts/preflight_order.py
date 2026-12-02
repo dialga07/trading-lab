@@ -120,7 +120,10 @@ def main():
         else:
             notes.append("D3 long bracket, %d shares, $%.0f" % (qty, qty * a.price))
 
-    # D4 the fresh price still fits the plan
+    # D4 the fresh price still fits the plan. Reward:risk is measured to the plan's 2R
+    # level (trader/screen.json target_2r) when there is one: the order's take-profit
+    # sits far away (10R) since there is no fixed target (RULES 7b).
+    plan_t = (((jread(os.path.join(d, "trader/screen.json"), {}) or {}).get("plans") or {}).get(sym) or {}).get("target_2r")
     if qty is not None:
         max_loss = float(cfg.get("max_loss_per_trade_usd", 500))
         min_rr = float(cfg.get("min_reward_risk", 1.5))
@@ -128,7 +131,7 @@ def main():
             fails.append("D4 fresh price %.2f is not between the stop %.2f and the target %.2f" % (a.price, stop, target))
         else:
             loss = qty * (a.price - stop)
-            rr = (target - a.price) / (a.price - stop)
+            rr = ((float(plan_t) if plan_t else target) - a.price) / (a.price - stop)
             if loss > max_loss * 1.05:
                 fails.append("D4 at %.2f the loss at the stop is $%.0f, over the $%.0f limit" % (a.price, loss, max_loss))
             elif rr < min_rr:

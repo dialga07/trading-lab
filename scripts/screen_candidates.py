@@ -12,7 +12,9 @@ skill by hand gives:
           previous close, news (halt, offering, bankruptcy, restatement), a headline
           that looks like its own earnings (to verify), no breakout by the cutoff
   entry   trader-entry evaluate(): first 5-minute close above the 15-minute range
-  plan    trader-exit compute(): stop at the range midpoint, target 2R
+  plan    trader-exit compute(): stop at the range midpoint; 2R must still be
+          reachable (entry check), but the order's take-profit sits at 10R: the
+          trailing stop and the 15:47 close decide the exit (RULES 7b)
   size    trader-budget size_trade() + bracket_order(), cash shrinking as orders add up
 It writes trader/orders.json (all GO orders, in rank order, for trader-risk and
 ticket.py), trader/prices.json (the Yahoo last prices it sized at), and the skips
@@ -36,6 +38,7 @@ HARD_NEWS = re.compile(r"\bhalt(?:s|ed)?\b|trading (?:pause|suspen)|\boffering\b
 OWN_EARNINGS = re.compile(r"\b(reports?|posts?|beats?|miss(?:es)?|tops?)\b.*\b(results|earnings|EPS|revenue|quarter)\b|"
                           r"\b(Q[1-4]|first|second|third|fourth)[- ]quarter (?:results|earnings)\b|earnings (?:call|report|release)", re.I)
 MAX_UP = 8.0
+FAR_R = 10  # broker take-profit, far away: no fixed target (RULES 7b)
 
 
 def hits_from(files):
@@ -197,8 +200,11 @@ def main():
         stop, target, last = float(p["stop"]), float(p["target"]), c["last"]
         if last and not (stop < last < target and (target - last) / (last - stop) >= min_rr):
             skips.append((sym, "at %.2f the plan no longer works (stop %.2f, target %.2f, reward:risk under %.1f)" % (last, stop, target, min_rr))); continue
+        # No fixed target (owner 2026-12-02): the 2R target above is only the entry check;
+        # the broker take-profit sits at 10R so the trailing stop and the close decide the exit.
+        far = float(exitp.compute(trig["price"], "or_mid", None, "r", exitp.D(str(FAR_R)), rng["high"], rng["low"])["target"])
         c["plan"] = {"symbol": sym, "side": "buy", "date": today.isoformat(), "setup": "orb" if a.cutoff <= "09:50" else "orb-late",
-                     "entry": float(p["entry"]), "stop": stop, "target": target,
+                     "entry": float(p["entry"]), "stop": stop, "target": far, "target_2r": target,
                      "entry_time": trig.get("time", ""), "flat_by": cfg.get("flat_by"),
                      "stop_label": p["stop_label"], "target_label": p["target_label"]}
         c["range"], c["trigger_price"] = rng, trig["price"]

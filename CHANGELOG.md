@@ -175,3 +175,11 @@ Late manual run from the setup session: the 10:17 routine had no repo access.
 - Backtest (lock_test.py, top 3 a day): with the 2R target kept, lock+trail is about
   the same as the lock alone (+0.003R vs +0.007R). Without a fixed target it was
   +0.063R, worst run 15.2R: proposed to the owner, not applied.
+
+## 2026-12-02: no fixed target, paper and live (owner's request)
+- Entries still need room to 2R (reward:risk >= 1.5 to the plan's target_2r), but
+  the broker take-profit is set at 10R, far away, so the trailing stop and the
+  15:47 close decide exits. screen_candidates.py writes target (10R) and target_2r;
+  preflight D4 checks reward:risk against target_2r.
+- Backtest (lock_test.py, top 3 a day): lock + 1R trail without a target +0.063R vs
+  +0.003R with the 2R target; worst losing run 15.2R vs 17.7R. Not yet proven.
