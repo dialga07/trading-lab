@@ -1329,6 +1329,23 @@
       "qty": "8",
       "price": 216.13,
       "plain": "SELL 8 CVX at 216.13"
+    },
+    {
+      "at": "2026-12-02T13:45:09-05:00",
+      "date": "2026-12-02",
+      "index": 1,
+      "fingerprint": "f349617aea25baad",
+      "symbol": "HUM",
+      "side": "buy",
+      "qty": "23",
+      "kind": "entry",
+      "max_loss": 185.38,
+      "stop": 423.16,
+      "plain": "BUY 23 HUM, market, good for today / stop-loss 423.16 / take-profit 444.19 / max loss about $185.38 if the stop fills at 423.16 (it can fill worse in a fast market)",
+      "status": "approved",
+      "reply": "yes - standing paper authorization from the account owner",
+      "paper": true,
+      "broker": "alpaca"
     }
   ]
 }
