@@ -133,3 +133,9 @@ Late manual run from the setup session: the 10:17 routine had no repo access.
 - `max_loss_per_trade_usd` 500 -> 750 (the ceiling). Entry signals unchanged.
 - `journal/screens.csv`: one line per run (window, market, budget, picks) shared
   by all runs. Selftest covers the budget's best, floor and losing-day cases.
+
+## 2026-12-02: Optimization debugs first
+- `scripts/debug_check.py` (read-only, ~2 s): compile + pyflakes, selftest, every
+  everyday script on the real data, journal consistency (open trades from earlier
+  days, missing exits, entries after 15:45, duplicates) and yesterday's run notes
+  that mention errors. PLAYBOOK C runs it before any optimization.

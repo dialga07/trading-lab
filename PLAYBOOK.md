@@ -146,16 +146,21 @@ and never buy a symbol another run already holds or has an open order for.
 - Never place an order that `trader-risk` did not PASS.
 - Never re-enter a symbol that already stopped out today.
 
-## C. Code check (8:52 ET, weekdays, an hour before the first trade)
+## C. Optimization (8:50 ET, weekdays): debug first, then optimize
 
-Goal: find and make safe speed-ups, clean-ups and bug fixes, without changing
+Goal: find and fix bugs, then make safe speed-ups and clean-ups, without changing
 which trades get taken.
-1. `git pull`. Run `python3 scripts/selftest.py`: it must say ALL PASS before you
-   touch anything. If it fails, fix nothing else: report it as urgent.
-2. Look for: slow steps (time `screen_candidates.py` on the last hits file), errors
-   or retries in the last day's run notes (`journal/days.csv`, `journal/skips.csv`,
-   e.g. "scan not done by the cutoff"), duplicate code, and bugs. Use Graphify
-   (query_graph, graphify_callers, graphify_impact) when connected.
+1. `git pull`, `python3 scripts/journal_dedupe.py`, then **debug**:
+   `python3 scripts/debug_check.py`. It checks that the code compiles and is
+   pyflakes-clean, the selftest passes, every everyday script runs on the real
+   data, yesterday's trades are consistent (nothing left open, no missing exit, no
+   entry after 15:45, no duplicates) and lists yesterday's run notes that mention
+   an error. Fix every FIX line and look into every run note it lists. If the
+   selftest fails and you can't fix it safely by 9:30, report it as URGENT.
+2. **Optimize:** look for slow steps (time `screen_candidates.py` on the last hits
+   file), repeated work, duplicate code and the causes of yesterday's run notes
+   (e.g. "scan not done by the cutoff"). Use Graphify (query_graph,
+   graphify_callers, graphify_impact) when connected.
 3. **Allowed without asking:** speed, clean-up and bug fixes that leave every
    decision unchanged: `selftest.py` ALL PASS before and after, and the change
    touches no number or rule in RULES.md or trader/config.json. Keep it small.
