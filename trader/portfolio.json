@@ -1,5 +1,5 @@
 {
-  "cash": 10194.03,
+  "cash": 34695.21,
   "positions": [
     {
       "ticker": "LLY",
@@ -46,30 +46,6 @@
           "date": "2026-12-02",
           "shares": 8.0,
           "cost": 1737.44
-        }
-      ]
-    },
-    {
-      "ticker": "AZN",
-      "shares": 82.0,
-      "lots": [
-        {
-          "id": "AZN-1",
-          "date": "2026-12-02",
-          "shares": 82.0,
-          "cost": 15289.72
-        }
-      ]
-    },
-    {
-      "ticker": "MRSH",
-      "shares": 43.0,
-      "lots": [
-        {
-          "id": "MRSH-1",
-          "date": "2026-12-02",
-          "shares": 43.0,
-          "cost": 9211.46
         }
       ]
     }
