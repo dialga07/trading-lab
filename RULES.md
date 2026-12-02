@@ -178,6 +178,30 @@ how much to risk, so all runs work from the same picture of the day:
   The go-live gates still measure results in $500 units; reports show the budget
   used so results can be compared fairly.
 
+## Notifications (owner, 2026-12-02: short, like Robinhood's)
+
+Every routine ends with ONLY its notification: two lines, nothing else.
+Line 1 = a short headline (max ~5 words). Line 2 = one plain sentence that starts
+with an emoji. % and dollars, never "R". Real-money messages start with "LIVE:".
+
+| Event | Line 1 | Line 2 |
+| --- | --- | --- |
+| bought | `CRM, NOW bought` | `📈 Bought CRM (128 sh at $194.21) and NOW (274 sh at $91.04), risking $375 each.` |
+| nothing to buy | `No new trades` | `➖ Nothing broke out between 10:20 and 10:30.` |
+| day summary (up) | `Day up +$412` | `📊 8 trades today: 5 up, 3 down. Best AVGO +$640 (+2.6%).` |
+| day summary (down) | `Day down -$230` | `📉 6 trades today: 2 up, 4 down. Worst SE -$256 (-1.0%).` |
+| sold leftovers / safety sell | `WDC sold at close` | `🧹 Sold 74 WDC the close missed, +$231 (+0.9%).` |
+| nothing to sell | `All clear` | `✅ No open trades left.` |
+| problem | `Run failed` | `⚠️ The 10:40 run couldn't reach Alpaca. Nothing was bought.` |
+| urgent | `URGENT: <what>` | `🚨 <what is wrong and what you must do>.` |
+| live bought | `LIVE: AAPL bought` | `💵 Bought 1 share of AAPL at $195.20, risking $0.80 of your $50.` |
+| live, no test week | `Live test off` | `💤 No live test this week, nothing to do.` |
+| live day summary | `LIVE: day +$1.20` | `💵 3 real trades, 2 up. $18.80 of the $20 loss limit left.` |
+| optimization | `Code check clean` | `🛠 All tests passed. Made the scan 2s faster.` |
+| report card | `December report card` | `📋 48 trades, 56% wins, +$1,240 so far. On track.` |
+
+Full details always go to the journal and the commit, not the notification.
+
 ## How results are reported to the owner (owner, 2026-12-01)
 
 Every message, summary and review shows each trade's **% change** (exit / entry - 1)
