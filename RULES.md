@@ -241,6 +241,10 @@ needed to restart):
 - total real losses across all live tests reach **$20** (40% of $50)
 - `live/authorization.json` missing, expired, or naming a different account
 
+**Leftovers:** the 9:50 Initial Order run first sells any live-test position
+bought on an earlier day (it should have been sold at 15:49), even when no
+week is authorized, and logs it with exit_reason `leftover`.
+
 **Before the first test week:** run preview-only orders (`review_equity_order`)
 for the buy, the OCO and the sale, which place nothing, to confirm the account
 and the order rules.

@@ -17,13 +17,14 @@ each run finds its own window with `screen_candidates.py --cutoff auto --since a
 | Third Screening | 10:50-14:50 | Alpaca, Equibles | scan + buys |
 | Last Screening | 15:40 | Alpaca, Equibles | last scan + buys (orders by 15:45) |
 | Practice - sell all + summary 3:47 | 15:47 | Alpaca, Equibles | sells day trades, journal, swing, summary (PLAYBOOK B) |
-| Liquidation | 15:55 | (this session) | paper safety sell of anything left |
-| :50's Order | 9:50-14:50 | Robinhood | live scan + buys |
+| Paper Liquidation | 15:55 | (this session) | paper safety sell of anything left |
+| Initial Order | 9:50 | Robinhood | live morning checks, sells any leftover from an earlier day, first scan + buys |
+| :50's Order | 10:50-14:50 | Robinhood | live scan + buys |
 | :00's Order | 10:00-15:00 | Robinhood | live scan + buys |
 | :10's Order | 10:10-15:10 | Robinhood | live scan + buys |
 | :20's Order | 10:20-15:20 | Robinhood | live scan + buys |
 | :30's Order | 10:30-15:30 | Robinhood | live scan + buys |
 | :40's Order | 10:40-15:40 | Robinhood | live scan + buys (15:40 is the last) |
-| Liquidation (Live) | 15:49 | Robinhood | sells all live positions, enforces the $20 cap |
+| Liquidation | 15:49 | Robinhood | sells all live positions, enforces the $20 cap |
 | First / Second / Third Testing Report | Dec 14, Jan 11, Feb 8 | repo | monthly report in % and $ |
 | Verdict | Feb 20 | repo | go-live decision for Feb 22 |
