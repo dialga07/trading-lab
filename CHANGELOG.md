@@ -124,3 +124,12 @@ Late manual run from the setup session: the 10:17 routine had no repo access.
   `scripts/journal_dedupe.py` keeps the most complete row; it runs after every
   git pull (PLAYBOOK "Saving work") and inside every journal reader (common.rows),
   so stats, the breaker and the close run never see the duplicate. In selftest.
+
+## 2026-12-02: shared risk budget (owner's request)
+- `scripts/risk_budget.py`: every run sizes to $500 x (time x market x today),
+  $125-$750. Leans into the part of the day that pays (priors, then each part's own
+  results after 20 trades), takes more risk only in a bullish market (SPY above its
+  50-day and VWAP), and cuts risk on a losing day. Live tests: only ever lower.
+- `max_loss_per_trade_usd` 500 -> 750 (the ceiling). Entry signals unchanged.
+- `journal/screens.csv`: one line per run (window, market, budget, picks) shared
+  by all runs. Selftest covers the budget's best, floor and losing-day cases.

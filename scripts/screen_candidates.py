@@ -30,6 +30,7 @@ entry = load_module(".claude/skills/trader-entry/entry.py", "entry")
 exitp = load_module(".claude/skills/trader-exit/exit.py", "exitp")
 size = load_module(".claude/skills/trader-budget/size.py", "size")
 pre = load_module("scripts/preflight_order.py", "preflight")
+rb = load_module("scripts/risk_budget.py", "risk_budget")
 
 HARD_NEWS = re.compile(r"\bhalt(?:s|ed)?\b|trading (?:pause|suspen)|\boffering\b|\bbankrupt|\brestat", re.I)
 OWN_EARNINGS = re.compile(r"\b(reports?|posts?|beats?|miss(?:es)?|tops?)\b.*\b(results|earnings|EPS|revenue|quarter)\b|"
@@ -116,6 +117,8 @@ def main():
     ap.add_argument("--now", help='New York time "YYYY-MM-DD HH:MM" (tests)')
     ap.add_argument("--offline", help="folder of saved 5-minute charts (tests)")
     ap.add_argument("--no-news", action="store_true", help="skip the news check (tests)")
+    ap.add_argument("--market", choices=["bullish", "neutral", "bearish"], help="skip the SPY check (tests)")
+    ap.add_argument("--risk-mult", type=float, help="fixed risk multiplier instead of the risk budget (tests)")
     ap.add_argument("--print-cut", action="store_true", help='print "CUT SINCE" for --cutoff/--since auto and exit')
     ap.add_argument("--write", action="store_true")
     ap.add_argument("--json", action="store_true", help="print the GO plans as JSON only (live tests: no files written)")
@@ -138,6 +141,13 @@ def main():
         print(a.cutoff, a.since or "none")
         return 0
     cut = datetime.datetime.combine(today, datetime.time(*map(int, a.cutoff.split(":"))))
+    # Risk budget (RULES "Risk budget"): one answer for this run, shared by paper and live.
+    if a.risk_mult is not None:
+        bud = {"mult": a.risk_mult, "risk_usd": round(500 * a.risk_mult, 2), "live_mult": min(1.0, a.risk_mult),
+               "market": "fixed", "time": "fixed", "market_why": "fixed", "today": "fixed"}
+    else:
+        bud = rb.budget(cut, a.market)
+    cfg = dict(cfg, max_loss_per_trade_usd=bud["risk_usd"])  # size every order to this run's budget
 
     syms = hits_from(a.hits)
     swing_held = {r["symbol"].upper() for r in (rows(path("journal", "swing.csv")) if os.path.exists(path("journal", "swing.csv")) else [])
@@ -224,17 +234,19 @@ def main():
         if earn:
             skips.append((sym, "earnings headline (verify): %s" % earn[0][:80])); continue
         o["client_order_id"] = "tl-%s-%s-1" % (today.strftime("%Y%m%d"), sym)
-        orders.append(o); taken.append(sym); cash -= s["cost"]; plans[sym] = {**plan, "or_high": rng["high"], "or_low": rng["low"], "qty": s["qty"], "trigger_price": c["trigger_price"]}
+        orders.append(o); taken.append(sym); cash -= s["cost"]; plans[sym] = {**plan, "or_high": rng["high"], "or_low": rng["low"], "qty": s["qty"], "trigger_price": c["trigger_price"],
+                                                                         "risk_usd": round(s["qty"] * (plan["entry"] - plan["stop"]), 2), "risk_mult": bud["mult"]}
         buffer = float(cfg.get("budget") or 0) * float(cfg.get("cash_buffer_pct") or 0) / 100
         if cash - buffer < float(cfg.get("min_order_usd") or 0) or len(orders) >= int(cfg.get("max_trades_per_day") or 20):
             break
 
     if a.json:
-        print(json.dumps({"date": today.isoformat(), "cutoff": a.cutoff, "since": a.since,
+        print(json.dumps({"date": today.isoformat(), "cutoff": a.cutoff, "since": a.since, "risk": bud,
                           "plans": [plans[o["symbol"]] for o in orders], "skipped": len(skips)}, indent=1))
         return 0
     news_note = "news skipped" if a.no_news else "news on %d in %.0fs" % (checked, time.time() - t1)
     print("Screened %d candidates in %.0fs (%s): %d GO, %d skipped." % (len(syms), time.time() - t0, news_note, len(orders), len(skips)))
+    print("Risk budget: $%.0f a trade (x%.2f) | %s | %s | %s" % (bud["risk_usd"], bud["mult"], bud["time"], bud["market_why"], bud["today"]))
     for i, o in enumerate(orders, 1):
         pl = plans[o["symbol"]]
         print("  GO %d  %-6s %4s sh  entry ~%.2f  stop %s  target %s  (range %.2f-%.2f)"
@@ -246,7 +258,15 @@ def main():
         json.dump({"as_of": now_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
                    "prices": {c["symbol"]: c["last"] for c in cands if c["last"] and c["symbol"] in taken}},
                   open(path("trader", "prices.json"), "w"), indent=1)
-        json.dump({"date": today.isoformat(), "plans": plans, "skips": skips}, open(path("trader", "screen.json"), "w"), indent=1)
+        json.dump({"date": today.isoformat(), "risk": bud, "plans": plans, "skips": skips}, open(path("trader", "screen.json"), "w"), indent=1)
+        log = path("journal", "screens.csv")  # one line per run: what every scan saw and risked (shared by all runs)
+        first = not os.path.exists(log)
+        with open(log, "a", newline="") as fh:
+            w = csv.writer(fh)
+            if first:
+                w.writerow(["date", "cut", "since", "market", "risk_mult", "risk_usd", "candidates", "go", "symbols"])
+            w.writerow([today.isoformat(), a.cutoff, a.since or "", bud["market"], bud["mult"], bud["risk_usd"],
+                        len(syms), len(orders), " ".join(o["symbol"] for o in orders)])
         sk = path("journal", "skips.csv")
         new = not os.path.exists(sk)
         with open(sk, "a", newline="") as fh:

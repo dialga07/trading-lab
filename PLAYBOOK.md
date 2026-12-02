@@ -42,7 +42,8 @@ Do every step even on a quiet day, and always end by committing and pushing.
    holdings (rule 13), a second share class, up > 8%, halt/offering/bankruptcy/
    restatement news and headlines that look like the stock's own earnings; then
    runs trader-entry (triggered by 9:50), trader-exit (stop at the range
-   midpoint, 2R) and trader-budget (cash shrinking order by order) with the
+   midpoint, 2R) and trader-budget (cash shrinking order by order, each order sized to this run's
+   risk budget from scripts/risk_budget.py, printed as "Risk budget: ...") with the
    skills' own code. It writes all GO orders, in rank order, to
    `trader/orders.json`, the prices it sized at to `trader/prices.json`, the
    plans to `trader/screen.json` and the skips to `journal/skips.csv`. No GO

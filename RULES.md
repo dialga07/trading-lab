@@ -44,7 +44,7 @@ kept in the journal but not counted. See `CHANGELOG.md`.)
    (no daily limit of any kind since 2026-12-02: no trade count, no order count,
    no daily risk budget; only cash, the $25k order cap and the cash buffer limit it).
 5. **Stop:** the opening-range midpoint (`exit.py` default). **Target:** 2R.
-6. **Size:** `size.py`, risking at most **$500** per trade (0.5% of $100k).
+6. **Size:** `size.py`, risking the **risk budget** for that run ($125-$750; $500 x time x market x today, see "Risk budget").
 7. **Exit:** whichever comes first: the bracket's stop, its target, or the
    **15:50 ET** flatten (market sell).
 8. **Hard limits:** `trader-risk` must PASS (per trade: stop, $500 max loss,
@@ -152,6 +152,31 @@ They can only:
 - These review skills mention `trader-memory-core`, `signal-postmortem` and
   `edge-strategy-designer`. Those skills are **not installed and not needed**;
   the inputs come from `journal/` as above. Don't look for or install them.
+
+## Risk budget (owner, 2026-12-02: "take risk on a bullish signal, protect capital as much as possible")
+
+Every screening and order run asks one shared function (`scripts/risk_budget.py`)
+how much to risk, so all runs work from the same picture of the day:
+
+- **Risk per paper trade = $500 x (time x market x today), kept between $125 and $750.**
+- **Time** (which part of the day pays best): opening 9:50 = 1.0, late morning
+  10:00-11:50 = 0.75, midday 12:00-13:50 = 0.5, afternoon 14:00-15:40 = 0.5 (priors
+  from the backtest: 9:50 breakouts were best). Once a part of the day has 20
+  closed trades it follows its own results: average > +0.3R = 1.25, > 0 = 1.0,
+  > -0.2R = 0.5, else 0.25. So the system leans into the time span that works.
+- **Market** (bullish signal): SPY above its 50-day average AND above today's VWAP
+  = bullish 1.5; one of the two = neutral 1.0; neither = bearish 0.5. No data =
+  bearish.
+- **Today** (protect capital): today's closed trades up or flat = 1.0; down up to
+  $1,000 = 0.75; down more = 0.5.
+- The most a trade can risk ($750) needs all three to line up. Any bad sign cuts
+  it. The $25,000 order cap, the cash buffer, -8R week and 15R drawdown breakers
+  (R = $500) all still apply. `max_loss_per_trade_usd` 750 is the ceiling.
+- **Live tests:** the same weights can only lower risk: risk = min($1 x the
+  multiplier capped at 1.0, the loss room left of the $20 cap).
+- Each run logs its window, market state and budget in `journal/screens.csv`.
+  The go-live gates still measure results in $500 units; reports show the budget
+  used so results can be compared fairly.
 
 ## How results are reported to the owner (owner, 2026-12-01)
 

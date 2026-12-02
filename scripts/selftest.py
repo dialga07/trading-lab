@@ -38,7 +38,7 @@ fx = os.path.join(ROOT, "tests", "fixtures")
 hits = os.path.join(tempfile.mkdtemp(), "hits.json")
 json.dump({"hits": [{"symbol": "TSLA"}]}, open(hits, "w"))
 r = run(["scripts/screen_candidates.py", "--hits", hits, "--cash", "100000", "--now", "2026-10-19 10:15",
-         "--cutoff", "10:15", "--offline", fx, "--no-news", "--json"])
+         "--cutoff", "10:15", "--offline", fx, "--no-news", "--risk-mult", "1", "--json"])
 try:
     p = json.loads(r.stdout)["plans"][0]
     ok = (p["symbol"], p["qty"], p["stop"], p["target"]) == ("TSLA", 68, 358.32, 375.9)
@@ -48,7 +48,7 @@ except Exception as e:
 
 # 3. --since skips a breakout an earlier run already saw
 r = run(["scripts/screen_candidates.py", "--hits", hits, "--cash", "100000", "--now", "2026-10-19 10:15",
-         "--cutoff", "10:15", "--since", "10:15", "--offline", fx, "--no-news", "--json"])
+         "--cutoff", "10:15", "--since", "10:15", "--offline", fx, "--no-news", "--risk-mult", "1", "--json"])
 try:
     check("screener: --since skips an already-seen breakout", json.loads(r.stdout)["plans"] == [])
 except Exception as e:
@@ -72,8 +72,20 @@ check("journal: merge duplicate removed, closed copy kept in place",
 
 # 4. final pre-order check: entry window 9:45-15:45
 cfg = json.load(open(os.path.join(ROOT, "trader", "config.json")))
-check("config: entries 09:45-15:45, $500 risk", cfg.get("no_entries_before") == "09:45" and
-      cfg.get("no_entries_after") == "15:45" and float(cfg.get("max_loss_per_trade_usd")) == 500)
+check("config: entries 09:45-15:45, risk ceiling $750", cfg.get("no_entries_before") == "09:45" and
+      cfg.get("no_entries_after") == "15:45" and float(cfg.get("max_loss_per_trade_usd")) == 750)
+
+# 4b. risk budget: more only when everything lines up, less when anything is off
+import datetime as _dt
+rbm = __import__("risk_budget")
+t = lambda d, h, e, x, p: {"date": d, "symbol": "X", "entry_time": h, "entry": str(e), "stop": str(e - 1), "qty": "500", "exit": str(x), "exit_reason": "stop"}
+B = lambda when, mk, tr=(): rbm.budget(_dt.datetime.strptime(when, "%Y-%m-%d %H:%M"), mk, list(tr))
+cases = [("best: opening + bullish", B("2026-12-03 09:50", "bullish"), 750.0),
+         ("opening + neutral", B("2026-12-03 09:50", "neutral"), 500.0),
+         ("afternoon + bearish = floor", B("2026-12-03 14:30", "bearish"), 125.0),
+         ("losing day halves it", B("2026-12-03 09:50", "bullish", [t("2026-12-03", "09:51", 10, 7, 0)]), 375.0)]
+for name, got, want in cases:
+    check("risk budget: %s -> $%.0f" % (name, want), got["risk_usd"] == want and got["live_mult"] <= 1.0, str(got["risk_usd"]))
 
 # 5. live money stays locked without "live test today", and the $20 cap works
 d = tempfile.mkdtemp()

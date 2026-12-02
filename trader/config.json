@@ -4,7 +4,7 @@
   "max_position_pct": 25,
   "max_order_usd": 25000,
   "min_order_usd": 100,
-  "max_loss_per_trade_usd": 500,
+  "max_loss_per_trade_usd": 750,
   "max_daily_loss_usd": 0,
   "max_trades_per_day": 0,
   "max_orders_per_day": 0,
@@ -61,5 +61,6 @@
     "15:20",
     "15:30",
     "15:40"
-  ]
+  ],
+  "_note_max_loss": "ceiling for the risk budget (scripts/risk_budget.py): each trade risks $125-$750, $500 x 0.25-1.5"
 }
