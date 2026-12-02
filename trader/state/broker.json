@@ -1044,6 +1044,47 @@
       "qty": "43",
       "price": 214.22,
       "plain": "BUY 43 MRSH at 214.22"
+    },
+    {
+      "at": "2026-12-02T11:21:32-05:00",
+      "date": "2026-12-02",
+      "status": "filled",
+      "symbol": "PG",
+      "side": "sell",
+      "qty": "144",
+      "price": 173.48,
+      "plain": "SELL 144 PG at 173.48"
+    },
+    {
+      "at": "2026-12-02T11:24:52-05:00",
+      "date": "2026-12-02",
+      "index": 1,
+      "fingerprint": "d1a3bcc4c47795d5",
+      "symbol": "GILD",
+      "side": "buy",
+      "qty": "118",
+      "kind": "entry",
+      "max_loss": 140.42,
+      "stop": 174.87,
+      "plain": "BUY 118 GILD, market, good for today / stop-loss 174.87 / take-profit 178.38 / max loss about $140.42 if the stop fills at 174.87 (it can fill worse in a fast market)",
+      "status": "approved",
+      "reply": "yes - standing paper authorization from the account owner",
+      "paper": true,
+      "broker": "alpaca"
+    },
+    {
+      "at": "2026-12-02T11:24:58-05:00",
+      "date": "2026-12-02",
+      "index": 1,
+      "fingerprint": "d1a3bcc4c47795d5",
+      "symbol": "GILD",
+      "side": "buy",
+      "plain": "BUY 118 GILD, market, good for today / stop-loss 174.87 / take-profit 178.38 / max loss about $140.42 if the stop fills at 174.87 (it can fill worse in a fast market)",
+      "status": "denied",
+      "qty": "118",
+      "kind": "entry",
+      "max_loss": 140.42,
+      "stop": 174.87
     }
   ]
 }
