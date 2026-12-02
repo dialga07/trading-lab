@@ -146,3 +146,9 @@ Late manual run from the setup session: the 10:17 routine had no repo access.
   multiplier, never more than the loss room), and stops at a 40% loss of C for the
   week. `live_auth.py --json` gives every live routine these limits; selftest covers
   a $200 week ($4 risk, $80 cap, shrinking risk near the cap, NO at -$80).
+
+## 2026-12-02: live weeks trade the top 3 picks (owner's choice)
+- At most 3 live trades open at once, each up to 1/3 of the starting balance
+  (`live_auth.py --json`: max_positions, slots_left, max_per_trade_usd). Based on
+  backtest/size_test.py: concentrating in the top 2-3 picks had smaller dips than
+  one all-in trade or many thin ones. 40% cap and all protections unchanged.

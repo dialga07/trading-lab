@@ -21,3 +21,5 @@ the Dec 2 close; nothing changes in live or paper rules without the owner's go.
 Takeaway: sizing changes the swings, not the edge. "Top 2" (the two best picks,
 half the cash each) had the smallest dips and the best or least-bad result in 3 of
 4 tests. Proposed for live weeks; needs the owner's yes.
+Owner (2026-12-02): yes, as "top 3" (more flexible, still not spread thin). Applied:
+at most 3 live trades open at once, each up to a third of the starting balance.

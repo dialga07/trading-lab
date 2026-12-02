@@ -277,7 +277,7 @@ of every test week and report it.
 
 | Limit | Setting |
 | --- | --- |
-| Money in use | **all of the account** (owner, 2026-12-02): up to the week's starting balance C, in as many trades as the cash allows, to get the most data |
+| Money in use | **all of the account** (owner, 2026-12-02): up to the week's starting balance C, in **at most 3 trades open at once, each up to a third of C** ("top 3": the 3 best-ranked picks; backtest/size_test.py showed concentrating in the top 2-3 had smaller dips than one all-in trade or many thin ones) |
 | Trades | **no trade-count limit** (owner, 2026-12-01: gather as much data as possible). Entries any time 9:45-15:45 ET from runs every 10 minutes (9:50 to 15:40, the same scan times as paper), always screened first, same picks as the paper runs (`screen_candidates.py --json`). One position per symbol, no re-entry in a symbol the same day. The money, risk and 40% loss limits still cap everything |
 | Risk | **2% of C per trade**, times the risk budget's live multiplier (never above 2%), and never more than the loss room left. So money is spread over many small-risk trades |
 | Loss cap | **40% of C** for the week (owner, 2026-12-01/02: "risk it, but lose at most 40%, nothing more"). Counted from `pnl_usd` of the week's rows in `journal/live-tests.csv`; `scripts/live_auth.py` answers NO once it's reached and the Liquidation run ends the week. With $50 that is $20; with $200, $80 |

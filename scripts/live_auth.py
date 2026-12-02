@@ -9,7 +9,8 @@ live/authorization.json holds that starting balance (start_capital_usd, read fro
 Robinhood get_portfolio when the owner says "live test today").
 
 Limits for the week (all from the starting balance C):
-  money in use   up to all of C (cash only, never margin)
+  money in use   up to all of C (cash only, never margin), in at most 3 trades
+                 open at once, each up to a third of C (owner: "top 3")
   risk a trade   2% of C, times the risk budget's live multiplier (at most 1)
   loss cap       40% of C: losses of this week's trades (pnl_usd in
                  journal/live-tests.csv, dated inside the week) may not reach it
@@ -23,7 +24,7 @@ import csv, datetime, json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 P = os.path.join(HERE, "..", "live", "authorization.json")
 J = os.path.join(HERE, "..", "journal", "live-tests.csv")
-RISK_PCT, LOSS_PCT = 2.0, 40.0
+RISK_PCT, LOSS_PCT, MAX_POSITIONS = 2.0, 40.0, 3
 
 
 def say(ok, msg, limits=None, as_json=False):
@@ -57,7 +58,7 @@ def main():
         cap = 0.0
     if cap <= 0:
         return say(False, "no starting balance recorded (start_capital_usd). Real money stays off.", as_json=as_json)
-    week_pnl, open_risk = 0.0, 0.0
+    week_pnl, open_risk, open_n = 0.0, 0.0, 0
     if os.path.exists(J):
         for r in csv.DictReader(open(J, newline="")):
             if start.isoformat() <= (r.get("date") or "") <= end.isoformat():
@@ -66,11 +67,13 @@ def main():
                         week_pnl += float(r.get("pnl_usd") or 0)
                     else:  # still open: its stop could still be hit, so its risk is already spoken for
                         open_risk += max(0.0, float(r.get("qty") or 0) * (float(r.get("entry") or 0) - float(r.get("stop") or 0)))
+                        open_n += 1
                 except ValueError:
                     pass
     max_loss = round(cap * LOSS_PCT / 100, 2)
     room = round(max_loss + week_pnl - open_risk, 2)
-    limits = {"start_capital_usd": cap, "max_in_use_usd": cap, "risk_per_trade_usd": round(min(cap * RISK_PCT / 100, max(room, 0)), 2),
+    limits = {"start_capital_usd": cap, "max_in_use_usd": cap, "max_positions": MAX_POSITIONS, "open_positions": open_n,
+              "slots_left": max(0, MAX_POSITIONS - open_n), "max_per_trade_usd": round(cap / MAX_POSITIONS, 2), "risk_per_trade_usd": round(min(cap * RISK_PCT / 100, max(room, 0)), 2),
               "max_loss_usd": max_loss, "week_pnl_usd": round(week_pnl, 2), "open_risk_usd": round(open_risk, 2), "loss_room_usd": room,
               "account": str(a["account_number"]), "start": str(start), "end": str(end)}
     if room <= 0:
