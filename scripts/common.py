@@ -62,7 +62,10 @@ def dollar_r(r, slip=SLIP):
 
 def rows(file):
     with open(file, newline="") as fh:
-        return list(csv.DictReader(fh))
+        out = list(csv.DictReader(fh))
+    dd = load_module("scripts/journal_dedupe.py", "journal_dedupe")
+    key = dd.key_for(file)
+    return dd.dedupe(out, key)[0] if key else out
 
 
 def load_module(rel, name):

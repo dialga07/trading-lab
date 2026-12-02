@@ -167,7 +167,11 @@ which trades get taken.
 
 ## Saving work (all runs)
 
+After every `git pull` (at the start of a run too), run
+`python3 scripts/journal_dedupe.py`: overlapping runs can leave an old "open" copy
+of a trade next to its closed copy, and this keeps only the most complete one.
 Commit, then `git push`. If the push is rejected because another run pushed first:
-`git pull --rebase -X theirs` and push again. Journal CSVs merge by keeping both
+`git pull --rebase -X theirs`, `python3 scripts/journal_dedupe.py`, commit any fix,
+and push again. Journal CSVs merge by keeping both
 sides' rows (.gitattributes); for working files in trader/ the newer run's copy wins.
 

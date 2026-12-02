@@ -116,3 +116,11 @@ Late manual run from the setup session: the 10:17 routine had no repo access.
   position or order in that symbol.
 - Last buys 15:40 (orders by 15:45), paper sell-all 15:47, live sell-all 15:49,
   paper safety sell 15:55.
+
+## 2026-12-02: overlap check of all routines
+- No two routines run in the same minute on the same account; gaps are 7-10 min.
+- Fixed: when overlapping runs saved the journal at once (one filling an exit,
+  one adding a trade), the merge kept a stale "open" copy of the trade. New
+  `scripts/journal_dedupe.py` keeps the most complete row; it runs after every
+  git pull (PLAYBOOK "Saving work") and inside every journal reader (common.rows),
+  so stats, the breaker and the close run never see the duplicate. In selftest.

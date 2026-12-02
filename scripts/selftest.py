@@ -60,6 +60,16 @@ outs = [run(["scripts/screen_candidates.py", "--hits", hits, "--cash", "1", "--c
 check("scan times: 9:51->09:50/none, 10:03->10:00/09:50, 15:41->15:40/15:30",
       outs == ["09:50 none", "10:00 09:50", "15:40 15:30"], str(outs))
 
+# 3c. merged journals: an old "open" copy next to the closed one collapses to the closed one
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import journal_dedupe as jd
+kept, removed = jd.dedupe([{"date": "d", "symbol": "JPM", "entry_time": "10:01", "exit": ""},
+                           {"date": "d", "symbol": "SN", "entry_time": "10:12", "exit": ""},
+                           {"date": "d", "symbol": "JPM", "entry_time": "10:01", "exit": "325.10"}],
+                          ("date", "symbol", "entry_time"))
+check("journal: merge duplicate removed, closed copy kept in place",
+      removed == 1 and [(r["symbol"], r["exit"]) for r in kept] == [("JPM", "325.10"), ("SN", "")])
+
 # 4. final pre-order check: entry window 9:45-15:45
 cfg = json.load(open(os.path.join(ROOT, "trader", "config.json")))
 check("config: entries 09:45-15:45, $500 risk", cfg.get("no_entries_before") == "09:45" and
