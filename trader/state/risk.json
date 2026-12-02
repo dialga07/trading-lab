@@ -1,33 +1,56 @@
 {
   "date": "2026-12-02",
-  "now_new_york": "2026-12-02 11:24",
+  "now_new_york": "2026-12-02 11:39",
   "paper": true,
   "results": [
     {
       "index": 1,
-      "symbol": "GILD",
+      "symbol": "V",
       "side": "buy",
       "kind": "entry",
-      "amount": "118 shares",
-      "value_usd": 20775.08,
-      "entry_ref": 176.06,
+      "amount": "57 shares",
+      "value_usd": 24651.36,
+      "entry_ref": 432.48,
       "entry_ref_from": "plan",
-      "stop": 174.87,
-      "target": 178.38,
-      "risk_per_share": 1.19,
-      "max_loss": 140.42,
-      "reward_risk": 1.95,
-      "fingerprint": "d1a3bcc4c47795d5",
+      "stop": 429.49,
+      "target": 438.46,
+      "risk_per_share": 2.99,
+      "max_loss": 170.43,
+      "reward_risk": 2.0,
+      "fingerprint": "7d333bcf304c4325",
       "verdict": "PASS",
       "reasons": [],
       "warnings": [],
       "info": [
-        "entry 176.06 (the plan's entry), stop 174.87, target 178.38: risk 1.19 a share",
-        "max loss $140.42 (limit $750), reward:risk 1.95 (min 1.5)"
+        "entry 432.48 (the plan's entry), stop 429.49, target 438.46: risk 2.99 a share",
+        "max loss $170.43 (limit $750), reward:risk 2.00 (min 1.5)"
+      ]
+    },
+    {
+      "index": 2,
+      "symbol": "PEP",
+      "side": "buy",
+      "kind": "entry",
+      "amount": "3 shares",
+      "value_usd": 429.15,
+      "entry_ref": 143.05,
+      "entry_ref_from": "plan",
+      "stop": 142.67,
+      "target": 143.81,
+      "risk_per_share": 0.38,
+      "max_loss": 1.14,
+      "reward_risk": 2.0,
+      "fingerprint": "555d1f96146b26a3",
+      "verdict": "PASS",
+      "reasons": [],
+      "warnings": [],
+      "info": [
+        "entry 143.05 (the plan's entry), stop 142.67, target 143.81: risk 0.38 a share",
+        "max loss $1.14 (limit $750), reward:risk 2.00 (min 1.5)"
       ]
     }
   ],
-  "pass": 1,
+  "pass": 2,
   "block": 0,
   "warnings": [
     "no price for LLY: valued at its cost basis $15,512.20",
@@ -36,14 +59,14 @@
     "no price for AZN: valued at its cost basis $15,289.72",
     "no price for MRSH: valued at its cost basis $9,211.46"
   ],
-  "cash_after": 14400.07,
+  "cash_after": 10094.64,
   "today": {
     "orders_placed": 8,
     "entries_placed": 8,
     "loss_at_risk": 1048.47,
     "day_trades_5d": null
   },
-  "prices_as_of": "2026-12-02T16:24:18Z",
-  "checked_at": "2026-12-02T16:24:46Z",
+  "prices_as_of": "2026-12-02T16:38:43Z",
+  "checked_at": "2026-12-02T16:39:43Z",
   "orders_file": "trader/orders.json"
 }

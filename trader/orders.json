@@ -1,32 +1,54 @@
 {
   "created_by": "trader-budget",
-  "created_at": "2026-12-02T16:24:18Z",
+  "created_at": "2026-12-02T16:38:43Z",
   "status": "proposed",
   "paper": true,
   "note": "Proposals only. Nothing is placed until trader-risk passes each order and you say yes to it in the chat.",
   "source": "scripts/screen_candidates.py 2026-12-02",
   "orders": [
     {
-      "symbol": "GILD",
+      "symbol": "V",
       "side": "buy",
-      "qty": "118",
+      "qty": "57",
       "type": "market",
       "time_in_force": "day",
       "order_class": "bracket",
-      "take_profit_limit_price": "178.38",
-      "stop_loss_stop_price": "174.87",
-      "why": "orb-late on GILD: 118 shares, bound by your $140.62 max loss per trade (118 x 1.19 = $140.42 at the stop)",
+      "take_profit_limit_price": "438.46",
+      "stop_loss_stop_price": "429.49",
+      "why": "orb-late on V: 57 shares, bound by your position cap (57 x 2.99 = $170.43 at the stop)",
       "plan": {
-        "entry": 176.06,
-        "stop": 174.87,
-        "target": 178.38,
-        "risk_per_share": 1.19,
-        "max_loss": 140.42,
+        "entry": 432.48,
+        "stop": 429.49,
+        "target": 438.46,
+        "risk_per_share": 2.99,
+        "max_loss": 170.43,
         "setup": "orb-late",
-        "entry_time": "11:20 AM",
+        "entry_time": "11:30 AM",
         "flat_by": "15:55"
       },
-      "client_order_id": "tl-20261202-GILD-1"
+      "client_order_id": "tl-20261202-V-1"
+    },
+    {
+      "symbol": "PEP",
+      "side": "buy",
+      "qty": "3",
+      "type": "market",
+      "time_in_force": "day",
+      "order_class": "bracket",
+      "take_profit_limit_price": "143.81",
+      "stop_loss_stop_price": "142.67",
+      "why": "orb-late on PEP: 3 shares, bound by your cash after the buffer (3 x 0.38 = $1.14 at the stop)",
+      "plan": {
+        "entry": 143.05,
+        "stop": 142.67,
+        "target": 143.81,
+        "risk_per_share": 0.38,
+        "max_loss": 1.14,
+        "setup": "orb-late",
+        "entry_time": "11:30 AM",
+        "flat_by": "15:55"
+      },
+      "client_order_id": "tl-20261202-PEP-1"
     }
   ]
 }
