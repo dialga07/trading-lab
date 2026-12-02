@@ -1,47 +1,70 @@
 {
   "date": "2026-12-02",
-  "now_new_york": "2026-12-02 13:44",
+  "now_new_york": "2026-12-02 14:39",
   "paper": true,
   "results": [
     {
       "index": 1,
-      "symbol": "HUM",
+      "symbol": "MA",
       "side": "buy",
       "kind": "entry",
-      "amount": "23 shares",
-      "value_usd": 9918.06,
-      "entry_ref": 431.22,
+      "amount": "34 shares",
+      "value_usd": 22982.3,
+      "entry_ref": 675.95,
       "entry_ref_from": "plan",
-      "stop": 423.16,
-      "target": 444.19,
-      "risk_per_share": 8.06,
-      "max_loss": 185.38,
-      "reward_risk": 1.61,
-      "fingerprint": "f349617aea25baad",
+      "stop": 670.46,
+      "target": 686.93,
+      "risk_per_share": 5.49,
+      "max_loss": 186.66,
+      "reward_risk": 2.0,
+      "fingerprint": "3e9f1b6d36162f7d",
       "verdict": "PASS",
       "reasons": [],
       "warnings": [],
       "info": [
-        "entry 431.22 (the plan's entry), stop 423.16, target 444.19: risk 8.06 a share",
-        "max loss $185.38 (limit $750), reward:risk 1.61 (min 1.5)"
+        "entry 675.95 (the plan's entry), stop 670.46, target 686.93: risk 5.49 a share",
+        "max loss $186.66 (limit $750), reward:risk 2.00 (min 1.5)"
+      ]
+    },
+    {
+      "index": 2,
+      "symbol": "CAH",
+      "side": "buy",
+      "kind": "entry",
+      "amount": "37 shares",
+      "value_usd": 9915.63,
+      "entry_ref": 267.99,
+      "entry_ref_from": "plan",
+      "stop": 265.82,
+      "target": 272.33,
+      "risk_per_share": 2.17,
+      "max_loss": 80.29,
+      "reward_risk": 2.0,
+      "fingerprint": "59b340459eea3486",
+      "verdict": "PASS",
+      "reasons": [],
+      "warnings": [],
+      "info": [
+        "entry 267.99 (the plan's entry), stop 265.82, target 272.33: risk 2.17 a share",
+        "max loss $80.29 (limit $750), reward:risk 2.00 (min 1.5)"
       ]
     }
   ],
-  "pass": 1,
+  "pass": 2,
   "block": 0,
   "warnings": [
     "no price for MSCI: valued at its cost basis $23,705.28",
     "no price for MRSH: valued at its cost basis $9,211.46",
     "no price for V: valued at its cost basis $24,645.66"
   ],
-  "cash_after": 33216.12,
+  "cash_after": 10236.25,
   "today": {
     "orders_placed": 9,
     "entries_placed": 9,
     "loss_at_risk": 1218.9,
     "day_trades_5d": null
   },
-  "prices_as_of": "2026-12-02T18:44:25Z",
-  "checked_at": "2026-12-02T18:44:58Z",
+  "prices_as_of": "2026-12-02T19:38:44Z",
+  "checked_at": "2026-12-02T19:39:23Z",
   "orders_file": "trader/orders.json"
 }

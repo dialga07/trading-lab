@@ -1346,6 +1346,65 @@
       "reply": "yes - standing paper authorization from the account owner",
       "paper": true,
       "broker": "alpaca"
+    },
+    {
+      "at": "2026-12-02T14:39:30-05:00",
+      "date": "2026-12-02",
+      "index": 1,
+      "fingerprint": "3e9f1b6d36162f7d",
+      "symbol": "MA",
+      "side": "buy",
+      "qty": "34",
+      "kind": "entry",
+      "max_loss": 186.66,
+      "stop": 670.46,
+      "plain": "BUY 34 MA, market, good for today / stop-loss 670.46 / take-profit 686.93 / max loss about $186.66 if the stop fills at 670.46 (it can fill worse in a fast market)",
+      "status": "approved",
+      "reply": "yes - standing paper authorization from the account owner",
+      "paper": true,
+      "broker": "alpaca"
+    },
+    {
+      "at": "2026-12-02T14:39:31-05:00",
+      "date": "2026-12-02",
+      "index": 2,
+      "fingerprint": "59b340459eea3486",
+      "symbol": "CAH",
+      "side": "buy",
+      "qty": "37",
+      "kind": "entry",
+      "max_loss": 80.29,
+      "stop": 265.82,
+      "plain": "BUY 37 CAH, market, good for today / stop-loss 265.82 / take-profit 272.33 / max loss about $80.29 if the stop fills at 265.82 (it can fill worse in a fast market)",
+      "status": "approved",
+      "reply": "yes - standing paper authorization from the account owner",
+      "paper": true,
+      "broker": "alpaca"
+    },
+    {
+      "at": "2026-12-02T14:39:53-05:00",
+      "date": "2026-12-02",
+      "index": 1,
+      "fingerprint": "3e9f1b6d36162f7d",
+      "symbol": "MA",
+      "side": "buy",
+      "plain": "BUY 34 MA, market, good for today / stop-loss 670.46 / take-profit 686.93 / max loss about $186.66 if the stop fills at 670.46 (it can fill worse in a fast market)",
+      "status": "placed",
+      "qty": "34",
+      "kind": "entry",
+      "max_loss": 186.66,
+      "stop": 670.46,
+      "broker_order_id": "88d5627f-f0e5-4172-af5c-f0325d686e2c"
+    },
+    {
+      "at": "2026-12-02T14:39:53-05:00",
+      "date": "2026-12-02",
+      "status": "filled",
+      "symbol": "MA",
+      "side": "buy",
+      "qty": "34",
+      "price": 675.62,
+      "plain": "BUY 34 MA at 675.62"
     }
   ]
 }
