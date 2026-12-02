@@ -1158,6 +1158,16 @@
       "kind": "entry",
       "max_loss": 1.14,
       "stop": 142.67
+    },
+    {
+      "at": "2026-12-02T11:51:55-05:00",
+      "date": "2026-12-02",
+      "status": "filled",
+      "symbol": "AZN",
+      "side": "sell",
+      "qty": "82",
+      "price": 187.0,
+      "plain": "SELL 82 AZN at 187.00"
     }
   ]
 }
