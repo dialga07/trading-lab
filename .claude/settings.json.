@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 .claude/skills/trader-broker/ticket.py approve:*)"
+    ]
+  }
+}
