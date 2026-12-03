@@ -2184,6 +2184,23 @@
       "kind": "entry",
       "max_loss": 247.76,
       "stop": 623.79
+    },
+    {
+      "at": "2026-12-03T12:53:39-05:00",
+      "date": "2026-12-03",
+      "index": 1,
+      "fingerprint": "1e231eaf52469497",
+      "symbol": "BE",
+      "side": "buy",
+      "qty": "72",
+      "kind": "entry",
+      "max_loss": 247.68,
+      "stop": 230.3,
+      "plain": "BUY 72 BE, market, good for today / stop-loss 230.30 / take-profit 266.27 / max loss about $247.68 if the stop fills at 230.30 (it can fill worse in a fast market)",
+      "status": "approved",
+      "reply": "yes - standing paper authorization from the account owner",
+      "paper": true,
+      "broker": "alpaca"
     }
   ]
 }

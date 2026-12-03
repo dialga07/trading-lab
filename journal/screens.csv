@@ -53,3 +53,4 @@ date,cut,since,market,risk_mult,risk_usd,candidates,go,symbols
 2026-12-03,12:20,12:10,neutral,0.5,250.0,166,1,SPOT
 2026-12-03,12:30,12:20,neutral,0.5,250.0,164,0,
 2026-12-03,12:40,12:30,neutral,0.5,250.0,165,0,
+2026-12-03,12:50,12:40,neutral,0.5,250.0,167,1,BE
