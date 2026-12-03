@@ -255,6 +255,9 @@ reading the Feb 20 review. Going live means:
 
 ## Live plumbing tests (real money, Robinhood, owner-started)
 
+Owner, 2026-12-03: paper trading keeps running in full during live weeks (both on,
+for more data and a same-day paper-vs-live comparison).
+
 Decided by the owner on 2026-11-30. These test the **real-money order path**
 (Robinhood orders, app approvals, real fills, broker-held stops), not the
 strategy's edge, which is the v2 paper test's job. They're kept out of the v2

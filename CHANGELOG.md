@@ -1,5 +1,11 @@
 # Rule changes
 
+## 2026-12-03 (owner)
+
+- **Paper and live run side by side in live weeks.** Paper routines stay fully on
+  (9:50, then every 10 minutes to 3:40) while the live routines run, for more data
+  and a same-day paper-vs-live comparison. No rule or number changes.
+
 ## 2026-12-01 (owner delegated: "what you think is best")
 
 - **New S1 swing paper track from Dec 2** (RULES.md): breakout + trailing stop +
