@@ -2002,6 +2002,48 @@
       "qty": "51",
       "price": 475.48,
       "plain": "BUY 51 AMD at 475.48"
+    },
+    {
+      "at": "2026-12-03T10:43:34-05:00",
+      "date": "2026-12-03",
+      "index": 1,
+      "fingerprint": "fbbb88e83101351a",
+      "symbol": "TSM",
+      "side": "buy",
+      "qty": "1",
+      "kind": "entry",
+      "max_loss": 2.23,
+      "stop": 374.18,
+      "plain": "BUY 1 TSM, market, good for today / stop-loss 374.18 / take-profit 398.71 / max loss about $2.23 if the stop fills at 374.18 (it can fill worse in a fast market)",
+      "status": "approved",
+      "reply": "yes - standing paper authorization from the account owner",
+      "paper": true,
+      "broker": "alpaca"
+    },
+    {
+      "at": "2026-12-03T10:43:49-05:00",
+      "date": "2026-12-03",
+      "index": 1,
+      "fingerprint": "fbbb88e83101351a",
+      "symbol": "TSM",
+      "side": "buy",
+      "plain": "BUY 1 TSM, market, good for today / stop-loss 374.18 / take-profit 398.71 / max loss about $2.23 if the stop fills at 374.18 (it can fill worse in a fast market)",
+      "status": "placed",
+      "qty": "1",
+      "kind": "entry",
+      "max_loss": 2.23,
+      "stop": 374.18,
+      "broker_order_id": "6a550fd7-3630-4eb4-99a1-a7c710176a36"
+    },
+    {
+      "at": "2026-12-03T10:43:49-05:00",
+      "date": "2026-12-03",
+      "status": "filled",
+      "symbol": "TSM",
+      "side": "buy",
+      "qty": "1",
+      "price": 376.24,
+      "plain": "BUY 1 TSM at 376.24"
     }
   ]
 }
