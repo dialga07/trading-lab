@@ -1,49 +1,97 @@
 {
   "date": "2026-12-03",
-  "now_new_york": "2026-12-03 10:13",
+  "now_new_york": "2026-12-03 10:23",
   "paper": true,
   "results": [
     {
       "index": 1,
-      "symbol": "PG",
+      "symbol": "AMD",
       "side": "buy",
       "kind": "entry",
-      "amount": "1 shares",
-      "value_usd": 174.19,
-      "entry_ref": 174.19,
+      "amount": "51 shares",
+      "value_usd": 24386.16,
+      "entry_ref": 478.16,
       "entry_ref_from": "plan",
-      "stop": 173.68,
-      "target": 179.29,
-      "risk_per_share": 0.51,
-      "max_loss": 0.51,
+      "stop": 471.5,
+      "target": 544.76,
+      "risk_per_share": 6.66,
+      "max_loss": 339.66,
       "reward_risk": 10.0,
-      "fingerprint": "f40649396f1f87be",
+      "fingerprint": "23489d030ee27823",
       "verdict": "PASS",
       "reasons": [],
       "warnings": [],
       "info": [
-        "entry 174.19 (the plan's entry), stop 173.68, target 179.29: risk 0.51 a share",
-        "max loss $0.51 (limit $750), reward:risk 10.00 (min 1.5)"
+        "entry 478.16 (the plan's entry), stop 471.50, target 544.76: risk 6.66 a share",
+        "max loss $339.66 (limit $750), reward:risk 10.00 (min 1.5)"
+      ]
+    },
+    {
+      "index": 2,
+      "symbol": "MRVL",
+      "side": "buy",
+      "kind": "entry",
+      "amount": "2 shares",
+      "value_usd": 326.42,
+      "entry_ref": 163.21,
+      "entry_ref_from": "plan",
+      "stop": 158.85,
+      "target": 206.81,
+      "risk_per_share": 4.36,
+      "max_loss": 8.72,
+      "reward_risk": 10.0,
+      "fingerprint": "f48c9452f21d93cb",
+      "verdict": "PASS",
+      "reasons": [],
+      "warnings": [],
+      "info": [
+        "entry 163.21 (the plan's entry), stop 158.85, target 206.81: risk 4.36 a share",
+        "max loss $8.72 (limit $750), reward:risk 10.00 (min 1.5)"
+      ]
+    },
+    {
+      "index": 3,
+      "symbol": "IREN",
+      "side": "buy",
+      "kind": "entry",
+      "amount": "7 shares",
+      "value_usd": 114.52,
+      "entry_ref": 16.36,
+      "entry_ref_from": "plan",
+      "stop": 15.91,
+      "target": 20.86,
+      "risk_per_share": 0.45,
+      "max_loss": 3.15,
+      "reward_risk": 10.0,
+      "fingerprint": "15ea34aad79d5a29",
+      "verdict": "BLOCK",
+      "reasons": [
+        "cash: leaves $10,011.30 cash, under your 10% buffer of $10,106.89"
+      ],
+      "warnings": [],
+      "info": [
+        "entry 16.36 (the plan's entry), stop 15.91, target 20.86: risk 0.45 a share",
+        "max loss $3.15 (limit $750), reward:risk 10.00 (min 1.5)"
       ]
     }
   ],
-  "pass": 1,
-  "block": 0,
+  "pass": 2,
+  "block": 1,
   "warnings": [
     "no price for ACN: valued at its cost basis $25,029.78",
     "no price for LIN: valued at its cost basis $15,802.20",
     "no price for KO: valued at its cost basis $24,955.92",
     "no price for IBM: valued at its cost basis $268.50",
-    "no price for QQQ: valued at its cost basis $24,696.39"
+    "no price for PG: valued at its cost basis $174.08"
   ],
-  "cash_after": 10106.01,
+  "cash_after": 10125.82,
   "today": {
-    "orders_placed": 5,
-    "entries_placed": 5,
-    "loss_at_risk": 745.66,
+    "orders_placed": 6,
+    "entries_placed": 6,
+    "loss_at_risk": 746.17,
     "day_trades_5d": null
   },
-  "prices_as_of": "2026-12-03T15:13:01Z",
-  "checked_at": "2026-12-03T15:13:36Z",
+  "prices_as_of": "2026-12-03T15:22:54Z",
+  "checked_at": "2026-12-03T15:23:12Z",
   "orders_file": "trader/orders.json"
 }
