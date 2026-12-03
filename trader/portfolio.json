@@ -1,5 +1,5 @@
 {
-  "cash": 35616.84,
+  "cash": 10803.21,
   "positions": [
     {
       "ticker": "ACN",
@@ -46,6 +46,18 @@
           "date": "2026-12-03",
           "shares": 1.0,
           "cost": 268.5
+        }
+      ]
+    },
+    {
+      "ticker": "SPCX",
+      "shares": 177.0,
+      "lots": [
+        {
+          "id": "SPCX-1",
+          "date": "2026-12-03",
+          "shares": 177.0,
+          "cost": 24813.63
         }
       ]
     }

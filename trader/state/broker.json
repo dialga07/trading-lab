@@ -2074,6 +2074,65 @@
       "qty": "51",
       "price": 487.28,
       "plain": "SELL 51 AMD at 487.28"
+    },
+    {
+      "at": "2026-12-03T11:15:36-05:00",
+      "date": "2026-12-03",
+      "index": 1,
+      "fingerprint": "7820576abf2bd4cb",
+      "symbol": "SPCX",
+      "side": "buy",
+      "qty": "177",
+      "kind": "entry",
+      "max_loss": 228.33,
+      "stop": 139.25,
+      "plain": "BUY 177 SPCX, market, good for today / stop-loss 139.25 / take-profit 153.44 / max loss about $228.33 if the stop fills at 139.25 (it can fill worse in a fast market)",
+      "status": "approved",
+      "reply": "yes - standing paper authorization from the account owner",
+      "paper": true,
+      "broker": "alpaca"
+    },
+    {
+      "at": "2026-12-03T11:15:36-05:00",
+      "date": "2026-12-03",
+      "index": 3,
+      "fingerprint": "92bc93b017671da3",
+      "symbol": "CRCL",
+      "side": "buy",
+      "qty": "3",
+      "kind": "entry",
+      "max_loss": 3.18,
+      "stop": 46.29,
+      "plain": "BUY 3 CRCL, market, good for today / stop-loss 46.29 / take-profit 57.95 / max loss about $3.18 if the stop fills at 46.29 (it can fill worse in a fast market)",
+      "status": "approved",
+      "reply": "yes - standing paper authorization from the account owner",
+      "paper": true,
+      "broker": "alpaca"
+    },
+    {
+      "at": "2026-12-03T11:15:52-05:00",
+      "date": "2026-12-03",
+      "index": 1,
+      "fingerprint": "7820576abf2bd4cb",
+      "symbol": "SPCX",
+      "side": "buy",
+      "plain": "BUY 177 SPCX, market, good for today / stop-loss 139.25 / take-profit 153.44 / max loss about $228.33 if the stop fills at 139.25 (it can fill worse in a fast market)",
+      "status": "placed",
+      "qty": "177",
+      "kind": "entry",
+      "max_loss": 228.33,
+      "stop": 139.25,
+      "broker_order_id": "abaaf941-fb00-4c02-849e-e1e0c1c8178c"
+    },
+    {
+      "at": "2026-12-03T11:15:52-05:00",
+      "date": "2026-12-03",
+      "status": "filled",
+      "symbol": "SPCX",
+      "side": "buy",
+      "qty": "177",
+      "price": 140.19,
+      "plain": "BUY 177 SPCX at 140.19"
     }
   ]
 }
