@@ -2054,6 +2054,16 @@
       "qty": "1",
       "price": 173.63,
       "plain": "SELL 1 PG at 173.63"
+    },
+    {
+      "at": "2026-12-03T11:12:36-05:00",
+      "date": "2026-12-03",
+      "status": "filled",
+      "symbol": "TSM",
+      "side": "sell",
+      "qty": "1",
+      "price": 379.25,
+      "plain": "SELL 1 TSM at 379.25"
     }
   ]
 }

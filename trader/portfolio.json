@@ -1,5 +1,5 @@
 {
-  "cash": 10386.31,
+  "cash": 10765.56,
   "positions": [
     {
       "ticker": "ACN",
@@ -58,18 +58,6 @@
           "date": "2026-12-03",
           "shares": 51.0,
           "cost": 24249.48
-        }
-      ]
-    },
-    {
-      "ticker": "TSM",
-      "shares": 1.0,
-      "lots": [
-        {
-          "id": "TSM-1",
-          "date": "2026-12-03",
-          "shares": 1.0,
-          "cost": 376.24
         }
       ]
     }
