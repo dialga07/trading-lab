@@ -1,76 +1,32 @@
 {
   "created_by": "trader-budget",
-  "created_at": "2026-12-03T15:04:25Z",
+  "created_at": "2026-12-03T15:13:01Z",
   "status": "proposed",
   "paper": true,
   "note": "Proposals only. Nothing is placed until trader-risk passes each order and you say yes to it in the chat.",
   "source": "scripts/screen_candidates.py 2026-12-03",
   "orders": [
     {
-      "symbol": "QQQ",
-      "side": "buy",
-      "qty": "37",
-      "type": "market",
-      "time_in_force": "day",
-      "order_class": "bracket",
-      "take_profit_limit_price": "692.94",
-      "stop_loss_stop_price": "665.66",
-      "why": "orb-late on QQQ: 37 shares, bound by your position cap (37 x 2.48 = $91.76 at the stop)",
-      "plan": {
-        "entry": 668.14,
-        "stop": 665.66,
-        "target": 692.94,
-        "risk_per_share": 2.48,
-        "max_loss": 91.76,
-        "setup": "orb-late",
-        "entry_time": "10:00 AM",
-        "flat_by": "15:55"
-      },
-      "client_order_id": "tl-20261203-QQQ-1"
-    },
-    {
-      "symbol": "IBM",
+      "symbol": "PG",
       "side": "buy",
       "qty": "1",
       "type": "market",
       "time_in_force": "day",
       "order_class": "bracket",
-      "take_profit_limit_price": "303.86",
-      "stop_loss_stop_price": "264.26",
-      "why": "orb-late on IBM: 1 shares, bound by your cash after the buffer (1 x 3.88 = $3.88 at the stop)",
+      "take_profit_limit_price": "179.29",
+      "stop_loss_stop_price": "173.68",
+      "why": "orb-late on PG: 1 shares, bound by your cash after the buffer (1 x 0.51 = $0.51 at the stop)",
       "plan": {
-        "entry": 268.14,
-        "stop": 264.26,
-        "target": 303.86,
-        "risk_per_share": 3.88,
-        "max_loss": 3.88,
+        "entry": 174.19,
+        "stop": 173.68,
+        "target": 179.29,
+        "risk_per_share": 0.51,
+        "max_loss": 0.51,
         "setup": "orb-late",
-        "entry_time": "9:55 AM",
+        "entry_time": "10:10 AM",
         "flat_by": "15:55"
       },
-      "client_order_id": "tl-20261203-IBM-1"
-    },
-    {
-      "symbol": "XLF",
-      "side": "buy",
-      "qty": "4",
-      "type": "market",
-      "time_in_force": "day",
-      "order_class": "bracket",
-      "take_profit_limit_price": "58.06",
-      "stop_loss_stop_price": "56.19",
-      "why": "orb-late on XLF: 4 shares, bound by your cash after the buffer (4 x 0.17 = $0.68 at the stop)",
-      "plan": {
-        "entry": 56.36,
-        "stop": 56.19,
-        "target": 58.06,
-        "risk_per_share": 0.17,
-        "max_loss": 0.68,
-        "setup": "orb-late",
-        "entry_time": "9:55 AM",
-        "flat_by": "15:55"
-      },
-      "client_order_id": "tl-20261203-XLF-1"
+      "client_order_id": "tl-20261203-PG-1"
     }
   ]
 }

@@ -1,8 +1,8 @@
 {
   "created_by": "trader-scanner",
-  "created_at": "2026-12-03T15:03:09Z",
+  "created_at": "2026-12-03T15:12:57Z",
   "mode": "orb",
-  "as_of": "2026-12-03 10:00 ET",
+  "as_of": "2026-12-03 10:10 ET",
   "universe": 8,
   "scanned": 8,
   "failed": 0,
@@ -21,13 +21,13 @@
       "setups": [
         "orb"
       ],
-      "price": 509.4,
+      "price": 509.51,
       "at": "9:55 AM",
       "bar_start": "09:50",
       "bar_index": 4,
       "or_high": 509.0,
       "or_low": 507.51,
-      "pct_over": 0.08
+      "pct_over": 0.1
     },
     {
       "symbol": "XLF",
@@ -67,6 +67,19 @@
       "or_high": 735.56,
       "or_low": 732.98,
       "pct_over": 0.02
+    },
+    {
+      "symbol": "IWM",
+      "setups": [
+        "orb"
+      ],
+      "price": 275.32,
+      "at": "10:10 AM",
+      "bar_start": "10:05",
+      "bar_index": 7,
+      "or_high": 275.24,
+      "or_low": 273.63,
+      "pct_over": 0.03
     }
   ]
 }

@@ -1891,6 +1891,48 @@
       "qty": "37",
       "price": 667.47,
       "plain": "BUY 37 QQQ at 667.47"
+    },
+    {
+      "at": "2026-12-03T10:13:43-05:00",
+      "date": "2026-12-03",
+      "index": 1,
+      "fingerprint": "f40649396f1f87be",
+      "symbol": "PG",
+      "side": "buy",
+      "qty": "1",
+      "kind": "entry",
+      "max_loss": 0.51,
+      "stop": 173.68,
+      "plain": "BUY 1 PG, market, good for today / stop-loss 173.68 / take-profit 179.29 / max loss about $0.51 if the stop fills at 173.68 (it can fill worse in a fast market)",
+      "status": "approved",
+      "reply": "yes - standing paper authorization from the account owner",
+      "paper": true,
+      "broker": "alpaca"
+    },
+    {
+      "at": "2026-12-03T10:14:03-05:00",
+      "date": "2026-12-03",
+      "index": 1,
+      "fingerprint": "f40649396f1f87be",
+      "symbol": "PG",
+      "side": "buy",
+      "plain": "BUY 1 PG, market, good for today / stop-loss 173.68 / take-profit 179.29 / max loss about $0.51 if the stop fills at 173.68 (it can fill worse in a fast market)",
+      "status": "placed",
+      "qty": "1",
+      "kind": "entry",
+      "max_loss": 0.51,
+      "stop": 173.68,
+      "broker_order_id": "2060b70b-f73c-457b-9738-df8c078b03a2"
+    },
+    {
+      "at": "2026-12-03T10:14:03-05:00",
+      "date": "2026-12-03",
+      "status": "filled",
+      "symbol": "PG",
+      "side": "buy",
+      "qty": "1",
+      "price": 174.08,
+      "plain": "BUY 1 PG at 174.08"
     }
   ]
 }
