@@ -58,7 +58,9 @@ Do every step even on a quiet day, and always end by committing and pushing.
 7. `python3 $S/trader-risk/check.py` once: it gives every order a PASS or BLOCK.
 8. For each PASS order i, in order (skipping those noted in step 6):
    `python3 $S/trader-broker/ticket.py show --index i`, record the standing yes
-   (`ticket.py approve --index i --reply "yes - standing paper authorization from the account owner"`).
+   (`python3 .claude/skills/trader-broker/ticket.py approve --index i --reply "yes - standing paper authorization from the account owner"`,
+   typed exactly like this from the repo root, as its own command with no `cd`/`$S`/`&&`, so the
+   allow rule in `.claude/settings.json` matches it).
    **Double check:** get the ask from Alpaca `get_stock_latest_quote` SYM and run
    `python3 scripts/preflight_order.py --index i --price ASK`. Only on **GO**,
    and after `get_account_info` shows paper, `get_clock` is_open and

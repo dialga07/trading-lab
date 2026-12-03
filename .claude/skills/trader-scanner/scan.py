@@ -716,13 +716,22 @@ def scan_orb(stage1, symbols, day, cutoff, or_minutes, min_price=0.0, min_volume
         cands.sort(key=lambda x: -x[2])
         counts["unconfirmed"] = len(cands) - max_confirm
         cands = cands[:max_confirm]
+    fetched = {}
+    if confirm is not None and cands:
+        def one(sym):
+            try:
+                return confirm(sym), None
+            except ScanError as e:
+                return None, e
+        # SPARK_WORKERS charts in flight at once; map keeps order, results handled in the same order as before
+        with ThreadPoolExecutor(max(1, min(SPARK_WORKERS, len(cands)))) as ex:
+            fetched = dict(zip([c[0] for c in cands], ex.map(one, [c[0] for c in cands])))
     for sym, bars, _ in cands:
         full = bars
         if confirm is not None:
-            try:
-                s2 = confirm(sym)
-            except ScanError as e:
-                failed[sym] = str(e)
+            s2, err = fetched[sym]
+            if err is not None:
+                failed[sym] = str(err)
                 continue
             full = session_bars(s2, day, cutoff)
             if not usable(full, day, cutoff, n_range):
