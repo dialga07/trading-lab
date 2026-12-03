@@ -1,42 +1,160 @@
 {
-  "date": "2026-12-02",
-  "now_new_york": "2026-12-02 15:49",
+  "date": "2026-12-03",
+  "now_new_york": "2026-12-03 09:53",
   "paper": true,
   "results": [
     {
       "index": 1,
-      "symbol": "MSFT",
-      "side": "sell",
-      "kind": "exit",
-      "amount": "21 shares",
-      "value_usd": null,
-      "entry_ref": null,
-      "entry_ref_from": null,
-      "stop": null,
-      "target": null,
-      "risk_per_share": null,
-      "max_loss": null,
-      "reward_risk": null,
-      "fingerprint": "5a14b68dd8811d42",
+      "symbol": "CSCO",
+      "side": "buy",
+      "kind": "entry",
+      "amount": "230 shares",
+      "value_usd": 24980.3,
+      "entry_ref": 108.61,
+      "entry_ref_from": "plan",
+      "stop": 106.61,
+      "target": 125.31,
+      "risk_per_share": 2.0,
+      "max_loss": 460.0,
+      "reward_risk": 8.35,
+      "fingerprint": "4d705135671bacf9",
       "verdict": "PASS",
       "reasons": [],
       "warnings": [],
-      "info": []
+      "info": [
+        "entry 108.61 (the plan's entry), stop 106.61, target 125.31: risk 2.00 a share",
+        "max loss $460 (limit $750), reward:risk 8.35 (min 1.5)"
+      ]
+    },
+    {
+      "index": 2,
+      "symbol": "KO",
+      "side": "buy",
+      "kind": "entry",
+      "amount": "264 shares",
+      "value_usd": 24950.64,
+      "entry_ref": 94.51,
+      "entry_ref_from": "plan",
+      "stop": 93.91,
+      "target": 99.74,
+      "risk_per_share": 0.6,
+      "max_loss": 158.4,
+      "reward_risk": 8.72,
+      "fingerprint": "5a8d0a87294b642b",
+      "verdict": "PASS",
+      "reasons": [],
+      "warnings": [],
+      "info": [
+        "entry 94.51 (the plan's entry), stop 93.91, target 99.74: risk 0.60 a share",
+        "max loss $158.40 (limit $750), reward:risk 8.72 (min 1.5)"
+      ]
+    },
+    {
+      "index": 3,
+      "symbol": "ACN",
+      "side": "buy",
+      "kind": "entry",
+      "amount": "106 shares",
+      "value_usd": 24972.54,
+      "entry_ref": 235.59,
+      "entry_ref_from": "plan",
+      "stop": 232.52,
+      "target": 266.29,
+      "risk_per_share": 3.07,
+      "max_loss": 325.42,
+      "reward_risk": 10.0,
+      "fingerprint": "e6364db0b4bdacdb",
+      "verdict": "PASS",
+      "reasons": [],
+      "warnings": [],
+      "info": [
+        "entry 235.59 (the plan's entry), stop 232.52, target 266.29: risk 3.07 a share",
+        "max loss $325.42 (limit $750), reward:risk 10.00 (min 1.5)"
+      ]
+    },
+    {
+      "index": 4,
+      "symbol": "LIN",
+      "side": "buy",
+      "kind": "entry",
+      "amount": "30 shares",
+      "value_usd": 15785.7,
+      "entry_ref": 526.19,
+      "entry_ref_from": "plan",
+      "stop": 520.65,
+      "target": 578.4,
+      "risk_per_share": 5.54,
+      "max_loss": 166.2,
+      "reward_risk": 9.42,
+      "fingerprint": "97124e37912e8f84",
+      "verdict": "PASS",
+      "reasons": [],
+      "warnings": [],
+      "info": [
+        "entry 526.19 (the plan's entry), stop 520.65, target 578.40: risk 5.54 a share",
+        "max loss $166.20 (limit $750), reward:risk 9.42 (min 1.5)"
+      ]
+    },
+    {
+      "index": 5,
+      "symbol": "ABNB",
+      "side": "buy",
+      "kind": "entry",
+      "amount": "1 shares",
+      "value_usd": 182.64,
+      "entry_ref": 182.64,
+      "entry_ref_from": "price",
+      "stop": 180.73,
+      "target": 199.43,
+      "risk_per_share": 1.91,
+      "max_loss": 1.91,
+      "reward_risk": 8.79,
+      "fingerprint": "10d96851108cc6ab",
+      "verdict": "PASS",
+      "reasons": [],
+      "warnings": [],
+      "info": [
+        "entry 182.64 (the latest price), stop 180.73, target 199.43: risk 1.91 a share",
+        "max loss $1.91 (limit $750), reward:risk 8.79 (min 1.5)"
+      ]
+    },
+    {
+      "index": 6,
+      "symbol": "TJX",
+      "side": "buy",
+      "kind": "entry",
+      "amount": "1 shares",
+      "value_usd": 136.48,
+      "entry_ref": 136.48,
+      "entry_ref_from": "plan",
+      "stop": 135.47,
+      "target": 146.36,
+      "risk_per_share": 1.01,
+      "max_loss": 1.01,
+      "reward_risk": 9.78,
+      "fingerprint": "ed22c1ce60965067",
+      "verdict": "BLOCK",
+      "reasons": [
+        "cash: leaves $10,024.69 cash, under your 10% buffer of $10,103.30"
+      ],
+      "warnings": [],
+      "info": [
+        "entry 136.48 (the plan's entry), stop 135.47, target 146.36: risk 1.01 a share",
+        "max loss $1.01 (limit $750), reward:risk 9.78 (min 1.5)"
+      ]
     }
   ],
-  "pass": 1,
-  "block": 0,
-  "warnings": [
-    "no price for MSFT: valued at its cost basis $10,006.50"
-  ],
-  "cash_after": 91023.76,
+  "pass": 5,
+  "block": 1,
+  "warnings": [],
+  "cash_after": 10161.17,
   "today": {
-    "orders_placed": 15,
-    "entries_placed": 11,
-    "loss_at_risk": 1497.33,
+    "orders_placed": 0,
+    "entries_placed": 0,
+    "loss_at_risk": 0.0,
     "day_trades_5d": null
   },
-  "prices_as_of": "2026-12-02T20:38:25Z",
-  "checked_at": "2026-12-02T20:49:00Z",
+  "prices_as_of": "2026-12-03T14:52:50Z",
+  "checked_at": "2026-12-03T14:53:53Z",
   "orders_file": "trader/orders.json"
 }

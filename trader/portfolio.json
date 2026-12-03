@@ -1,4 +1,29 @@
 {
-  "cash": 101032.99,
-  "positions": []
+  "cash": 60201.01,
+  "positions": [
+    {
+      "ticker": "ACN",
+      "shares": 106.0,
+      "lots": [
+        {
+          "id": "ACN-1",
+          "date": "2026-12-03",
+          "shares": 106.0,
+          "cost": 25029.78
+        }
+      ]
+    },
+    {
+      "ticker": "LIN",
+      "shares": 30.0,
+      "lots": [
+        {
+          "id": "LIN-1",
+          "date": "2026-12-03",
+          "shares": 30.0,
+          "cost": 15802.2
+        }
+      ]
+    }
+  ]
 }

@@ -1,18 +1,142 @@
 {
-  "created_by": "trader-broker",
-  "created_at": "2026-12-02T20:49:00Z",
+  "created_by": "trader-budget",
+  "created_at": "2026-12-03T14:52:50Z",
   "status": "proposed",
   "paper": true,
-  "note": "Flatten ticket. Nothing is placed until trader-risk passes it and you say yes in the chat.",
-  "source": "ticket.py flatten MSFT on 2026-12-02",
+  "note": "Proposals only. Nothing is placed until trader-risk passes each order and you say yes to it in the chat.",
+  "source": "scripts/screen_candidates.py 2026-12-03",
   "orders": [
     {
-      "symbol": "MSFT",
-      "side": "sell",
-      "qty": "21",
+      "symbol": "CSCO",
+      "side": "buy",
+      "qty": "230",
       "type": "market",
       "time_in_force": "day",
-      "why": "flat by 15:55 New York: closes the MSFT day trade before the close (qty from the broker, get_open_position)"
+      "order_class": "bracket",
+      "take_profit_limit_price": "125.31",
+      "stop_loss_stop_price": "106.61",
+      "why": "opening-range breakout on CSCO: 230 shares, bound by your position cap (230 x 2.00 = $460 at the stop)",
+      "plan": {
+        "entry": 108.61,
+        "stop": 106.61,
+        "target": 125.31,
+        "risk_per_share": 2.0,
+        "max_loss": 460.0,
+        "setup": "orb",
+        "entry_time": "9:50 AM",
+        "flat_by": "15:55"
+      },
+      "client_order_id": "tl-20261203-CSCO-1"
+    },
+    {
+      "symbol": "KO",
+      "side": "buy",
+      "qty": "264",
+      "type": "market",
+      "time_in_force": "day",
+      "order_class": "bracket",
+      "take_profit_limit_price": "99.74",
+      "stop_loss_stop_price": "93.91",
+      "why": "opening-range breakout on KO: 264 shares, bound by your position cap (264 x 0.60 = $158.40 at the stop)",
+      "plan": {
+        "entry": 94.51,
+        "stop": 93.91,
+        "target": 99.74,
+        "risk_per_share": 0.6,
+        "max_loss": 158.4,
+        "setup": "orb",
+        "entry_time": "9:50 AM",
+        "flat_by": "15:55"
+      },
+      "client_order_id": "tl-20261203-KO-1"
+    },
+    {
+      "symbol": "ACN",
+      "side": "buy",
+      "qty": "106",
+      "type": "market",
+      "time_in_force": "day",
+      "order_class": "bracket",
+      "take_profit_limit_price": "266.29",
+      "stop_loss_stop_price": "232.52",
+      "why": "opening-range breakout on ACN: 106 shares, bound by your position cap (106 x 3.07 = $325.42 at the stop)",
+      "plan": {
+        "entry": 235.59,
+        "stop": 232.52,
+        "target": 266.29,
+        "risk_per_share": 3.07,
+        "max_loss": 325.42,
+        "setup": "orb",
+        "entry_time": "9:50 AM",
+        "flat_by": "15:55"
+      },
+      "client_order_id": "tl-20261203-ACN-1"
+    },
+    {
+      "symbol": "LIN",
+      "side": "buy",
+      "qty": "30",
+      "type": "market",
+      "time_in_force": "day",
+      "order_class": "bracket",
+      "take_profit_limit_price": "578.40",
+      "stop_loss_stop_price": "520.65",
+      "why": "opening-range breakout on LIN: 30 shares, bound by your cash after the buffer (30 x 5.54 = $166.20 at the stop)",
+      "plan": {
+        "entry": 526.19,
+        "stop": 520.65,
+        "target": 578.4,
+        "risk_per_share": 5.54,
+        "max_loss": 166.2,
+        "setup": "orb",
+        "entry_time": "9:50 AM",
+        "flat_by": "15:55"
+      },
+      "client_order_id": "tl-20261203-LIN-1"
+    },
+    {
+      "symbol": "ABNB",
+      "side": "buy",
+      "qty": "1",
+      "type": "market",
+      "time_in_force": "day",
+      "order_class": "bracket",
+      "take_profit_limit_price": "199.43",
+      "stop_loss_stop_price": "180.73",
+      "why": "opening-range breakout on ABNB: 1 shares, bound by your cash after the buffer (1 x 1.91 = $1.91 at the stop)",
+      "plan": {
+        "entry": 182.64,
+        "stop": 180.73,
+        "target": 199.43,
+        "risk_per_share": 1.91,
+        "max_loss": 1.91,
+        "setup": "orb",
+        "entry_time": "9:50 AM",
+        "flat_by": "15:55"
+      },
+      "client_order_id": "tl-20261203-ABNB-1"
+    },
+    {
+      "symbol": "TJX",
+      "side": "buy",
+      "qty": "1",
+      "type": "market",
+      "time_in_force": "day",
+      "order_class": "bracket",
+      "take_profit_limit_price": "146.36",
+      "stop_loss_stop_price": "135.47",
+      "why": "opening-range breakout on TJX: 1 shares, bound by your cash after the buffer (1 x 1.01 = $1.01 at the stop)",
+      "plan": {
+        "entry": 136.48,
+        "stop": 135.47,
+        "target": 146.36,
+        "risk_per_share": 1.01,
+        "max_loss": 1.01,
+        "setup": "orb",
+        "entry_time": "9:50 AM",
+        "flat_by": "15:55"
+      },
+      "client_order_id": "tl-20261203-TJX-1"
     }
   ]
 }
