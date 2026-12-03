@@ -2235,6 +2235,37 @@
       "reply": "yes - standing paper authorization from the account owner",
       "paper": true,
       "broker": "alpaca"
+    },
+    {
+      "at": "2026-12-03T14:53:34-05:00",
+      "date": "2026-12-03",
+      "index": 1,
+      "fingerprint": "4489b3c8f70ad29d",
+      "symbol": "RTX",
+      "side": "buy",
+      "qty": "121",
+      "kind": "entry",
+      "max_loss": 183.92,
+      "stop": 204.62,
+      "plain": "BUY 121 RTX, market, good for today / stop-loss 204.62 / take-profit 221.34 / max loss about $183.92 if the stop fills at 204.62 (it can fill worse in a fast market)",
+      "status": "approved",
+      "reply": "yes - standing paper authorization from the account owner",
+      "paper": true,
+      "broker": "alpaca"
+    },
+    {
+      "at": "2026-12-03T14:53:44-05:00",
+      "date": "2026-12-03",
+      "index": 1,
+      "fingerprint": "4489b3c8f70ad29d",
+      "symbol": "RTX",
+      "side": "buy",
+      "plain": "BUY 121 RTX, market, good for today / stop-loss 204.62 / take-profit 221.34 / max loss about $183.92 if the stop fills at 204.62 (it can fill worse in a fast market)",
+      "status": "denied",
+      "qty": "121",
+      "kind": "entry",
+      "max_loss": 183.92,
+      "stop": 204.62
     }
   ]
 }

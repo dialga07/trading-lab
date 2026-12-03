@@ -1,29 +1,29 @@
 {
   "date": "2026-12-03",
-  "now_new_york": "2026-12-03 13:12",
+  "now_new_york": "2026-12-03 14:53",
   "paper": true,
   "results": [
     {
       "index": 1,
-      "symbol": "INTU",
+      "symbol": "RTX",
       "side": "buy",
       "kind": "entry",
-      "amount": "66 shares",
-      "value_usd": 17969.16,
-      "entry_ref": 272.26,
+      "amount": "121 shares",
+      "value_usd": 24942.94,
+      "entry_ref": 206.14,
       "entry_ref_from": "plan",
-      "stop": 268.52,
-      "target": 306.8,
-      "risk_per_share": 3.74,
-      "max_loss": 246.84,
-      "reward_risk": 9.24,
-      "fingerprint": "7679cc82f7f3898a",
+      "stop": 204.62,
+      "target": 221.34,
+      "risk_per_share": 1.52,
+      "max_loss": 183.92,
+      "reward_risk": 10.0,
+      "fingerprint": "4489b3c8f70ad29d",
       "verdict": "PASS",
       "reasons": [],
       "warnings": [],
       "info": [
-        "entry 272.26 (the plan's entry), stop 268.52, target 306.80: risk 3.74 a share",
-        "max loss $246.84 (limit $750), reward:risk 9.24 (min 1.5)"
+        "entry 206.14 (the plan's entry), stop 204.62, target 221.34: risk 1.52 a share",
+        "max loss $183.92 (limit $750), reward:risk 10.00 (min 1.5)"
       ]
     }
   ],
@@ -34,14 +34,14 @@
     "no price for LIN: valued at its cost basis $15,802.20",
     "no price for KO: valued at its cost basis $24,955.92"
   ],
-  "cash_after": 17750.15,
+  "cash_after": 10776.37,
   "today": {
     "orders_placed": 9,
     "entries_placed": 9,
     "loss_at_risk": 1316.39,
     "day_trades_5d": null
   },
-  "prices_as_of": "2026-12-03T18:12:23Z",
-  "checked_at": "2026-12-03T18:12:47Z",
+  "prices_as_of": "2026-12-03T19:52:53Z",
+  "checked_at": "2026-12-03T19:53:16Z",
   "orders_file": "trader/orders.json"
 }

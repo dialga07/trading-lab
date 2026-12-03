@@ -1,12 +1,12 @@
 {
   "created_by": "trader-scanner",
-  "created_at": "2026-12-03T19:41:40Z",
+  "created_at": "2026-12-03T19:51:33Z",
   "mode": "orb",
-  "as_of": "2026-12-03 14:40 ET",
+  "as_of": "2026-12-03 14:50 ET",
   "universe": 5920,
-  "scanned": 988,
+  "scanned": 970,
   "failed": 0,
-  "unconfirmed": 689,
+  "unconfirmed": 673,
   "source": "yahoo",
   "or_minutes": 15,
   "interval": "5m",
@@ -405,6 +405,19 @@
       "or_high": 354.2,
       "or_low": 350.01,
       "pct_over": 0.38
+    },
+    {
+      "symbol": "AKAM",
+      "setups": [
+        "orb"
+      ],
+      "price": 102.19,
+      "at": "9:55 AM",
+      "bar_start": "09:50",
+      "bar_index": 4,
+      "or_high": 100.5,
+      "or_low": 97.1,
+      "pct_over": 1.69
     },
     {
       "symbol": "AXP",
@@ -912,19 +925,6 @@
       "or_high": 277.4,
       "or_low": 275.31,
       "pct_over": 0.01
-    },
-    {
-      "symbol": "NEM",
-      "setups": [
-        "orb"
-      ],
-      "price": 113.46,
-      "at": "10:05 AM",
-      "bar_start": "10:00",
-      "bar_index": 6,
-      "or_high": 112.98,
-      "or_low": 111.38,
-      "pct_over": 0.42
     },
     {
       "symbol": "NOC",
@@ -1508,7 +1508,7 @@
       "bar_start": "10:35",
       "bar_index": 13,
       "or_high": 273.64,
-      "or_low": 260.0,
+      "or_low": 265.05,
       "pct_over": 0.08
     },
     {
@@ -2006,19 +2006,6 @@
       "pct_over": 0.16
     },
     {
-      "symbol": "AXON",
-      "setups": [
-        "orb"
-      ],
-      "price": 350.2,
-      "at": "12:25 PM",
-      "bar_start": "12:20",
-      "bar_index": 34,
-      "or_high": 350.01,
-      "or_low": 345.3,
-      "pct_over": 0.05
-    },
-    {
       "symbol": "AVGO",
       "setups": [
         "orb"
@@ -2121,6 +2108,19 @@
       "or_high": 173.29,
       "or_low": 171.8,
       "pct_over": 0.04
+    },
+    {
+      "symbol": "RTX",
+      "setups": [
+        "orb"
+      ],
+      "price": 206.14,
+      "at": "2:45 PM",
+      "bar_start": "14:40",
+      "bar_index": 62,
+      "or_high": 206.04,
+      "or_low": 203.2,
+      "pct_over": 0.05
     }
   ]
 }
