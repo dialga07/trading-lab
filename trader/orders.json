@@ -1,32 +1,32 @@
 {
   "created_by": "trader-budget",
-  "created_at": "2026-12-03T16:22:52Z",
+  "created_at": "2026-12-03T16:36:58Z",
   "status": "proposed",
   "paper": true,
   "note": "Proposals only. Nothing is placed until trader-risk passes each order and you say yes to it in the chat.",
   "source": "scripts/screen_candidates.py 2026-12-03",
   "orders": [
     {
-      "symbol": "LNG",
+      "symbol": "MA",
       "side": "buy",
-      "qty": "2",
+      "qty": "1",
       "type": "market",
       "time_in_force": "day",
       "order_class": "bracket",
-      "take_profit_limit_price": "345.14",
-      "stop_loss_stop_price": "324.02",
-      "why": "orb-late on LNG: 2 shares, bound by your cash after the buffer (2 x 2.12 = $4.24 at the stop)",
+      "take_profit_limit_price": "703.72",
+      "stop_loss_stop_price": "660.82",
+      "why": "orb-late on MA: 1 shares, bound by your cash after the buffer (1 x 4.03 = $4.03 at the stop)",
       "plan": {
-        "entry": 326.14,
-        "stop": 324.02,
-        "target": 345.14,
-        "risk_per_share": 2.12,
-        "max_loss": 4.24,
+        "entry": 664.85,
+        "stop": 660.82,
+        "target": 703.72,
+        "risk_per_share": 4.03,
+        "max_loss": 4.03,
         "setup": "orb-late",
-        "entry_time": "11:20 AM",
+        "entry_time": "11:25 AM",
         "flat_by": "15:55"
       },
-      "client_order_id": "tl-20261203-LNG-1"
+      "client_order_id": "tl-20261203-MA-1"
     }
   ]
 }

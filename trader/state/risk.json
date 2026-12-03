@@ -1,31 +1,31 @@
 {
   "date": "2026-12-03",
-  "now_new_york": "2026-12-03 11:23",
+  "now_new_york": "2026-12-03 11:37",
   "paper": true,
   "results": [
     {
       "index": 1,
-      "symbol": "LNG",
+      "symbol": "MA",
       "side": "buy",
       "kind": "entry",
-      "amount": "2 shares",
-      "value_usd": 652.28,
-      "entry_ref": 326.14,
+      "amount": "1 shares",
+      "value_usd": 664.85,
+      "entry_ref": 664.85,
       "entry_ref_from": "plan",
-      "stop": 324.02,
-      "target": 345.14,
-      "risk_per_share": 2.12,
-      "max_loss": 4.24,
-      "reward_risk": 8.96,
-      "fingerprint": "ec32b028115d1680",
+      "stop": 660.82,
+      "target": 703.72,
+      "risk_per_share": 4.03,
+      "max_loss": 4.03,
+      "reward_risk": 9.65,
+      "fingerprint": "654127eaaa0ebc33",
       "verdict": "BLOCK",
       "reasons": [
-        "cash: leaves $10,150.93 cash, under your 10% buffer of $10,167.32"
+        "cash: leaves $10,138.36 cash, under your 10% buffer of $10,167.32"
       ],
       "warnings": [],
       "info": [
-        "entry 326.14 (the plan's entry), stop 324.02, target 345.14: risk 2.12 a share",
-        "max loss $4.24 (limit $750), reward:risk 8.96 (min 1.5)"
+        "entry 664.85 (the plan's entry), stop 660.82, target 703.72: risk 4.03 a share",
+        "max loss $4.03 (limit $750), reward:risk 9.65 (min 1.5)"
       ]
     }
   ],
@@ -45,7 +45,7 @@
     "loss_at_risk": 1316.39,
     "day_trades_5d": null
   },
-  "prices_as_of": "2026-12-03T16:22:52Z",
-  "checked_at": "2026-12-03T16:23:12Z",
+  "prices_as_of": "2026-12-03T16:36:58Z",
+  "checked_at": "2026-12-03T16:37:26Z",
   "orders_file": "trader/orders.json"
 }
