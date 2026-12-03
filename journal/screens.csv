@@ -66,3 +66,4 @@ date,cut,since,market,risk_mult,risk_usd,candidates,go,symbols
 2026-12-03,14:30,14:20,neutral,0.5,250.0,167,0,
 2026-12-03,14:40,14:30,neutral,0.5,250.0,168,0,
 2026-12-03,14:50,14:40,neutral,0.5,250.0,168,1,RTX
+2026-12-03,15:00,14:50,neutral,0.5,250.0,170,1,HSY

@@ -2266,6 +2266,48 @@
       "kind": "entry",
       "max_loss": 183.92,
       "stop": 204.62
+    },
+    {
+      "at": "2026-12-03T15:05:17-05:00",
+      "date": "2026-12-03",
+      "index": 1,
+      "fingerprint": "210f0c2a7904a770",
+      "symbol": "HSY",
+      "side": "buy",
+      "qty": "141",
+      "kind": "entry",
+      "max_loss": 183.3,
+      "stop": 174.91,
+      "plain": "BUY 141 HSY, market, good for today / stop-loss 174.91 / take-profit 188.66 / max loss about $183.30 if the stop fills at 174.91 (it can fill worse in a fast market)",
+      "status": "approved",
+      "reply": "yes - standing paper authorization from the account owner",
+      "paper": true,
+      "broker": "alpaca"
+    },
+    {
+      "at": "2026-12-03T15:05:34-05:00",
+      "date": "2026-12-03",
+      "index": 1,
+      "fingerprint": "210f0c2a7904a770",
+      "symbol": "HSY",
+      "side": "buy",
+      "plain": "BUY 141 HSY, market, good for today / stop-loss 174.91 / take-profit 188.66 / max loss about $183.30 if the stop fills at 174.91 (it can fill worse in a fast market)",
+      "status": "placed",
+      "qty": "141",
+      "kind": "entry",
+      "max_loss": 183.3,
+      "stop": 174.91,
+      "broker_order_id": "7ded8014-1f65-42ff-b89e-f7bfa87da2d0"
+    },
+    {
+      "at": "2026-12-03T15:05:34-05:00",
+      "date": "2026-12-03",
+      "status": "filled",
+      "symbol": "HSY",
+      "side": "buy",
+      "qty": "141",
+      "price": 176.23,
+      "plain": "BUY 141 HSY at 176.23"
     }
   ]
 }
