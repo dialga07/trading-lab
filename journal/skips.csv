@@ -6637,3 +6637,65 @@ date,symbol,reason
 2026-12-03,CSCO,"preflight NO-GO: D3 value $25726 is over the $25000 order cap (IEX ask 111.85 vs bid 108.14, wide quote, twice)"
 2026-12-03,ABNB,"preflight NO-GO: D4 at 182.90 reward:risk is 1.35, under 1.5: the move already ran"
 2026-12-03,TJX,"trader-risk BLOCK: cash would fall under the 10% buffer"
+2026-12-03,SNDK,up 8.2% from the previous close (> 8%)
+2026-12-03,TSLA,breakout at 09:50 was screened by an earlier run
+2026-12-03,CSCO,breakout at 09:50 was screened by an earlier run
+2026-12-03,HOOD,"at 72.48 the plan no longer works (stop 70.67, target 74.36, reward:risk under 1.5)"
+2026-12-03,NBIS,"at 109.40 the plan no longer works (stop 105.14, target 115.61, reward:risk under 1.5)"
+2026-12-03,COST,breakout at 09:50 was screened by an earlier run
+2026-12-03,LSCC,up 21.2% from the previous close (> 8%)
+2026-12-03,CAT,"at 597.75 the plan no longer works (stop 591.00, target 603.87, reward:risk under 1.5)"
+2026-12-03,NTSK,up 29.2% from the previous close (> 8%)
+2026-12-03,DIA,"at 509.71 the plan no longer works (stop 508.25, target 511.70, reward:risk under 1.5)"
+2026-12-03,LRCX,"at 204.76 the plan no longer works (stop 201.30, target 209.10, reward:risk under 1.5)"
+2026-12-03,AKAM,up 8.3% from the previous close (> 8%)
+2026-12-03,RBRK,up 10.8% from the previous close (> 8%)
+2026-12-03,ADBE,"at 218.24 the plan no longer works (stop 215.17, target 220.72, reward:risk under 1.5)"
+2026-12-03,KO,breakout at 09:50 was screened by an earlier run
+2026-12-03,PWR,"at 692.03 the plan no longer works (stop 682.81, target 698.23, reward:risk under 1.5)"
+2026-12-03,JMKE,breakout at 09:50 was screened by an earlier run
+2026-12-03,KLAC,"at 151.76 the plan no longer works (stop 149.42, target 154.58, reward:risk under 1.5)"
+2026-12-03,KR,breakout at 09:50 was screened by an earlier run
+2026-12-03,LIN,breakout at 09:50 was screened by an earlier run
+2026-12-03,CEG,breakout at 09:50 was screened by an earlier run
+2026-12-03,ABNB,breakout at 09:50 was screened by an earlier run
+2026-12-03,ACN,breakout at 09:50 was screened by an earlier run
+2026-12-03,ISRG,breakout at 09:50 was screened by an earlier run
+2026-12-03,VIK,breakout at 09:50 was screened by an earlier run
+2026-12-03,HD,breakout at 09:50 was screened by an earlier run
+2026-12-03,MPWR,"at 1410.97 the plan no longer works (stop 1389.87, target 1433.94, reward:risk under 1.5)"
+2026-12-03,DE,breakout at 09:50 was screened by an earlier run
+2026-12-03,UPS,breakout at 09:50 was screened by an earlier run
+2026-12-03,NOK,"at 8.26 the plan no longer works (stop 8.12, target 8.30, reward:risk under 1.5)"
+2026-12-03,NKE,breakout at 09:50 was screened by an earlier run
+2026-12-03,TJX,breakout at 09:50 was screened by an earlier run
+2026-12-03,CAH,breakout at 09:50 was screened by an earlier run
+2026-12-03,HON,breakout at 09:50 was screened by an earlier run
+2026-12-03,TMUS,breakout at 09:50 was screened by an earlier run
+2026-12-03,PCAR,breakout at 09:50 was screened by an earlier run
+2026-12-03,PH,breakout at 09:50 was screened by an earlier run
+2026-12-03,MSCI,breakout at 09:50 was screened by an earlier run
+2026-12-03,SYK,breakout at 09:50 was screened by an earlier run
+2026-12-03,CCL,breakout at 09:50 was screened by an earlier run
+2026-12-03,GMAB,"at 60.98 the plan no longer works (stop 59.89, target 61.90, reward:risk under 1.5)"
+2026-12-03,SBUX,breakout at 09:50 was screened by an earlier run
+2026-12-03,IBN,breakout at 09:50 was screened by an earlier run
+2026-12-03,XEL,breakout at 09:50 was screened by an earlier run
+2026-12-03,DASH,breakout at 09:50 was screened by an earlier run
+2026-12-03,VMI,"at 437.77 the plan no longer works (stop 438.13, target 444.82, reward:risk under 1.5)"
+2026-12-03,LOW,breakout at 09:50 was screened by an earlier run
+2026-12-03,JCI,breakout at 09:50 was screened by an earlier run
+2026-12-03,KDP,breakout at 09:50 was screened by an earlier run
+2026-12-03,EXC,breakout at 09:50 was screened by an earlier run
+2026-12-03,AZN,breakout at 09:50 was screened by an earlier run
+2026-12-03,TT,breakout at 09:50 was screened by an earlier run
+2026-12-03,MNST,breakout at 09:50 was screened by an earlier run
+2026-12-03,MDLN,breakout at 09:50 was screened by an earlier run
+2026-12-03,DAL,breakout at 09:50 was screened by an earlier run
+2026-12-03,STM,"at 43.50 the plan no longer works (stop 43.09, target 44.02, reward:risk under 1.5)"
+2026-12-03,AZO,breakout at 09:50 was screened by an earlier run
+2026-12-03,TECK,"at 57.63 the plan no longer works (stop 57.06, target 58.47, reward:risk under 1.5)"
+2026-12-03,CELH,breakout at 09:50 was screened by an earlier run
+2026-12-03,WELL,breakout at 09:50 was screened by an earlier run
+2026-12-03,EQIX,breakout at 09:50 was screened by an earlier run
+2026-12-03,SPY,"one share of SPY costs $735.73, more than your cash limit (cash $10,514.45 in trader/portfolio.json minus the $10,000 buffer = $514.45 / 735"

@@ -1,284 +1,324 @@
 {
  "date": "2026-12-03",
  "risk": {
-  "mult": 1.0,
-  "risk_usd": 500.0,
-  "live_mult": 1.0,
+  "mult": 0.75,
+  "risk_usd": 375.0,
+  "live_mult": 0.75,
   "market": "neutral",
-  "time": "opening: prior 1.00 (2 of 20 trades needed)",
-  "market_why": "SPY 734.93 vs 50-day 754.59 (below), vs VWAP 734.01 (above)",
+  "time": "late morning: prior 0.75 (10 of 20 trades needed)",
+  "market_why": "SPY 735.18 vs 50-day 754.60 (below), vs VWAP 734.28 (above)",
   "today": "today's closed trades $+0 -> 1.00"
  },
  "plans": {
-  "CSCO": {
-   "symbol": "CSCO",
+  "QQQ": {
+   "symbol": "QQQ",
    "side": "buy",
    "date": "2026-12-03",
-   "setup": "orb",
-   "entry": 108.31,
-   "stop": 106.61,
-   "target": 125.31,
-   "target_2r": 111.71,
-   "entry_time": "9:50 AM",
+   "setup": "orb-late",
+   "entry": 668.14,
+   "stop": 665.66,
+   "target": 692.94,
+   "target_2r": 673.1,
+   "entry_time": "10:00 AM",
    "flat_by": "15:55",
    "stop_label": "opening-range midpoint",
    "target_label": "2R (two times the risk)",
-   "or_high": 108.3,
-   "or_low": 104.93,
-   "qty": 230,
-   "trigger_price": 108.31,
-   "risk_usd": 391.0,
-   "risk_mult": 1.0
+   "or_high": 667.91,
+   "or_low": 663.42,
+   "qty": 37,
+   "trigger_price": 668.14,
+   "risk_usd": 91.76,
+   "risk_mult": 0.75
   },
-  "KO": {
-   "symbol": "KO",
+  "IBM": {
+   "symbol": "IBM",
    "side": "buy",
    "date": "2026-12-03",
-   "setup": "orb",
-   "entry": 94.44,
-   "stop": 93.91,
-   "target": 99.74,
-   "target_2r": 95.5,
-   "entry_time": "9:50 AM",
+   "setup": "orb-late",
+   "entry": 267.86,
+   "stop": 264.26,
+   "target": 303.86,
+   "target_2r": 275.06,
+   "entry_time": "9:55 AM",
    "flat_by": "15:55",
    "stop_label": "opening-range midpoint",
    "target_label": "2R (two times the risk)",
-   "or_high": 94.22,
-   "or_low": 93.61,
-   "qty": 264,
-   "trigger_price": 94.44,
-   "risk_usd": 139.92,
-   "risk_mult": 1.0
-  },
-  "ACN": {
-   "symbol": "ACN",
-   "side": "buy",
-   "date": "2026-12-03",
-   "setup": "orb",
-   "entry": 235.59,
-   "stop": 232.52,
-   "target": 266.29,
-   "target_2r": 241.73,
-   "entry_time": "9:50 AM",
-   "flat_by": "15:55",
-   "stop_label": "opening-range midpoint",
-   "target_label": "2R (two times the risk)",
-   "or_high": 234.59,
-   "or_low": 230.45,
-   "qty": 106,
-   "trigger_price": 235.59,
-   "risk_usd": 325.42,
-   "risk_mult": 1.0
-  },
-  "LIN": {
-   "symbol": "LIN",
-   "side": "buy",
-   "date": "2026-12-03",
-   "setup": "orb",
-   "entry": 525.9,
-   "stop": 520.65,
-   "target": 578.4,
-   "target_2r": 536.4,
-   "entry_time": "9:50 AM",
-   "flat_by": "15:55",
-   "stop_label": "opening-range midpoint",
-   "target_label": "2R (two times the risk)",
-   "or_high": 523.66,
-   "or_low": 517.65,
-   "qty": 30,
-   "trigger_price": 525.9,
-   "risk_usd": 157.5,
-   "risk_mult": 1.0
-  },
-  "ABNB": {
-   "symbol": "ABNB",
-   "side": "buy",
-   "date": "2026-12-03",
-   "setup": "orb",
-   "entry": 182.43,
-   "stop": 180.73,
-   "target": 199.43,
-   "target_2r": 185.83,
-   "entry_time": "9:50 AM",
-   "flat_by": "15:55",
-   "stop_label": "opening-range midpoint",
-   "target_label": "2R (two times the risk)",
-   "or_high": 182.27,
-   "or_low": 179.2,
+   "or_high": 267.37,
+   "or_low": 261.16,
    "qty": 1,
-   "trigger_price": 182.43,
-   "risk_usd": 1.7,
-   "risk_mult": 1.0
+   "trigger_price": 267.86,
+   "risk_usd": 3.6,
+   "risk_mult": 0.75
   },
-  "TJX": {
-   "symbol": "TJX",
+  "XLF": {
+   "symbol": "XLF",
    "side": "buy",
    "date": "2026-12-03",
-   "setup": "orb",
-   "entry": 136.46,
-   "stop": 135.47,
-   "target": 146.36,
-   "target_2r": 138.44,
-   "entry_time": "9:50 AM",
+   "setup": "orb-late",
+   "entry": 56.36,
+   "stop": 56.19,
+   "target": 58.06,
+   "target_2r": 56.7,
+   "entry_time": "9:55 AM",
    "flat_by": "15:55",
    "stop_label": "opening-range midpoint",
    "target_label": "2R (two times the risk)",
-   "or_high": 136.18,
-   "or_low": 134.76,
-   "qty": 1,
-   "trigger_price": 136.46,
-   "risk_usd": 0.99,
-   "risk_mult": 1.0
+   "or_high": 56.35,
+   "or_low": 56.03,
+   "qty": 4,
+   "trigger_price": 56.36,
+   "risk_usd": 0.68,
+   "risk_mult": 0.75
   }
  },
  "skips": [
   [
+   "SNDK",
+   "up 8.2% from the previous close (> 8%)"
+  ],
+  [
    "TSLA",
-   "at 423.85 the plan no longer works (stop 420.50, target 427.85, reward:risk under 1.5)"
+   "breakout at 09:50 was screened by an earlier run"
+  ],
+  [
+   "CSCO",
+   "breakout at 09:50 was screened by an earlier run"
+  ],
+  [
+   "HOOD",
+   "at 72.48 the plan no longer works (stop 70.67, target 74.36, reward:risk under 1.5)"
+  ],
+  [
+   "NBIS",
+   "at 109.40 the plan no longer works (stop 105.14, target 115.61, reward:risk under 1.5)"
   ],
   [
    "COST",
-   "at 1105.39 the plan no longer works (stop 1092.69, target 1122.03, reward:risk under 1.5)"
+   "breakout at 09:50 was screened by an earlier run"
+  ],
+  [
+   "LSCC",
+   "up 21.2% from the previous close (> 8%)"
+  ],
+  [
+   "CAT",
+   "at 597.75 the plan no longer works (stop 591.00, target 603.87, reward:risk under 1.5)"
   ],
   [
    "NTSK",
-   "up 29.3% from the previous close (> 8%)"
+   "up 29.2% from the previous close (> 8%)"
+  ],
+  [
+   "DIA",
+   "at 509.71 the plan no longer works (stop 508.25, target 511.70, reward:risk under 1.5)"
+  ],
+  [
+   "LRCX",
+   "at 204.76 the plan no longer works (stop 201.30, target 209.10, reward:risk under 1.5)"
+  ],
+  [
+   "AKAM",
+   "up 8.3% from the previous close (> 8%)"
+  ],
+  [
+   "RBRK",
+   "up 10.8% from the previous close (> 8%)"
+  ],
+  [
+   "ADBE",
+   "at 218.24 the plan no longer works (stop 215.17, target 220.72, reward:risk under 1.5)"
+  ],
+  [
+   "KO",
+   "breakout at 09:50 was screened by an earlier run"
+  ],
+  [
+   "PWR",
+   "at 692.03 the plan no longer works (stop 682.81, target 698.23, reward:risk under 1.5)"
   ],
   [
    "JMKE",
-   "at 19.15 the plan no longer works (stop 18.95, target 19.34, reward:risk under 1.5)"
+   "breakout at 09:50 was screened by an earlier run"
   ],
   [
-   "VIK",
-   "at 102.59 the plan no longer works (stop 100.79, target 104.54, reward:risk under 1.5)"
-  ],
-  [
-   "CEG",
-   "at 266.59 the plan no longer works (stop 261.12, target 274.35, reward:risk under 1.5)"
-  ],
-  [
-   "HD",
-   "at 353.58 the plan no longer works (stop 351.83, target 355.94, reward:risk under 1.5)"
-  ],
-  [
-   "UPS",
-   "at 118.09 the plan no longer works (stop 117.41, target 119.06, reward:risk under 1.5)"
-  ],
-  [
-   "NKE",
-   "at 35.17 the plan no longer works (stop 34.79, target 35.57, reward:risk under 1.5)"
-  ],
-  [
-   "PH",
-   "at 966.56 the plan no longer works (stop 958.80, target 973.71, reward:risk under 1.5)"
-  ],
-  [
-   "HON",
-   "at 235.44 the plan no longer works (stop 233.03, target 238.52, reward:risk under 1.5)"
-  ],
-  [
-   "PCAR",
-   "at 113.80 the plan no longer works (stop 112.34, target 115.37, reward:risk under 1.5)"
-  ],
-  [
-   "CCL",
-   "at 29.25 the plan no longer works (stop 28.91, target 29.45, reward:risk under 1.5)"
-  ],
-  [
-   "DASH",
-   "at 175.19 the plan no longer works (stop 171.74, target 178.55, reward:risk under 1.5)"
-  ],
-  [
-   "LOW",
-   "at 238.54 the plan no longer works (stop 234.91, target 242.20, reward:risk under 1.5)"
-  ],
-  [
-   "DE",
-   "at 660.43 the plan no longer works (stop 649.98, target 674.91, reward:risk under 1.5)"
-  ],
-  [
-   "JCI",
-   "at 147.25 the plan no longer works (stop 145.53, target 149.55, reward:risk under 1.5)"
-  ],
-  [
-   "BDX",
-   "at 215.33 the plan no longer works (stop 213.94, target 217.21, reward:risk under 1.5)"
-  ],
-  [
-   "AZO",
-   "at 3168.85 the plan no longer works (stop 3151.59, target 3178.59, reward:risk under 1.5)"
-  ],
-  [
-   "CELH",
-   "at 31.55 the plan no longer works (stop 30.59, target 31.94, reward:risk under 1.5)"
-  ],
-  [
-   "GME",
-   "at 25.38 the plan no longer works (stop 25.09, target 25.78, reward:risk under 1.5)"
-  ],
-  [
-   "BX",
-   "at 121.54 the plan no longer works (stop 120.17, target 122.33, reward:risk under 1.5)"
-  ],
-  [
-   "RACE",
-   "at 397.95 the plan no longer works (stop 394.76, target 400.58, reward:risk under 1.5)"
-  ],
-  [
-   "AER",
-   "at 177.66 the plan no longer works (stop 176.08, target 179.89, reward:risk under 1.5)"
-  ],
-  [
-   "MAR",
-   "at 426.60 the plan no longer works (stop 423.77, target 428.96, reward:risk under 1.5)"
-  ],
-  [
-   "DAL",
-   "at 83.70 the plan no longer works (stop 82.80, target 84.57, reward:risk under 1.5)"
-  ],
-  [
-   "CRH",
-   "at 95.00 the plan no longer works (stop 93.56, target 96.41, reward:risk under 1.5)"
-  ],
-  [
-   "FER",
-   "at 62.69 the plan no longer works (stop 62.29, target 63.01, reward:risk under 1.5)"
-  ],
-  [
-   "RCL",
-   "at 332.09 the plan no longer works (stop 327.96, target 335.04, reward:risk under 1.5)"
-  ],
-  [
-   "ONON",
-   "at 30.61 the plan no longer works (stop 30.25, target 30.79, reward:risk under 1.5)"
-  ],
-  [
-   "WSM",
-   "at 193.72 the plan no longer works (stop 190.22, target 195.23, reward:risk under 1.5)"
-  ],
-  [
-   "LII",
-   "at 363.87 the plan no longer works (stop 353.74, target 375.16, reward:risk under 1.5)"
+   "KLAC",
+   "at 151.76 the plan no longer works (stop 149.42, target 154.58, reward:risk under 1.5)"
   ],
   [
    "KR",
-   "earnings headline (verify): Kroger Reports Third Quarter 2026 Results and Updates Guidance for 2026"
+   "breakout at 09:50 was screened by an earlier run"
+  ],
+  [
+   "LIN",
+   "breakout at 09:50 was screened by an earlier run"
+  ],
+  [
+   "CEG",
+   "breakout at 09:50 was screened by an earlier run"
+  ],
+  [
+   "ABNB",
+   "breakout at 09:50 was screened by an earlier run"
+  ],
+  [
+   "ACN",
+   "breakout at 09:50 was screened by an earlier run"
   ],
   [
    "ISRG",
-   "one share of ISRG costs $417.12, more than your cash limit (cash $10,152.10 in trader/portfolio.json minus the $10,000 buffer = $152.10 / 41"
+   "breakout at 09:50 was screened by an earlier run"
+  ],
+  [
+   "VIK",
+   "breakout at 09:50 was screened by an earlier run"
+  ],
+  [
+   "HD",
+   "breakout at 09:50 was screened by an earlier run"
+  ],
+  [
+   "MPWR",
+   "at 1410.97 the plan no longer works (stop 1389.87, target 1433.94, reward:risk under 1.5)"
+  ],
+  [
+   "DE",
+   "breakout at 09:50 was screened by an earlier run"
+  ],
+  [
+   "UPS",
+   "breakout at 09:50 was screened by an earlier run"
+  ],
+  [
+   "NOK",
+   "at 8.26 the plan no longer works (stop 8.12, target 8.30, reward:risk under 1.5)"
+  ],
+  [
+   "NKE",
+   "breakout at 09:50 was screened by an earlier run"
+  ],
+  [
+   "TJX",
+   "breakout at 09:50 was screened by an earlier run"
   ],
   [
    "CAH",
-   "one share of CAH costs $268.62, more than your cash limit (cash $10,152.10 in trader/portfolio.json minus the $10,000 buffer = $152.10 / 268"
+   "breakout at 09:50 was screened by an earlier run"
+  ],
+  [
+   "HON",
+   "breakout at 09:50 was screened by an earlier run"
   ],
   [
    "TMUS",
-   "one share of TMUS costs $171.05, more than your cash limit (cash $10,152.10 in trader/portfolio.json minus the $10,000 buffer = $152.10 / 17"
+   "breakout at 09:50 was screened by an earlier run"
+  ],
+  [
+   "PCAR",
+   "breakout at 09:50 was screened by an earlier run"
+  ],
+  [
+   "PH",
+   "breakout at 09:50 was screened by an earlier run"
+  ],
+  [
+   "MSCI",
+   "breakout at 09:50 was screened by an earlier run"
   ],
   [
    "SYK",
-   "one share of SYK costs $314.94, more than your cash limit (cash $10,152.10 in trader/portfolio.json minus the $10,000 buffer = $152.10 / 314"
+   "breakout at 09:50 was screened by an earlier run"
+  ],
+  [
+   "CCL",
+   "breakout at 09:50 was screened by an earlier run"
+  ],
+  [
+   "GMAB",
+   "at 60.98 the plan no longer works (stop 59.89, target 61.90, reward:risk under 1.5)"
+  ],
+  [
+   "SBUX",
+   "breakout at 09:50 was screened by an earlier run"
+  ],
+  [
+   "IBN",
+   "breakout at 09:50 was screened by an earlier run"
+  ],
+  [
+   "XEL",
+   "breakout at 09:50 was screened by an earlier run"
+  ],
+  [
+   "DASH",
+   "breakout at 09:50 was screened by an earlier run"
+  ],
+  [
+   "VMI",
+   "at 437.77 the plan no longer works (stop 438.13, target 444.82, reward:risk under 1.5)"
+  ],
+  [
+   "LOW",
+   "breakout at 09:50 was screened by an earlier run"
+  ],
+  [
+   "JCI",
+   "breakout at 09:50 was screened by an earlier run"
+  ],
+  [
+   "KDP",
+   "breakout at 09:50 was screened by an earlier run"
+  ],
+  [
+   "EXC",
+   "breakout at 09:50 was screened by an earlier run"
+  ],
+  [
+   "AZN",
+   "breakout at 09:50 was screened by an earlier run"
+  ],
+  [
+   "TT",
+   "breakout at 09:50 was screened by an earlier run"
+  ],
+  [
+   "MNST",
+   "breakout at 09:50 was screened by an earlier run"
+  ],
+  [
+   "MDLN",
+   "breakout at 09:50 was screened by an earlier run"
+  ],
+  [
+   "DAL",
+   "breakout at 09:50 was screened by an earlier run"
+  ],
+  [
+   "STM",
+   "at 43.50 the plan no longer works (stop 43.09, target 44.02, reward:risk under 1.5)"
+  ],
+  [
+   "AZO",
+   "breakout at 09:50 was screened by an earlier run"
+  ],
+  [
+   "TECK",
+   "at 57.63 the plan no longer works (stop 57.06, target 58.47, reward:risk under 1.5)"
+  ],
+  [
+   "CELH",
+   "breakout at 09:50 was screened by an earlier run"
+  ],
+  [
+   "WELL",
+   "breakout at 09:50 was screened by an earlier run"
+  ],
+  [
+   "EQIX",
+   "breakout at 09:50 was screened by an earlier run"
+  ],
+  [
+   "SPY",
+   "one share of SPY costs $735.73, more than your cash limit (cash $10,514.45 in trader/portfolio.json minus the $10,000 buffer = $514.45 / 735"
   ]
  ]
 }
