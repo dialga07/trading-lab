@@ -1,5 +1,5 @@
 {
-  "cash": 10106.12,
+  "cash": 34838.4,
   "positions": [
     {
       "ticker": "ACN",
@@ -46,18 +46,6 @@
           "date": "2026-12-03",
           "shares": 1.0,
           "cost": 268.5
-        }
-      ]
-    },
-    {
-      "ticker": "QQQ",
-      "shares": 37.0,
-      "lots": [
-        {
-          "id": "QQQ-1",
-          "date": "2026-12-03",
-          "shares": 37.0,
-          "cost": 24696.39
         }
       ]
     },

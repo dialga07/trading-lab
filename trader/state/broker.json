@@ -1933,6 +1933,16 @@
       "qty": "1",
       "price": 174.08,
       "plain": "BUY 1 PG at 174.08"
+    },
+    {
+      "at": "2026-12-03T10:22:48-05:00",
+      "date": "2026-12-03",
+      "status": "filled",
+      "symbol": "QQQ",
+      "side": "sell",
+      "qty": "37",
+      "price": 668.44,
+      "plain": "SELL 37 QQQ at 668.44"
     }
   ]
 }

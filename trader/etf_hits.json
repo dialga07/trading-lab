@@ -1,8 +1,8 @@
 {
   "created_by": "trader-scanner",
-  "created_at": "2026-12-03T15:12:57Z",
+  "created_at": "2026-12-03T15:22:22Z",
   "mode": "orb",
-  "as_of": "2026-12-03 10:10 ET",
+  "as_of": "2026-12-03 10:20 ET",
   "universe": 8,
   "scanned": 8,
   "failed": 0,
@@ -80,6 +80,32 @@
       "or_high": 275.24,
       "or_low": 273.63,
       "pct_over": 0.03
+    },
+    {
+      "symbol": "SMH",
+      "setups": [
+        "orb"
+      ],
+      "price": 464.12,
+      "at": "10:20 AM",
+      "bar_start": "10:15",
+      "bar_index": 9,
+      "or_high": 461.95,
+      "or_low": 454.75,
+      "pct_over": 0.47
+    },
+    {
+      "symbol": "XLK",
+      "setups": [
+        "orb"
+      ],
+      "price": 165.84,
+      "at": "10:20 AM",
+      "bar_start": "10:15",
+      "bar_index": 9,
+      "or_high": 165.58,
+      "or_low": 163.75,
+      "pct_over": 0.16
     }
   ]
 }
