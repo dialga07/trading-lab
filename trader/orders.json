@@ -1,9 +1,32 @@
 {
   "created_by": "trader-budget",
-  "created_at": "2026-12-03T20:22:29Z",
+  "created_at": "2026-12-03T20:36:45Z",
   "status": "proposed",
   "paper": true,
   "note": "Proposals only. Nothing is placed until trader-risk passes each order and you say yes to it in the chat.",
   "source": "scripts/screen_candidates.py 2026-12-03",
-  "orders": []
+  "orders": [
+    {
+      "symbol": "BABA",
+      "side": "buy",
+      "qty": "9",
+      "type": "market",
+      "time_in_force": "day",
+      "order_class": "bracket",
+      "take_profit_limit_price": "92.52",
+      "stop_loss_stop_price": "86.80",
+      "why": "orb-late on BABA: 9 shares, bound by your cash after the buffer (9 x 0.55 = $4.95 at the stop)",
+      "plan": {
+        "entry": 87.35,
+        "stop": 86.8,
+        "target": 92.52,
+        "risk_per_share": 0.55,
+        "max_loss": 4.95,
+        "setup": "orb-late",
+        "entry_time": "3:25 PM",
+        "flat_by": "15:55"
+      },
+      "client_order_id": "tl-20261203-BABA-1"
+    }
+  ]
 }
