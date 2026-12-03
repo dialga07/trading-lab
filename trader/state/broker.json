@@ -2133,6 +2133,16 @@
       "qty": "177",
       "price": 140.19,
       "plain": "BUY 177 SPCX at 140.19"
+    },
+    {
+      "at": "2026-12-03T12:03:25-05:00",
+      "date": "2026-12-03",
+      "status": "filled",
+      "symbol": "SPCX",
+      "side": "sell",
+      "qty": "177",
+      "price": 139.24,
+      "plain": "SELL 177 SPCX at 139.24"
     }
   ]
 }
