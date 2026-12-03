@@ -1,5 +1,5 @@
 {
-  "cash": 35448.69,
+  "cash": 35719.31,
   "positions": [
     {
       "ticker": "ACN",
@@ -34,18 +34,6 @@
           "date": "2026-12-03",
           "shares": 264.0,
           "cost": 24955.92
-        }
-      ]
-    },
-    {
-      "ticker": "IBM",
-      "shares": 1.0,
-      "lots": [
-        {
-          "id": "IBM-1",
-          "date": "2026-12-03",
-          "shares": 1.0,
-          "cost": 268.5
         }
       ]
     }

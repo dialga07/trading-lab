@@ -2143,6 +2143,16 @@
       "qty": "177",
       "price": 139.24,
       "plain": "SELL 177 SPCX at 139.24"
+    },
+    {
+      "at": "2026-12-03T12:11:49-05:00",
+      "date": "2026-12-03",
+      "status": "filled",
+      "symbol": "IBM",
+      "side": "sell",
+      "qty": "1",
+      "price": 270.62,
+      "plain": "SELL 1 IBM at 270.62"
     }
   ]
 }
