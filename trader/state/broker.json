@@ -2218,6 +2218,23 @@
       "reply": "yes - standing paper authorization from the account owner",
       "paper": true,
       "broker": "alpaca"
+    },
+    {
+      "at": "2026-12-03T13:12:53-05:00",
+      "date": "2026-12-03",
+      "index": 1,
+      "fingerprint": "7679cc82f7f3898a",
+      "symbol": "INTU",
+      "side": "buy",
+      "qty": "66",
+      "kind": "entry",
+      "max_loss": 246.84,
+      "stop": 268.52,
+      "plain": "BUY 66 INTU, market, good for today / stop-loss 268.52 / take-profit 306.80 / max loss about $246.84 if the stop fills at 268.52 (it can fill worse in a fast market)",
+      "status": "approved",
+      "reply": "yes - standing paper authorization from the account owner",
+      "paper": true,
+      "broker": "alpaca"
     }
   ]
 }
