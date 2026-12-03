@@ -1,10 +1,10 @@
 {
   "created_by": "trader-scanner",
-  "created_at": "2026-12-03T16:42:48Z",
+  "created_at": "2026-12-03T16:52:53Z",
   "mode": "orb",
-  "as_of": "2026-12-03 11:40 ET",
+  "as_of": "2026-12-03 11:50 ET",
   "universe": 8,
-  "scanned": 7,
+  "scanned": 8,
   "failed": 0,
   "unconfirmed": 0,
   "source": "yahoo",
@@ -28,6 +28,19 @@
       "or_high": 509.0,
       "or_low": 507.51,
       "pct_over": 0.1
+    },
+    {
+      "symbol": "XLF",
+      "setups": [
+        "orb"
+      ],
+      "price": 56.36,
+      "at": "9:55 AM",
+      "bar_start": "09:50",
+      "bar_index": 4,
+      "or_high": 56.35,
+      "or_low": 56.03,
+      "pct_over": 0.02
     },
     {
       "symbol": "QQQ",

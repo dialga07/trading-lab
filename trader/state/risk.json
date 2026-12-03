@@ -1,31 +1,31 @@
 {
   "date": "2026-12-03",
-  "now_new_york": "2026-12-03 11:37",
+  "now_new_york": "2026-12-03 11:53",
   "paper": true,
   "results": [
     {
       "index": 1,
-      "symbol": "MA",
+      "symbol": "DDOG",
       "side": "buy",
       "kind": "entry",
-      "amount": "1 shares",
-      "value_usd": 664.85,
-      "entry_ref": 664.85,
+      "amount": "4 shares",
+      "value_usd": 788.44,
+      "entry_ref": 197.11,
       "entry_ref_from": "plan",
-      "stop": 660.82,
-      "target": 703.72,
-      "risk_per_share": 4.03,
-      "max_loss": 4.03,
-      "reward_risk": 9.65,
-      "fingerprint": "654127eaaa0ebc33",
+      "stop": 191.18,
+      "target": 246.95,
+      "risk_per_share": 5.93,
+      "max_loss": 23.72,
+      "reward_risk": 8.4,
+      "fingerprint": "1069860125326ad3",
       "verdict": "BLOCK",
       "reasons": [
-        "cash: leaves $10,138.36 cash, under your 10% buffer of $10,167.32"
+        "cash: leaves $10,014.77 cash, under your 10% buffer of $10,167.32"
       ],
       "warnings": [],
       "info": [
-        "entry 664.85 (the plan's entry), stop 660.82, target 703.72: risk 4.03 a share",
-        "max loss $4.03 (limit $750), reward:risk 9.65 (min 1.5)"
+        "entry 197.11 (the plan's entry), stop 191.18, target 246.95: risk 5.93 a share",
+        "max loss $23.72 (limit $750), reward:risk 8.40 (min 1.5)"
       ]
     }
   ],
@@ -45,7 +45,7 @@
     "loss_at_risk": 1316.39,
     "day_trades_5d": null
   },
-  "prices_as_of": "2026-12-03T16:36:58Z",
-  "checked_at": "2026-12-03T16:37:26Z",
+  "prices_as_of": "2026-12-03T16:52:56Z",
+  "checked_at": "2026-12-03T16:53:30Z",
   "orders_file": "trader/orders.json"
 }

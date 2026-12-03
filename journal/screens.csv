@@ -47,3 +47,4 @@ date,cut,since,market,risk_mult,risk_usd,candidates,go,symbols
 2026-12-03,11:20,11:10,neutral,0.75,375.0,162,1,LNG
 2026-12-03,11:30,11:20,neutral,0.75,375.0,163,1,MA
 2026-12-03,11:40,11:30,neutral,0.75,375.0,161,0,
+2026-12-03,11:50,11:40,neutral,0.75,375.0,167,1,DDOG
