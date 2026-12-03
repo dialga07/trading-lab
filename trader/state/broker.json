@@ -1782,6 +1782,31 @@
       "qty": "30",
       "price": 526.74,
       "plain": "BUY 30 LIN at 526.74"
+    },
+    {
+      "at": "2026-12-03T09:54:40-05:00",
+      "date": "2026-12-03",
+      "index": 2,
+      "fingerprint": "5a8d0a87294b642b",
+      "symbol": "KO",
+      "side": "buy",
+      "plain": "BUY 264 KO, market, good for today / stop-loss 93.91 / take-profit 99.74 / max loss about $158.40 if the stop fills at 93.91 (it can fill worse in a fast market)",
+      "status": "placed",
+      "qty": "264",
+      "kind": "entry",
+      "max_loss": 158.4,
+      "stop": 93.91,
+      "broker_order_id": "7064f611-d2ea-4f9e-af94-3607de04f174"
+    },
+    {
+      "at": "2026-12-03T09:54:40-05:00",
+      "date": "2026-12-03",
+      "status": "filled",
+      "symbol": "KO",
+      "side": "buy",
+      "qty": "264",
+      "price": 94.53,
+      "plain": "BUY 264 KO at 94.53"
     }
   ]
 }

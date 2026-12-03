@@ -6634,3 +6634,6 @@ date,symbol,reason
 2026-12-03,CAH,"one share of CAH costs $268.62, more than your cash limit (cash $10,152.10 in trader/portfolio.json minus the $10,000 buffer = $152.10 / 268"
 2026-12-03,TMUS,"one share of TMUS costs $171.05, more than your cash limit (cash $10,152.10 in trader/portfolio.json minus the $10,000 buffer = $152.10 / 17"
 2026-12-03,SYK,"one share of SYK costs $314.94, more than your cash limit (cash $10,152.10 in trader/portfolio.json minus the $10,000 buffer = $152.10 / 314"
+2026-12-03,CSCO,"preflight NO-GO: D3 value $25726 is over the $25000 order cap (IEX ask 111.85 vs bid 108.14, wide quote, twice)"
+2026-12-03,ABNB,"preflight NO-GO: D4 at 182.90 reward:risk is 1.35, under 1.5: the move already ran"
+2026-12-03,TJX,"trader-risk BLOCK: cash would fall under the 10% buffer"
