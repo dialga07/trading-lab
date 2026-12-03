@@ -1,32 +1,32 @@
 {
   "created_by": "trader-budget",
-  "created_at": "2026-12-03T17:53:07Z",
+  "created_at": "2026-12-03T18:04:30Z",
   "status": "proposed",
   "paper": true,
   "note": "Proposals only. Nothing is placed until trader-risk passes each order and you say yes to it in the chat.",
   "source": "scripts/screen_candidates.py 2026-12-03",
   "orders": [
     {
-      "symbol": "BE",
+      "symbol": "GE",
       "side": "buy",
-      "qty": "72",
+      "qty": "73",
       "type": "market",
       "time_in_force": "day",
       "order_class": "bracket",
-      "take_profit_limit_price": "266.27",
-      "stop_loss_stop_price": "230.30",
-      "why": "orb-late on BE: 72 shares, bound by your $250 max loss per trade (72 x 3.44 = $247.68 at the stop)",
+      "take_profit_limit_price": "362.48",
+      "stop_loss_stop_price": "338.17",
+      "why": "orb-late on GE: 73 shares, bound by your position cap (73 x 2.41 = $175.93 at the stop)",
       "plan": {
-        "entry": 233.74,
-        "stop": 230.3,
-        "target": 266.27,
-        "risk_per_share": 3.44,
-        "max_loss": 247.68,
+        "entry": 340.58,
+        "stop": 338.17,
+        "target": 362.48,
+        "risk_per_share": 2.41,
+        "max_loss": 175.93,
         "setup": "orb-late",
-        "entry_time": "12:50 PM",
+        "entry_time": "1:00 PM",
         "flat_by": "15:55"
       },
-      "client_order_id": "tl-20261203-BE-1"
+      "client_order_id": "tl-20261203-GE-1"
     }
   ]
 }

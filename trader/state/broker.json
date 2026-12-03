@@ -2201,6 +2201,23 @@
       "reply": "yes - standing paper authorization from the account owner",
       "paper": true,
       "broker": "alpaca"
+    },
+    {
+      "at": "2026-12-03T13:05:01-05:00",
+      "date": "2026-12-03",
+      "index": 1,
+      "fingerprint": "50ec112f9b47d213",
+      "symbol": "GE",
+      "side": "buy",
+      "qty": "73",
+      "kind": "entry",
+      "max_loss": 175.93,
+      "stop": 338.17,
+      "plain": "BUY 73 GE, market, good for today / stop-loss 338.17 / take-profit 362.48 / max loss about $175.93 if the stop fills at 338.17 (it can fill worse in a fast market)",
+      "status": "approved",
+      "reply": "yes - standing paper authorization from the account owner",
+      "paper": true,
+      "broker": "alpaca"
     }
   ]
 }
