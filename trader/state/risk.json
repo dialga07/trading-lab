@@ -1,96 +1,51 @@
 {
   "date": "2026-12-03",
-  "now_new_york": "2026-12-03 11:15",
+  "now_new_york": "2026-12-03 11:23",
   "paper": true,
   "results": [
     {
       "index": 1,
-      "symbol": "SPCX",
-      "side": "buy",
-      "kind": "entry",
-      "amount": "177 shares",
-      "value_usd": 24875.58,
-      "entry_ref": 140.54,
-      "entry_ref_from": "plan",
-      "stop": 139.25,
-      "target": 153.44,
-      "risk_per_share": 1.29,
-      "max_loss": 228.33,
-      "reward_risk": 10.0,
-      "fingerprint": "7820576abf2bd4cb",
-      "verdict": "PASS",
-      "reasons": [],
-      "warnings": [],
-      "info": [
-        "entry 140.54 (the plan's entry), stop 139.25, target 153.44: risk 1.29 a share",
-        "max loss $228.33 (limit $750), reward:risk 10.00 (min 1.5)"
-      ]
-    },
-    {
-      "index": 2,
-      "symbol": "GOOGL",
+      "symbol": "LNG",
       "side": "buy",
       "kind": "entry",
       "amount": "2 shares",
-      "value_usd": 582.92,
-      "entry_ref": 291.46,
+      "value_usd": 652.28,
+      "entry_ref": 326.14,
       "entry_ref_from": "plan",
-      "stop": 290.09,
-      "target": 305.16,
-      "risk_per_share": 1.37,
-      "max_loss": 2.74,
-      "reward_risk": 10.0,
-      "fingerprint": "29df65a3f62f7c76",
+      "stop": 324.02,
+      "target": 345.14,
+      "risk_per_share": 2.12,
+      "max_loss": 4.24,
+      "reward_risk": 8.96,
+      "fingerprint": "ec32b028115d1680",
       "verdict": "BLOCK",
       "reasons": [
-        "cash: leaves $10,158.34 cash, under your 10% buffer of $10,167.32"
+        "cash: leaves $10,150.93 cash, under your 10% buffer of $10,167.32"
       ],
       "warnings": [],
       "info": [
-        "entry 291.46 (the plan's entry), stop 290.09, target 305.16: risk 1.37 a share",
-        "max loss $2.74 (limit $750), reward:risk 10.00 (min 1.5)"
-      ]
-    },
-    {
-      "index": 3,
-      "symbol": "CRCL",
-      "side": "buy",
-      "kind": "entry",
-      "amount": "3 shares",
-      "value_usd": 142.05,
-      "entry_ref": 47.35,
-      "entry_ref_from": "plan",
-      "stop": 46.29,
-      "target": 57.95,
-      "risk_per_share": 1.06,
-      "max_loss": 3.18,
-      "reward_risk": 10.0,
-      "fingerprint": "92bc93b017671da3",
-      "verdict": "PASS",
-      "reasons": [],
-      "warnings": [],
-      "info": [
-        "entry 47.35 (the plan's entry), stop 46.29, target 57.95: risk 1.06 a share",
-        "max loss $3.18 (limit $750), reward:risk 10.00 (min 1.5)"
+        "entry 326.14 (the plan's entry), stop 324.02, target 345.14: risk 2.12 a share",
+        "max loss $4.24 (limit $750), reward:risk 8.96 (min 1.5)"
       ]
     }
   ],
-  "pass": 2,
+  "pass": 0,
   "block": 1,
   "warnings": [
     "no price for ACN: valued at its cost basis $25,029.78",
     "no price for LIN: valued at its cost basis $15,802.20",
     "no price for KO: valued at its cost basis $24,955.92",
-    "no price for IBM: valued at its cost basis $268.50"
+    "no price for IBM: valued at its cost basis $268.50",
+    "no price for SPCX: valued at its cost basis $24,813.63"
   ],
-  "cash_after": 10599.21,
+  "cash_after": 10803.21,
   "today": {
-    "orders_placed": 8,
-    "entries_placed": 8,
-    "loss_at_risk": 1088.06,
+    "orders_placed": 9,
+    "entries_placed": 9,
+    "loss_at_risk": 1316.39,
     "day_trades_5d": null
   },
-  "prices_as_of": "2026-12-03T16:14:02Z",
-  "checked_at": "2026-12-03T16:15:29Z",
+  "prices_as_of": "2026-12-03T16:22:52Z",
+  "checked_at": "2026-12-03T16:23:12Z",
   "orders_file": "trader/orders.json"
 }

@@ -1,76 +1,32 @@
 {
   "created_by": "trader-budget",
-  "created_at": "2026-12-03T16:14:02Z",
+  "created_at": "2026-12-03T16:22:52Z",
   "status": "proposed",
   "paper": true,
   "note": "Proposals only. Nothing is placed until trader-risk passes each order and you say yes to it in the chat.",
   "source": "scripts/screen_candidates.py 2026-12-03",
   "orders": [
     {
-      "symbol": "SPCX",
-      "side": "buy",
-      "qty": "177",
-      "type": "market",
-      "time_in_force": "day",
-      "order_class": "bracket",
-      "take_profit_limit_price": "153.44",
-      "stop_loss_stop_price": "139.25",
-      "why": "orb-late on SPCX: 177 shares, bound by your position cap (177 x 1.29 = $228.33 at the stop)",
-      "plan": {
-        "entry": 140.54,
-        "stop": 139.25,
-        "target": 153.44,
-        "risk_per_share": 1.29,
-        "max_loss": 228.33,
-        "setup": "orb-late",
-        "entry_time": "11:05 AM",
-        "flat_by": "15:55"
-      },
-      "client_order_id": "tl-20261203-SPCX-1"
-    },
-    {
-      "symbol": "GOOGL",
+      "symbol": "LNG",
       "side": "buy",
       "qty": "2",
       "type": "market",
       "time_in_force": "day",
       "order_class": "bracket",
-      "take_profit_limit_price": "305.16",
-      "stop_loss_stop_price": "290.09",
-      "why": "orb-late on GOOGL: 2 shares, bound by your cash after the buffer (2 x 1.37 = $2.74 at the stop)",
+      "take_profit_limit_price": "345.14",
+      "stop_loss_stop_price": "324.02",
+      "why": "orb-late on LNG: 2 shares, bound by your cash after the buffer (2 x 2.12 = $4.24 at the stop)",
       "plan": {
-        "entry": 291.46,
-        "stop": 290.09,
-        "target": 305.16,
-        "risk_per_share": 1.37,
-        "max_loss": 2.74,
+        "entry": 326.14,
+        "stop": 324.02,
+        "target": 345.14,
+        "risk_per_share": 2.12,
+        "max_loss": 4.24,
         "setup": "orb-late",
-        "entry_time": "11:05 AM",
+        "entry_time": "11:20 AM",
         "flat_by": "15:55"
       },
-      "client_order_id": "tl-20261203-GOOGL-1"
-    },
-    {
-      "symbol": "CRCL",
-      "side": "buy",
-      "qty": "3",
-      "type": "market",
-      "time_in_force": "day",
-      "order_class": "bracket",
-      "take_profit_limit_price": "57.95",
-      "stop_loss_stop_price": "46.29",
-      "why": "orb-late on CRCL: 3 shares, bound by your cash after the buffer (3 x 1.06 = $3.18 at the stop)",
-      "plan": {
-        "entry": 47.35,
-        "stop": 46.29,
-        "target": 57.95,
-        "risk_per_share": 1.06,
-        "max_loss": 3.18,
-        "setup": "orb-late",
-        "entry_time": "11:05 AM",
-        "flat_by": "15:55"
-      },
-      "client_order_id": "tl-20261203-CRCL-1"
+      "client_order_id": "tl-20261203-LNG-1"
     }
   ]
 }
