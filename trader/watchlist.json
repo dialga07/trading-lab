@@ -1,12 +1,12 @@
 {
   "created_by": "trader-scanner",
-  "created_at": "2026-12-03T17:11:53Z",
+  "created_at": "2026-12-03T17:21:29Z",
   "mode": "orb",
-  "as_of": "2026-12-03 12:10 ET",
+  "as_of": "2026-12-03 12:20 ET",
   "universe": 5920,
-  "scanned": 1465,
+  "scanned": 1401,
   "failed": 0,
-  "unconfirmed": 1040,
+  "unconfirmed": 998,
   "source": "yahoo",
   "or_minutes": 15,
   "interval": "5m",
@@ -459,6 +459,19 @@
       "pct_over": 0.03
     },
     {
+      "symbol": "CRS",
+      "setups": [
+        "orb"
+      ],
+      "price": 301.7,
+      "at": "9:55 AM",
+      "bar_start": "09:50",
+      "bar_index": 4,
+      "or_high": 300.05,
+      "or_low": 295.83,
+      "pct_over": 0.55
+    },
+    {
       "symbol": "ETN",
       "setups": [
         "orb"
@@ -719,19 +732,6 @@
       "pct_over": 0.0
     },
     {
-      "symbol": "NXPI",
-      "setups": [
-        "orb"
-      ],
-      "price": 268.65,
-      "at": "10:00 AM",
-      "bar_start": "09:55",
-      "bar_index": 5,
-      "or_high": 268.27,
-      "or_low": 259.0,
-      "pct_over": 0.14
-    },
-    {
       "symbol": "RBRK",
       "setups": [
         "orb"
@@ -756,19 +756,6 @@
       "or_high": 97.83,
       "or_low": 93.75,
       "pct_over": 0.37
-    },
-    {
-      "symbol": "STM",
-      "setups": [
-        "orb"
-      ],
-      "price": 43.4,
-      "at": "10:00 AM",
-      "bar_start": "09:55",
-      "bar_index": 5,
-      "or_high": 43.31,
-      "or_low": 42.88,
-      "pct_over": 0.22
     },
     {
       "symbol": "TENB",
@@ -1213,19 +1200,6 @@
       "pct_over": 0.04
     },
     {
-      "symbol": "ASX",
-      "setups": [
-        "orb"
-      ],
-      "price": 35.62,
-      "at": "10:20 AM",
-      "bar_start": "10:15",
-      "bar_index": 9,
-      "or_high": 35.39,
-      "or_low": 34.76,
-      "pct_over": 0.64
-    },
-    {
       "symbol": "CBRS",
       "setups": [
         "orb"
@@ -1573,7 +1547,7 @@
       "bar_start": "10:35",
       "bar_index": 13,
       "or_high": 273.64,
-      "or_low": 265.05,
+      "or_low": 260.0,
       "pct_over": 0.08
     },
     {
@@ -2095,6 +2069,19 @@
       "or_high": 302.47,
       "or_low": 294.53,
       "pct_over": 0.07
+    },
+    {
+      "symbol": "SPOT",
+      "setups": [
+        "orb"
+      ],
+      "price": 630.31,
+      "at": "12:20 PM",
+      "bar_start": "12:15",
+      "bar_index": 33,
+      "or_high": 629.33,
+      "or_low": 618.26,
+      "pct_over": 0.16
     }
   ]
 }

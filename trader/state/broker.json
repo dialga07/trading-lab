@@ -2153,6 +2153,37 @@
       "qty": "1",
       "price": 270.62,
       "plain": "SELL 1 IBM at 270.62"
+    },
+    {
+      "at": "2026-12-03T12:23:29-05:00",
+      "date": "2026-12-03",
+      "index": 1,
+      "fingerprint": "627c41dfec6ad98a",
+      "symbol": "SPOT",
+      "side": "buy",
+      "qty": "38",
+      "kind": "entry",
+      "max_loss": 247.76,
+      "stop": 623.79,
+      "plain": "BUY 38 SPOT, market, good for today / stop-loss 623.79 / take-profit 695.51 / max loss about $247.76 if the stop fills at 623.79 (it can fill worse in a fast market)",
+      "status": "approved",
+      "reply": "yes - standing paper authorization from the account owner",
+      "paper": true,
+      "broker": "alpaca"
+    },
+    {
+      "at": "2026-12-03T12:23:40-05:00",
+      "date": "2026-12-03",
+      "index": 1,
+      "fingerprint": "627c41dfec6ad98a",
+      "symbol": "SPOT",
+      "side": "buy",
+      "plain": "BUY 38 SPOT, market, good for today / stop-loss 623.79 / take-profit 695.51 / max loss about $247.76 if the stop fills at 623.79 (it can fill worse in a fast market)",
+      "status": "denied",
+      "qty": "38",
+      "kind": "entry",
+      "max_loss": 247.76,
+      "stop": 623.79
     }
   ]
 }

@@ -1,51 +1,47 @@
 {
   "date": "2026-12-03",
-  "now_new_york": "2026-12-03 11:53",
+  "now_new_york": "2026-12-03 12:23",
   "paper": true,
   "results": [
     {
       "index": 1,
-      "symbol": "DDOG",
+      "symbol": "SPOT",
       "side": "buy",
       "kind": "entry",
-      "amount": "4 shares",
-      "value_usd": 788.44,
-      "entry_ref": 197.11,
+      "amount": "38 shares",
+      "value_usd": 23951.78,
+      "entry_ref": 630.31,
       "entry_ref_from": "plan",
-      "stop": 191.18,
-      "target": 246.95,
-      "risk_per_share": 5.93,
-      "max_loss": 23.72,
-      "reward_risk": 8.4,
-      "fingerprint": "1069860125326ad3",
-      "verdict": "BLOCK",
-      "reasons": [
-        "cash: leaves $10,014.77 cash, under your 10% buffer of $10,167.32"
-      ],
+      "stop": 623.79,
+      "target": 695.51,
+      "risk_per_share": 6.52,
+      "max_loss": 247.76,
+      "reward_risk": 10.0,
+      "fingerprint": "627c41dfec6ad98a",
+      "verdict": "PASS",
+      "reasons": [],
       "warnings": [],
       "info": [
-        "entry 197.11 (the plan's entry), stop 191.18, target 246.95: risk 5.93 a share",
-        "max loss $23.72 (limit $750), reward:risk 8.40 (min 1.5)"
+        "entry 630.31 (the plan's entry), stop 623.79, target 695.51: risk 6.52 a share",
+        "max loss $247.76 (limit $750), reward:risk 10.00 (min 1.5)"
       ]
     }
   ],
-  "pass": 0,
-  "block": 1,
+  "pass": 1,
+  "block": 0,
   "warnings": [
     "no price for ACN: valued at its cost basis $25,029.78",
     "no price for LIN: valued at its cost basis $15,802.20",
-    "no price for KO: valued at its cost basis $24,955.92",
-    "no price for IBM: valued at its cost basis $268.50",
-    "no price for SPCX: valued at its cost basis $24,813.63"
+    "no price for KO: valued at its cost basis $24,955.92"
   ],
-  "cash_after": 10803.21,
+  "cash_after": 11767.53,
   "today": {
     "orders_placed": 9,
     "entries_placed": 9,
     "loss_at_risk": 1316.39,
     "day_trades_5d": null
   },
-  "prices_as_of": "2026-12-03T16:52:56Z",
-  "checked_at": "2026-12-03T16:53:30Z",
+  "prices_as_of": "2026-12-03T17:22:41Z",
+  "checked_at": "2026-12-03T17:23:16Z",
   "orders_file": "trader/orders.json"
 }
