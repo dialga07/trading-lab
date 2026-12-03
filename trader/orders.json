@@ -1,32 +1,32 @@
 {
   "created_by": "trader-budget",
-  "created_at": "2026-12-03T15:53:08Z",
+  "created_at": "2026-12-03T16:05:07Z",
   "status": "proposed",
   "paper": true,
   "note": "Proposals only. Nothing is placed until trader-risk passes each order and you say yes to it in the chat.",
   "source": "scripts/screen_candidates.py 2026-12-03",
   "orders": [
     {
-      "symbol": "NTAP",
+      "symbol": "COIN",
       "side": "buy",
-      "qty": "1",
+      "qty": "3",
       "type": "market",
       "time_in_force": "day",
       "order_class": "bracket",
-      "take_profit_limit_price": "192.80",
-      "stop_loss_stop_price": "170.47",
-      "why": "orb-late on NTAP: 1 shares, bound by your cash after the buffer (1 x 2.03 = $2.03 at the stop)",
+      "take_profit_limit_price": "130.50",
+      "stop_loss_stop_price": "97.61",
+      "why": "orb-late on COIN: 3 shares, bound by your cash after the buffer (3 x 3.51 = $10.53 at the stop)",
       "plan": {
-        "entry": 172.5,
-        "stop": 170.47,
-        "target": 192.8,
-        "risk_per_share": 2.03,
-        "max_loss": 2.03,
+        "entry": 101.12,
+        "stop": 97.61,
+        "target": 130.5,
+        "risk_per_share": 3.51,
+        "max_loss": 10.53,
         "setup": "orb-late",
-        "entry_time": "10:50 AM",
+        "entry_time": "11:00 AM",
         "flat_by": "15:55"
       },
-      "client_order_id": "tl-20261203-NTAP-1"
+      "client_order_id": "tl-20261203-COIN-1"
     }
   ]
 }

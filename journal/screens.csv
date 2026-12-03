@@ -42,3 +42,4 @@ date,cut,since,market,risk_mult,risk_usd,candidates,go,symbols
 2026-12-03,10:30,10:20,neutral,0.75,375.0,140,1,QCOM
 2026-12-03,10:40,10:30,neutral,0.75,375.0,144,2,TSM CRWV
 2026-12-03,10:50,10:40,neutral,0.75,375.0,151,1,NTAP
+2026-12-03,11:00,10:50,neutral,0.75,375.0,154,1,COIN

@@ -1,31 +1,31 @@
 {
   "date": "2026-12-03",
-  "now_new_york": "2026-12-03 10:53",
+  "now_new_york": "2026-12-03 11:05",
   "paper": true,
   "results": [
     {
       "index": 1,
-      "symbol": "NTAP",
+      "symbol": "COIN",
       "side": "buy",
       "kind": "entry",
-      "amount": "1 shares",
-      "value_usd": 172.5,
-      "entry_ref": 172.5,
+      "amount": "3 shares",
+      "value_usd": 303.36,
+      "entry_ref": 101.12,
       "entry_ref_from": "plan",
-      "stop": 170.47,
-      "target": 192.8,
-      "risk_per_share": 2.03,
-      "max_loss": 2.03,
-      "reward_risk": 10.0,
-      "fingerprint": "b5b04001e4a93e72",
+      "stop": 97.61,
+      "target": 130.5,
+      "risk_per_share": 3.51,
+      "max_loss": 10.53,
+      "reward_risk": 8.37,
+      "fingerprint": "134dbbe148d5dcfe",
       "verdict": "BLOCK",
       "reasons": [
-        "cash: leaves $10,040.18 cash, under your 10% buffer of $10,106.89"
+        "cash: leaves $10,082.95 cash, under your 10% buffer of $10,106.84"
       ],
       "warnings": [],
       "info": [
-        "entry 172.50 (the plan's entry), stop 170.47, target 192.80: risk 2.03 a share",
-        "max loss $2.03 (limit $750), reward:risk 10.00 (min 1.5)"
+        "entry 101.12 (the plan's entry), stop 97.61, target 130.50: risk 3.51 a share",
+        "max loss $10.53 (limit $750), reward:risk 8.37 (min 1.5)"
       ]
     }
   ],
@@ -36,18 +36,17 @@
     "no price for LIN: valued at its cost basis $15,802.20",
     "no price for KO: valued at its cost basis $24,955.92",
     "no price for IBM: valued at its cost basis $268.50",
-    "no price for PG: valued at its cost basis $174.08",
     "no price for AMD: valued at its cost basis $24,249.48",
     "no price for TSM: valued at its cost basis $376.24"
   ],
-  "cash_after": 10212.68,
+  "cash_after": 10386.31,
   "today": {
     "orders_placed": 8,
     "entries_placed": 8,
     "loss_at_risk": 1088.06,
     "day_trades_5d": null
   },
-  "prices_as_of": "2026-12-03T15:53:08Z",
-  "checked_at": "2026-12-03T15:53:57Z",
+  "prices_as_of": "2026-12-03T16:05:07Z",
+  "checked_at": "2026-12-03T16:05:43Z",
   "orders_file": "trader/orders.json"
 }
