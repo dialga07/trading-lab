@@ -2064,6 +2064,16 @@
       "qty": "1",
       "price": 379.25,
       "plain": "SELL 1 TSM at 379.25"
+    },
+    {
+      "at": "2026-12-03T11:14:00-05:00",
+      "date": "2026-12-03",
+      "status": "filled",
+      "symbol": "AMD",
+      "side": "sell",
+      "qty": "51",
+      "price": 487.28,
+      "plain": "SELL 51 AMD at 487.28"
     }
   ]
 }

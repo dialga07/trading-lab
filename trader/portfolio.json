@@ -1,5 +1,5 @@
 {
-  "cash": 10765.56,
+  "cash": 35616.84,
   "positions": [
     {
       "ticker": "ACN",
@@ -46,18 +46,6 @@
           "date": "2026-12-03",
           "shares": 1.0,
           "cost": 268.5
-        }
-      ]
-    },
-    {
-      "ticker": "AMD",
-      "shares": 51.0,
-      "lots": [
-        {
-          "id": "AMD-1",
-          "date": "2026-12-03",
-          "shares": 51.0,
-          "cost": 24249.48
         }
       ]
     }
