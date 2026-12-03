@@ -1,5 +1,5 @@
 {
-  "cash": 10212.68,
+  "cash": 10386.31,
   "positions": [
     {
       "ticker": "ACN",
@@ -46,18 +46,6 @@
           "date": "2026-12-03",
           "shares": 1.0,
           "cost": 268.5
-        }
-      ]
-    },
-    {
-      "ticker": "PG",
-      "shares": 1.0,
-      "lots": [
-        {
-          "id": "PG-1",
-          "date": "2026-12-03",
-          "shares": 1.0,
-          "cost": 174.08
         }
       ]
     },
