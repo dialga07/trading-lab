@@ -50,3 +50,13 @@ take whole shares, so a fractional position cannot have a broker-held stop (only
 (Dec 7-11). Option B (fractional for stocks above the per-trade limit, watched stop
 checked first every run, counted at double risk against the 40% cap) can be tried
 in a later live week if the owner asks.
+
+## 2026-12-03: short interest as a tag (data only, no rule change)
+Idea (owner, from AMPX: ~16% of float sold short): a breakout in a heavily shorted
+stock may run further because shorts have to buy back. It may also just be a weaker
+company. Untested, and short interest is only published twice a month.
+Proposal: record each trade's short interest % of float in its notes (e.g.
+"si=16%"), with nothing else changed. After 50+ trades, compare trades in stocks
+above 10% short with the rest (win rate, average $). Only if the high-short group is
+clearly better, propose a rule (e.g. a bigger risk multiplier), which would restart
+the trade count. Status: waiting for the owner's yes to start recording.
