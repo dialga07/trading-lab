@@ -83,5 +83,5 @@ $500 risk after costs:
 | 10:30 | +$21 (48% win) | -$91 (41% win) |
 | 11:30 | +$4 (47% win) | -$35 (46% win) |
 Macro days were worse at every scan time. Only 8 days, so not proof, but
-consistent. Decision: keep rule 10 (no entries on NFP/CPI/Fed days). Re-test when
+consistent. Recommendation (owner decides): keep rule 10 (no entries on NFP/CPI/Fed days). Re-test when
 more macro days are in the data.
