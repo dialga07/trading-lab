@@ -60,3 +60,13 @@ Proposal: record each trade's short interest % of float in its notes (e.g.
 above 10% short with the rest (win rate, average $). Only if the high-short group is
 clearly better, propose a rule (e.g. a bigger risk multiplier), which would restart
 the trade count. Status: waiting for the owner's yes to start recording.
+
+## 2026-12-04: wide IEX quotes block good setups (needs the owner)
+
+On 2026-12-03, 6 GO orders (MRVL, SPOT, BE, GE, INTU, RTX) passed trader-risk but
+preflight said NO-GO only because the free IEX quote was wide (e.g. SPOT ask 650.92
+vs bid 629.38 on a 630 stock), so the loss at the stop was measured from a fake ask.
+Another 10 GO orders were blocked by the 10% cash buffer. Idea for the owner: when
+the IEX spread is over ~1%, check the price against the last trade / last 1-min bar
+close instead of the ask (keep every other preflight check). This changes which
+trades are taken, so it is not applied; backtest the skipped setups first.

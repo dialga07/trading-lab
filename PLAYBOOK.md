@@ -181,6 +181,11 @@ which trades get taken.
 
 ## Saving work (all runs)
 
+If `git pull` on main fails with "divergent branches" / "unrelated histories",
+the container's clone is shallow or stale (seen in most runs on 2026-12-03): run
+`git fetch --unshallow origin; git fetch origin main` and then
+`git merge --ff-only origin/main`; if that still fails, `git branch -f backup-local-main`
+and `git reset --hard origin/main` (only before this run has made any change).
 After every `git pull` (at the start of a run too), run
 `python3 scripts/journal_dedupe.py`: overlapping runs can leave an old "open" copy
 of a trade next to its closed copy, and this keeps only the most complete one.
