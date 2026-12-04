@@ -1,10 +1,10 @@
 {
   "created_by": "trader-scanner",
-  "created_at": "2026-12-03T20:42:24Z",
+  "created_at": "2026-12-04T20:41:59Z",
   "mode": "orb",
-  "as_of": "2026-12-03 15:40 ET",
+  "as_of": "2026-12-04 15:40 ET",
   "universe": 8,
-  "scanned": 6,
+  "scanned": 5,
   "failed": 0,
   "unconfirmed": 0,
   "source": "yahoo",
@@ -17,82 +17,17 @@
   "note": "A scan is a list of charts that match a rule, not a list of stocks to buy.",
   "hits": [
     {
-      "symbol": "DIA",
-      "setups": [
-        "orb"
-      ],
-      "price": 509.51,
-      "at": "9:55 AM",
-      "bar_start": "09:50",
-      "bar_index": 4,
-      "or_high": 509.0,
-      "or_low": 507.51,
-      "pct_over": 0.1
-    },
-    {
-      "symbol": "QQQ",
-      "setups": [
-        "orb"
-      ],
-      "price": 668.14,
-      "at": "10:00 AM",
-      "bar_start": "09:55",
-      "bar_index": 5,
-      "or_high": 667.91,
-      "or_low": 663.42,
-      "pct_over": 0.03
-    },
-    {
-      "symbol": "SPY",
-      "setups": [
-        "orb"
-      ],
-      "price": 735.73,
-      "at": "10:00 AM",
-      "bar_start": "09:55",
-      "bar_index": 5,
-      "or_high": 735.56,
-      "or_low": 732.98,
-      "pct_over": 0.02
-    },
-    {
-      "symbol": "IWM",
-      "setups": [
-        "orb"
-      ],
-      "price": 275.32,
-      "at": "10:10 AM",
-      "bar_start": "10:05",
-      "bar_index": 7,
-      "or_high": 275.24,
-      "or_low": 273.63,
-      "pct_over": 0.03
-    },
-    {
       "symbol": "SMH",
       "setups": [
         "orb"
       ],
-      "price": 464.12,
-      "at": "10:20 AM",
-      "bar_start": "10:15",
-      "bar_index": 9,
-      "or_high": 461.95,
-      "or_low": 454.75,
-      "pct_over": 0.47
-    },
-    {
-      "symbol": "XLK",
-      "setups": [
-        "orb"
-      ],
-      "price": 165.78,
-      "at": "10:20 AM",
-      "bar_start": "10:15",
-      "bar_index": 9,
-      "or_high": 165.58,
-      "or_low": 163.75,
-      "pct_over": 0.12
+      "price": 447.21,
+      "at": "2:40 PM",
+      "bar_start": "14:35",
+      "bar_index": 61,
+      "or_high": 446.79,
+      "or_low": 441.83,
+      "pct_over": 0.09
     }
   ]
 }
