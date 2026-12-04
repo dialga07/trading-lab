@@ -70,3 +70,18 @@ Another 10 GO orders were blocked by the 10% cash buffer. Idea for the owner: wh
 the IEX spread is over ~1%, check the price against the last trade / last 1-min bar
 close instead of the ask (keep every other preflight check). This changes which
 trades are taken, so it is not applied; backtest the skipped setups first.
+
+## 2026-12-04: trade macro days, just not in the hour after the news (tested: keep rule 10)
+Owner's idea: on NFP/CPI/Fed days, only skip the hour after the announcement.
+NFP and CPI come out at 8:30, so an hour later is already the 9:30 open: the idea
+means trading those days normally. Test (scratchpad macro_test.py, current exits,
+59 days Sep 4-Nov 27, 8 macro days: 3 NFP, 3 CPI, 2 Fed), average per trade at
+$500 risk after costs:
+| scan | normal days | macro days |
+|---|---|---|
+| 9:50 | -$24 (47% win) | -$49 (47% win) |
+| 10:30 | +$21 (48% win) | -$91 (41% win) |
+| 11:30 | +$4 (47% win) | -$35 (46% win) |
+Macro days were worse at every scan time. Only 8 days, so not proof, but
+consistent. Decision: keep rule 10 (no entries on NFP/CPI/Fed days). Re-test when
+more macro days are in the data.
