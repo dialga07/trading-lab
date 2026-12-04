@@ -85,3 +85,4 @@ date,status,notes
 2026-12-04,intraday 10:10 skipped - macro,"cut 10:10 since 10:00; NFP day (rule 10, morning run logged skipped - macro): no scan, no orders. Paper account checked (ACTIVE, not blocked), market open, no positions."
 2026-12-04,intraday 10:20 skipped - macro,"cut 10:20 since 10:10; NFP day (rule 10, morning run logged skipped - macro): no scan, no orders. Paper account checked (ACTIVE, not blocked), market open, no positions."
 2026-12-04,intraday 10:30 skipped - macro,"cut 10:30 since 10:20; NFP day (rule 10, morning run logged skipped - macro): no scan, no orders. Paper account checked (ACTIVE, not blocked), market open, no positions, no open day trades."
+2026-12-04,intraday 10:40 skipped - macro,"cut 10:40 since 10:30; NFP day (rule 10, morning run logged skipped - macro): no scan, no orders. Paper account checked (ACTIVE, not blocked), market open, no positions, no open day trades."
