@@ -32,7 +32,7 @@ Do every step even on a quiet day, and always end by committing and pushing.
    high_close=fill, stop_order_id). Stop when `size` answers NO.
 4. Scan:
    `python3 $S/trader-scanner/scan.py orb --at 09:50` and
-   `python3 $S/trader-scanner/scan.py orb --at 09:50 --symbols SPY,QQQ,IWM,DIA,XLK,XLF,XLE,SMH --out trader/etf_hits.json --min-volume 0`.
+   `python3 $S/trader-scanner/scan.py orb --at 09:50 --symbols SPY,QQQ,IWM,DIA,XLK,XLF,XLE,SMH,TSLL,NVDL,SOXL,TQQQ,UPRO,SPXL,TNA,TECL,FAS,LABU,CONL,MSTU --out trader/etf_hits.json --min-volume 0`.
    The cutoff is always 9:50 (RULES.md step 4), even if the run starts late.
    Exit code 1 with "No chart closed above its opening-range high" means no
    breakouts, not an error: log `no setups` and finish normally.
@@ -96,6 +96,7 @@ and never buy a symbol another run already holds or has an open order for.
   before trader-risk runs (otherwise it blocks everything on stale cash).
 - Skip A step 3c (swing buys happen in the morning run only).
 - Step 4: `scan.py orb --at CUT` (both scans, ETF hits to `trader/etf_hits.json`).
+  Use the same ETF list as A step 4 (index ETFs plus the leveraged ETFs, RULES step 1b).
 - Step 5: `screen_candidates.py ... --cash CASH --cutoff auto --since auto --write`.
 - Steps 6-8 as written; stocks already traded today are refused by preflight D6.
 - Journal rows use setup `orb-late` (from `trader/screen.json`), so stats can

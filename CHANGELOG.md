@@ -1,5 +1,13 @@
 # Rule changes
 
+## 2026-12-07 (owner: leveraged ETFs "as a new variable to the test", no restart)
+
+- **Leveraged ETFs added to the scan** (RULES 1b), paper and live: TSLL, NVDL, SOXL,
+  TQQQ, UPRO, SPXL, TNA, TECL, FAS, LABU, CONL, MSTU. Same rules and sizing; skip on
+  the underlying's earnings; never together with their own underlying; tagged `lev`.
+- **Count not restarted** (owner's choice): stats.py prints a separate line for `lev`
+  trades vs everything else so the variable can be judged at the reviews.
+
 ## 2026-12-07 (owner: "live test today")
 
 - **First live week authorized:** Mon Dec 7 to Fri Dec 11, MCP account ...9037,

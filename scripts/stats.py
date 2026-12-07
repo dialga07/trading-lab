@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Pass/fail report for the frozen v1 test. Reads journal/trades.csv."""
-import csv, math, os, sys
+import re, csv, math, os, sys
 from collections import defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -45,6 +45,12 @@ def main():
           % (100.0 * wins / n, SLIP, mean, lo, hi))
     print("total %+.2fR, max drawdown %.2fR, months %d (%d profitable)"
           % (eq, dd, len(months), good_months))
+    lev = [x for r, x in zip(rows, rs) if re.search(r"\blev\b", r.get("notes") or "")]
+    if lev:   # RULES 1b: leveraged ETFs are a test variable inside the count
+        rest = [x for r, x in zip(rows, rs) if not re.search(r"\blev\b", r.get("notes") or "")]
+        line = lambda xs: "%d trades, win %.0f%%, mean %+.3fR, $%+.0f" % (
+            len(xs), 100.0 * sum(1 for x in xs if x > 0) / len(xs), sum(xs) / len(xs), 500 * sum(xs)) if xs else "none"
+        print("  leveraged ETFs (lev): %s | everything else: %s" % (line(lev), line(rest)))
     tests = [
         ("sample (>=200 trades, >=3 months)", n >= 200 and len(months) >= 3),
         ("edge (mean > +0.20R)", mean > 0.20),

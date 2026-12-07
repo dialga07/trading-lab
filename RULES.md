@@ -23,6 +23,14 @@ kept in the journal but not counted. See `CHANGELOG.md`.)
 
 1. **Universe:** US common stocks from `trader/universe.txt` ($5+), plus the ETFs
    SPY, QQQ, IWM, DIA, XLK, XLF, XLE, SMH.
+1b. **Leveraged ETFs (test variable, owner 2026-12-07):** also scan TSLL, NVDL,
+   SOXL, TQQQ, UPRO, SPXL, TNA, TECL, FAS, LABU, CONL, MSTU (2x/3x long, bought with
+   cash, never inverse). Same rules, sizing and stops as any other pick; the stop
+   distance already caps the $ risk. Extra skips: when the underlying reports earnings
+   (TSLL TSLA, NVDL NVDA, CONL COIN, MSTU MSTR), and never hold a leveraged ETF together
+   with its own underlying. Write `lev` in the trade's notes. They stay in the v2 count
+   (no restart); `stats.py` shows them on a separate line so their effect can be judged.
+   Backtest (Sep-Nov, 9:50, current exits): 87 trades, 52% win, about +0.36R a trade.
 2. **Setup:** 15-minute opening-range breakout (`scan.py orb`), long only.
 3. **Selection:** the breakout hits, most traded first (price x volume). Skip a
    name if any of these is true:
