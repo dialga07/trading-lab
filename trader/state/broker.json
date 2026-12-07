@@ -3038,6 +3038,31 @@
       "qty": "416",
       "price": 13.77,
       "plain": "BUY 416 APLD at 13.77"
+    },
+    {
+      "at": "2026-12-07T10:44:16-05:00",
+      "date": "2026-12-07",
+      "index": 2,
+      "fingerprint": "5473df00173a72a5",
+      "symbol": "DELL",
+      "side": "buy",
+      "plain": "BUY 21 DELL, market, good for today / stop-loss 326.84 / take-profit 423.97 / max loss about $185.43 if the stop fills at 326.84 (it can fill worse in a fast market)",
+      "status": "placed",
+      "qty": "21",
+      "kind": "entry",
+      "max_loss": 185.43,
+      "stop": 326.84,
+      "broker_order_id": "b95c973a-299e-4b4e-b2db-186965fd5a82"
+    },
+    {
+      "at": "2026-12-07T10:44:16-05:00",
+      "date": "2026-12-07",
+      "status": "filled",
+      "symbol": "DELL",
+      "side": "buy",
+      "qty": "21",
+      "price": 333.83,
+      "plain": "BUY 21 DELL at 333.83"
     }
   ]
 }

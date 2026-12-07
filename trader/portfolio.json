@@ -1,5 +1,5 @@
 {
-  "cash": 24464.07,
+  "cash": 17453.64,
   "positions": [
     {
       "ticker": "APP",
@@ -82,6 +82,18 @@
           "date": "2026-12-07",
           "shares": 416.0,
           "cost": 5728.32
+        }
+      ]
+    },
+    {
+      "ticker": "DELL",
+      "shares": 21.0,
+      "lots": [
+        {
+          "id": "DELL-1",
+          "date": "2026-12-07",
+          "shares": 21.0,
+          "cost": 7010.43
         }
       ]
     }
