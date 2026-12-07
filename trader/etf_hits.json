@@ -1,10 +1,10 @@
 {
   "created_by": "trader-scanner",
-  "created_at": "2026-12-07T19:52:07Z",
+  "created_at": "2026-12-07T20:03:53Z",
   "mode": "orb",
-  "as_of": "2026-12-07 14:50 ET",
+  "as_of": "2026-12-07 15:00 ET",
   "universe": 30,
-  "scanned": 21,
+  "scanned": 22,
   "failed": 0,
   "unconfirmed": 0,
   "source": "yahoo",
