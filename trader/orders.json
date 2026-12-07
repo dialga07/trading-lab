@@ -1,76 +1,32 @@
 {
   "created_by": "trader-budget",
-  "created_at": "2026-12-07T17:03:34Z",
+  "created_at": "2026-12-07T17:12:37Z",
   "status": "proposed",
   "paper": true,
   "note": "Proposals only. Nothing is placed until trader-risk passes each order and you say yes to it in the chat.",
   "source": "scripts/screen_candidates.py 2026-12-07",
   "orders": [
     {
-      "symbol": "ATI",
+      "symbol": "VALE",
       "side": "buy",
-      "qty": "73",
+      "qty": "1562",
       "type": "market",
       "time_in_force": "day",
       "order_class": "bracket",
-      "take_profit_limit_price": "215.29",
-      "stop_loss_stop_price": "196.48",
-      "why": "orb-late on ATI: 73 shares, bound by your $125 max loss per trade (73 x 1.71 = $124.83 at the stop)",
+      "take_profit_limit_price": "11.04",
+      "stop_loss_stop_price": "10.27",
+      "why": "orb-late on VALE: 1562 shares, bound by your $125 max loss per trade (1562 x 0.08 = $124.96 at the stop)",
       "plan": {
-        "entry": 198.19,
-        "stop": 196.48,
-        "target": 215.29,
-        "risk_per_share": 1.71,
-        "max_loss": 124.83,
+        "entry": 10.35,
+        "stop": 10.27,
+        "target": 11.04,
+        "risk_per_share": 0.08,
+        "max_loss": 124.96,
         "setup": "orb-late",
-        "entry_time": "12:00 PM",
+        "entry_time": "12:10 PM",
         "flat_by": "15:55"
       },
-      "client_order_id": "tl-20261207-ATI-1"
-    },
-    {
-      "symbol": "PH",
-      "side": "buy",
-      "qty": "18",
-      "type": "market",
-      "time_in_force": "day",
-      "order_class": "bracket",
-      "take_profit_limit_price": "1009.71",
-      "stop_loss_stop_price": "935.02",
-      "why": "orb-late on PH: 18 shares, bound by your $125 max loss per trade (18 x 6.79 = $122.22 at the stop)",
-      "plan": {
-        "entry": 941.81,
-        "stop": 935.02,
-        "target": 1009.71,
-        "risk_per_share": 6.79,
-        "max_loss": 122.22,
-        "setup": "orb-late",
-        "entry_time": "11:55 AM",
-        "flat_by": "15:55"
-      },
-      "client_order_id": "tl-20261207-PH-1"
-    },
-    {
-      "symbol": "ARGX",
-      "side": "buy",
-      "qty": "11",
-      "type": "market",
-      "time_in_force": "day",
-      "order_class": "bracket",
-      "take_profit_limit_price": "1262.57",
-      "stop_loss_stop_price": "1184.47",
-      "why": "orb-late on ARGX: 11 shares, bound by your cash after the buffer (11 x 7.10 = $78.10 at the stop)",
-      "plan": {
-        "entry": 1191.57,
-        "stop": 1184.47,
-        "target": 1262.57,
-        "risk_per_share": 7.1,
-        "max_loss": 78.1,
-        "setup": "orb-late",
-        "entry_time": "12:00 PM",
-        "flat_by": "15:55"
-      },
-      "client_order_id": "tl-20261207-ARGX-1"
+      "client_order_id": "tl-20261207-VALE-1"
     }
   ]
 }

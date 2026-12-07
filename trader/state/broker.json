@@ -3302,6 +3302,58 @@
       "kind": "entry",
       "max_loss": 122.22,
       "stop": 935.02
+    },
+    {
+      "at": "2026-12-07T12:11:09-05:00",
+      "date": "2026-12-07",
+      "status": "filled",
+      "symbol": "SPCX",
+      "side": "sell",
+      "qty": "48",
+      "price": 129.28,
+      "plain": "SELL 48 SPCX at 129.28"
+    },
+    {
+      "at": "2026-12-07T12:13:10-05:00",
+      "date": "2026-12-07",
+      "index": 1,
+      "fingerprint": "eb011ba68d686748",
+      "symbol": "VALE",
+      "side": "buy",
+      "qty": "1562",
+      "kind": "entry",
+      "max_loss": 124.96,
+      "stop": 10.27,
+      "plain": "BUY 1562 VALE, market, good for today / stop-loss 10.27 / take-profit 11.04 / max loss about $124.96 if the stop fills at 10.27 (it can fill worse in a fast market)",
+      "status": "approved",
+      "reply": "yes - standing paper authorization from the account owner",
+      "paper": true,
+      "broker": "alpaca"
+    },
+    {
+      "at": "2026-12-07T12:13:27-05:00",
+      "date": "2026-12-07",
+      "index": 1,
+      "fingerprint": "eb011ba68d686748",
+      "symbol": "VALE",
+      "side": "buy",
+      "plain": "BUY 1562 VALE, market, good for today / stop-loss 10.27 / take-profit 11.04 / max loss about $124.96 if the stop fills at 10.27 (it can fill worse in a fast market)",
+      "status": "placed",
+      "qty": "1562",
+      "kind": "entry",
+      "max_loss": 124.96,
+      "stop": 10.27,
+      "broker_order_id": "eefb7ca9-6b6c-42ce-abb5-04d5e0c972b8"
+    },
+    {
+      "at": "2026-12-07T12:13:27-05:00",
+      "date": "2026-12-07",
+      "status": "filled",
+      "symbol": "VALE",
+      "side": "buy",
+      "qty": "1562",
+      "price": 10.35,
+      "plain": "BUY 1562 VALE at 10.35"
     }
   ]
 }

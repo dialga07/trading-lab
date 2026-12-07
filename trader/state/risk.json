@@ -1,96 +1,51 @@
 {
   "date": "2026-12-07",
-  "now_new_york": "2026-12-07 12:04",
+  "now_new_york": "2026-12-07 12:13",
   "paper": true,
   "results": [
     {
       "index": 1,
-      "symbol": "ATI",
+      "symbol": "VALE",
       "side": "buy",
       "kind": "entry",
-      "amount": "73 shares",
-      "value_usd": 14467.87,
-      "entry_ref": 198.19,
+      "amount": "1562 shares",
+      "value_usd": 16166.7,
+      "entry_ref": 10.35,
       "entry_ref_from": "plan",
-      "stop": 196.48,
-      "target": 215.29,
-      "risk_per_share": 1.71,
-      "max_loss": 124.83,
-      "reward_risk": 10.0,
-      "fingerprint": "c4447e2a9754aa9b",
+      "stop": 10.27,
+      "target": 11.04,
+      "risk_per_share": 0.08,
+      "max_loss": 124.96,
+      "reward_risk": 8.62,
+      "fingerprint": "eb011ba68d686748",
       "verdict": "PASS",
       "reasons": [],
       "warnings": [],
       "info": [
-        "entry 198.19 (the plan's entry), stop 196.48, target 215.29: risk 1.71 a share",
-        "max loss $124.83 (limit $750), reward:risk 10.00 (min 1.5)"
-      ]
-    },
-    {
-      "index": 2,
-      "symbol": "PH",
-      "side": "buy",
-      "kind": "entry",
-      "amount": "18 shares",
-      "value_usd": 16952.58,
-      "entry_ref": 941.81,
-      "entry_ref_from": "plan",
-      "stop": 935.02,
-      "target": 1009.71,
-      "risk_per_share": 6.79,
-      "max_loss": 122.22,
-      "reward_risk": 10.0,
-      "fingerprint": "5557800780b206ca",
-      "verdict": "PASS",
-      "reasons": [],
-      "warnings": [],
-      "info": [
-        "entry 941.81 (the plan's entry), stop 935.02, target 1009.71: risk 6.79 a share",
-        "max loss $122.22 (limit $750), reward:risk 10.00 (min 1.5)"
-      ]
-    },
-    {
-      "index": 3,
-      "symbol": "ARGX",
-      "side": "buy",
-      "kind": "entry",
-      "amount": "11 shares",
-      "value_usd": 13107.27,
-      "entry_ref": 1191.57,
-      "entry_ref_from": "plan",
-      "stop": 1184.47,
-      "target": 1262.57,
-      "risk_per_share": 7.1,
-      "max_loss": 78.1,
-      "reward_risk": 10.0,
-      "fingerprint": "f451564b43f0bbb3",
-      "verdict": "PASS",
-      "reasons": [],
-      "warnings": [],
-      "info": [
-        "entry 1191.57 (the plan's entry), stop 1184.47, target 1262.57: risk 7.10 a share",
-        "max loss $78.10 (limit $750), reward:risk 10.00 (min 1.5)"
+        "entry 10.35 (the plan's entry), stop 10.27, target 11.04: risk 0.08 a share",
+        "max loss $124.96 (limit $750), reward:risk 8.62 (min 1.5)"
       ]
     }
   ],
-  "pass": 3,
+  "pass": 1,
   "block": 0,
   "warnings": [
     "no price for APP: valued at its cost basis $4,858.08",
-    "no price for SPCX: valued at its cost basis $6,319.20",
     "no price for NVDA: valued at its cost basis $8,105.88",
     "no price for DELL: valued at its cost basis $7,010.43",
     "no price for SPXS: valued at its cost basis $20,541.29",
-    "no price for LABD: valued at its cost basis $207.36"
+    "no price for LABD: valued at its cost basis $207.36",
+    "no price for ATI: valued at its cost basis $14,452.54",
+    "no price for ARGX: valued at its cost basis $13,109.25"
   ],
-  "cash_after": 10464.52,
+  "cash_after": 17469.19,
   "today": {
-    "orders_placed": 15,
-    "entries_placed": 15,
-    "loss_at_risk": 2396.35,
+    "orders_placed": 17,
+    "entries_placed": 17,
+    "loss_at_risk": 2599.28,
     "day_trades_5d": null
   },
-  "prices_as_of": "2026-12-07T17:03:34Z",
-  "checked_at": "2026-12-07T17:04:07Z",
+  "prices_as_of": "2026-12-07T17:12:37Z",
+  "checked_at": "2026-12-07T17:13:03Z",
   "orders_file": "trader/orders.json"
 }
