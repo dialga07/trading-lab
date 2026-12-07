@@ -2703,6 +2703,36 @@
       "qty": "48",
       "price": 484.19,
       "plain": "BUY 48 AMGN at 484.19"
+    },
+    {
+      "at": "2026-12-07T10:11:28-05:00",
+      "date": "2026-12-07",
+      "status": "filled",
+      "symbol": "AMGN",
+      "side": "sell",
+      "qty": "48",
+      "price": 483.45,
+      "plain": "SELL 48 AMGN at 483.45"
+    },
+    {
+      "at": "2026-12-07T10:11:28-05:00",
+      "date": "2026-12-07",
+      "status": "filled",
+      "symbol": "XOM",
+      "side": "sell",
+      "qty": "139",
+      "price": 163.57,
+      "plain": "SELL 139 XOM at 163.57"
+    },
+    {
+      "at": "2026-12-07T10:11:28-05:00",
+      "date": "2026-12-07",
+      "status": "filled",
+      "symbol": "ADBE",
+      "side": "sell",
+      "qty": "38",
+      "price": 223.01,
+      "plain": "SELL 38 ADBE at 223.01"
     }
   ]
 }
