@@ -83,3 +83,4 @@ date,cut,since,market,risk_mult,risk_usd,candidates,go,symbols
 2026-12-07,11:00,10:50,bearish,0.375,187.5,115,0,
 2026-12-07,11:10,11:00,bearish,0.375,187.5,114,2,MDB LABD
 2026-12-07,11:20,11:10,bearish,0.375,187.5,114,0,
+2026-12-07,11:30,11:20,bearish,0.375,187.5,111,0,
