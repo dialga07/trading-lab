@@ -1,5 +1,5 @@
 {
-  "cash": 16293.94,
+  "cash": 16086.58,
   "positions": [
     {
       "ticker": "APP",
@@ -82,6 +82,18 @@
           "date": "2026-12-07",
           "shares": 721.0,
           "cost": 20541.29
+        }
+      ]
+    },
+    {
+      "ticker": "LABD",
+      "shares": 36.0,
+      "lots": [
+        {
+          "id": "LABD-1",
+          "date": "2026-12-07",
+          "shares": 36.0,
+          "cost": 207.36
         }
       ]
     }

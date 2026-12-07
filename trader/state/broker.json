@@ -3125,6 +3125,48 @@
       "qty": "416",
       "price": 13.86351,
       "plain": "SELL 416 APLD at 13.86"
+    },
+    {
+      "at": "2026-12-07T11:13:01-05:00",
+      "date": "2026-12-07",
+      "index": 2,
+      "fingerprint": "277df0bd2f62ba96",
+      "symbol": "LABD",
+      "side": "buy",
+      "qty": "36",
+      "kind": "entry",
+      "max_loss": 4.68,
+      "stop": 5.64,
+      "plain": "BUY 36 LABD, market, good for today / stop-loss 5.64 / take-profit 7.07 / max loss about $4.68 if the stop fills at 5.64 (it can fill worse in a fast market)",
+      "status": "approved",
+      "reply": "yes - standing paper authorization from the account owner",
+      "paper": true,
+      "broker": "alpaca"
+    },
+    {
+      "at": "2026-12-07T11:13:23-05:00",
+      "date": "2026-12-07",
+      "index": 2,
+      "fingerprint": "277df0bd2f62ba96",
+      "symbol": "LABD",
+      "side": "buy",
+      "plain": "BUY 36 LABD, market, good for today / stop-loss 5.64 / take-profit 7.07 / max loss about $4.68 if the stop fills at 5.64 (it can fill worse in a fast market)",
+      "status": "placed",
+      "qty": "36",
+      "kind": "entry",
+      "max_loss": 4.68,
+      "stop": 5.64,
+      "broker_order_id": "9d1e7135-e21f-4abc-8ff8-fd888da1325f"
+    },
+    {
+      "at": "2026-12-07T11:13:23-05:00",
+      "date": "2026-12-07",
+      "status": "filled",
+      "symbol": "LABD",
+      "side": "buy",
+      "qty": "36",
+      "price": 5.76,
+      "plain": "BUY 36 LABD at 5.76"
     }
   ]
 }
