@@ -95,6 +95,11 @@ cases = [("best: opening + bullish", B("2026-12-03 09:50", "bullish"), 750.0),
          ("losing day halves it", B("2026-12-03 09:50", "bullish", [t("2026-12-03", "09:51", 10, 7, 0)]), 375.0)]
 for name, got, want in cases:
     check("risk budget: %s -> $%.0f" % (name, want), got["risk_usd"] == want and got["live_mult"] <= 1.0, str(got["risk_usd"]))
+bear, bull = B("2026-12-03 09:50", "bearish"), B("2026-12-03 09:50", "bullish")
+check("risk budget: inverse funds flip the market weight (bearish SQQQ $750 vs stock $250; bullish SQQQ $250 vs stock $750)",
+      rbm.for_symbol(bear, "SQQQ")[0] == 750 and rbm.for_symbol(bear, "AAPL")[0] == 250 and rbm.for_symbol(bear, "TSLL")[0] == 250
+      and rbm.for_symbol(bull, "SQQQ")[0] == 250 and rbm.for_symbol(bull, "AAPL")[0] == 750 and rbm.for_symbol(bear, "SQQQ")[2] == 1.0,
+      str((bear.get("inv_risk_usd"), bull.get("inv_risk_usd"))))
 
 # 5. live money stays locked without "live test today"; a week uses all its capital and may lose at most 40%
 d = tempfile.mkdtemp()

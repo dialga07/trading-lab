@@ -196,6 +196,11 @@ how much to risk, so all runs work from the same picture of the day:
 - **Market** (bullish signal): SPY above its 50-day average AND above today's VWAP
   = bullish 1.5; one of the two = neutral 1.0; neither = bearish 0.5. No data =
   bearish.
+  **Inverse leveraged ETFs** (SQQQ, SOXS, SPXS, TZA, FAZ, LABD, TSLQ, NVD, MSTZ) use
+  it flipped (owner 2026-12-07): bearish 1.5, neutral 1.0, bullish 0.5, so the
+  system leans into falls only when SPY is actually falling. (No data = bearish
+  for stocks; for inverse funds too, so 1.5 needs real data: if SPY data is
+  missing, inverse funds use 1.0.)
 - **Today** (protect capital): today's closed trades up or flat = 1.0; down up to
   $1,000 = 0.75; down more = 0.5.
 - The most a trade can risk ($750) needs all three to line up. Any bad sign cuts
@@ -339,7 +344,8 @@ of every test week and report it.
 Every live entry routine follows these, with the limits from
 `python3 scripts/live_auth.py --json`:
 1. Picks in rank order (best first), each already screened (`screen_candidates.py`).
-2. **Size:** risk = risk_per_trade_usd x risk.live_mult, never more than
+2. **Size:** risk = risk_per_trade_usd x the plan's live_mult (risk.live_mult; inverse funds
+   use their own, flipped one, in the plan), never more than
    loss_room_usd; qty = floor(min(risk / (entry - stop), max_per_trade_usd / price,
    (max_in_use_usd - money in use) / price, cash / price)) at the fresh price.
 3. **Decent profit:** profit at target = qty x (target - fresh price) must be at

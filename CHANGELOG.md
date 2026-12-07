@@ -1,5 +1,13 @@
 # Rule changes
 
+## 2026-12-07 12:45 (owner: "yes add it for both")
+
+- **Inverse funds get the market weight flipped** in the risk budget (paper and
+  live): bearish 1.5, neutral 1.0, bullish 0.5 for SQQQ, SOXS, SPXS, TZA, FAZ, LABD,
+  TSLQ, NVD, MSTZ; stocks and long funds unchanged. No SPY data: inverse funds 1.0.
+  screen_candidates.py sizes each plan with its own risk and writes risk_mult,
+  live_mult and inverse into the plan. Still the `inv` variable, no count restart.
+
 ## 2026-12-07 10:30 (owner)
 
 - **Live kill switch** (RULES "Live kill switch"): chat words KILL / SELL ALL /

@@ -16,6 +16,9 @@ whenever something is off, so capital is protected first (RULES.md, "Risk budget
   today   today's closed paper trades: up or flat 1.0, down up to 2 x $500 = 0.75,
           down more = 0.5.
 
+Inverse leveraged ETFs (INVERSE below) use the market weight flipped: bearish 1.5,
+bullish 0.5, so the system leans into falls only when SPY is actually falling.
+
 Live tests use the same weights but never more than their $1 (the multiplier is
 capped at 1.0 there: protection only).
 """
@@ -90,6 +93,17 @@ def market_state(today=None, quotes=None):
 
 
 MARKET_W = {"bullish": 1.5, "neutral": 1.0, "bearish": 0.5}
+# Inverse leveraged ETFs (RULES 1b) rise when the market falls, so their market weight is
+# flipped (owner 2026-12-07): bearish 1.5, neutral 1.0, bullish 0.5.
+INVERSE = {"SQQQ", "SOXS", "SPXS", "TZA", "FAZ", "LABD", "TSLQ", "NVD", "MSTZ"}
+FLIP = {"bullish": "bearish", "neutral": "neutral", "bearish": "bullish"}
+
+
+def for_symbol(bud, sym):
+    """(risk_usd, mult, live_mult) for this symbol: the inverse funds use the flipped market weight."""
+    if (sym or "").upper() in INVERSE and "inv_mult" in bud:
+        return bud["inv_risk_usd"], bud["inv_mult"], bud["inv_live_mult"]
+    return bud["risk_usd"], bud["mult"], bud["live_mult"]
 
 
 def today_weight(trades, day):
@@ -113,7 +127,10 @@ def budget(now_et, market=None, trades=None, quotes=None):
     mw = MARKET_W[market]
     dw, dwhy = today_weight(trades, day)
     mult = max(MIN_X, min(MAX_X, tw * mw * dw))
+    inv_w = 1.0 if "unavailable" in mwhy else MARKET_W[FLIP[market]]  # no SPY data: never lean in
+    inv = max(MIN_X, min(MAX_X, tw * inv_w * dw))
     return {"mult": round(mult, 3), "risk_usd": round(R_USD * mult, 2), "live_mult": round(min(1.0, mult), 3),
+            "inv_mult": round(inv, 3), "inv_risk_usd": round(R_USD * inv, 2), "inv_live_mult": round(min(1.0, inv), 3),
             "market": market, "time": twhy, "market_why": mwhy, "today": dwhy}
 
 

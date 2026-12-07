@@ -147,6 +147,7 @@ def main():
     # Risk budget (RULES "Risk budget"): one answer for this run, shared by paper and live.
     if a.risk_mult is not None:
         bud = {"mult": a.risk_mult, "risk_usd": round(500 * a.risk_mult, 2), "live_mult": min(1.0, a.risk_mult),
+               "inv_mult": a.risk_mult, "inv_risk_usd": round(500 * a.risk_mult, 2), "inv_live_mult": min(1.0, a.risk_mult),
                "market": "fixed", "time": "fixed", "market_why": "fixed", "today": "fixed"}
     else:
         bud = rb.budget(cut, a.market)
@@ -221,7 +222,8 @@ def main():
         if same:
             skips.append((sym, "same company as %s (one share class per company)" % same[0])); continue
         try:
-            s = size.size_trade(plan, cfg, price=c["last"], cash=cash, today=today.isoformat())
+            risk_s, mult_s, live_s = rb.for_symbol(bud, sym)   # inverse funds: flipped market weight
+            s = size.size_trade(plan, dict(cfg, max_loss_per_trade_usd=risk_s), price=c["last"], cash=cash, today=today.isoformat())
         except Exception as e:
             skips.append((sym, "sizing refused: %s" % e)); continue
         o = size.bracket_order(s)
@@ -241,7 +243,8 @@ def main():
             skips.append((sym, "earnings headline (verify): %s" % earn[0][:80])); continue
         o["client_order_id"] = "tl-%s-%s-1" % (today.strftime("%Y%m%d"), sym)
         orders.append(o); taken.append(sym); cash -= s["cost"]; plans[sym] = {**plan, "or_high": rng["high"], "or_low": rng["low"], "qty": s["qty"], "trigger_price": c["trigger_price"],
-                                                                         "risk_usd": round(s["qty"] * (plan["entry"] - plan["stop"]), 2), "risk_mult": bud["mult"]}
+                                                                         "risk_usd": round(s["qty"] * (plan["entry"] - plan["stop"]), 2), "risk_mult": mult_s,
+                                                                         "live_mult": live_s, "inverse": sym.upper() in rb.INVERSE}
         buffer = float(cfg.get("budget") or 0) * float(cfg.get("cash_buffer_pct") or 0) / 100
         if cash - buffer < float(cfg.get("min_order_usd") or 0) or len(orders) >= int(cfg.get("max_trades_per_day") or 20):
             break
