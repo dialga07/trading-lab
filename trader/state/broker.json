@@ -3406,6 +3406,16 @@
       "qty": "189",
       "price": 47.229894,
       "plain": "BUY 189 SQQQ at 47.23"
+    },
+    {
+      "at": "2026-12-07T12:51:17-05:00",
+      "date": "2026-12-07",
+      "status": "filled",
+      "symbol": "ARGX",
+      "side": "sell",
+      "qty": "11",
+      "price": 1184.05,
+      "plain": "SELL 11 ARGX at 1184.05"
     }
   ]
 }
