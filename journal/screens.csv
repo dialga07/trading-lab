@@ -95,3 +95,4 @@ date,cut,since,market,risk_mult,risk_usd,candidates,go,symbols
 2026-12-07,13:00,12:50,bearish,0.25,125.0,120,0,
 2026-12-07,13:10,13:00,bearish,0.25,125.0,118,1,SBUX
 2026-12-07,13:10,13:00,bearish,0.25,125.0,118,1,SBUX
+2026-12-07,13:20,13:10,bearish,0.25,125.0,114,0,

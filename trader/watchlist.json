@@ -1,12 +1,12 @@
 {
   "created_by": "trader-scanner",
-  "created_at": "2026-12-07T18:11:01Z",
+  "created_at": "2026-12-07T18:20:45Z",
   "mode": "orb",
-  "as_of": "2026-12-07 13:10 ET",
+  "as_of": "2026-12-07 13:20 ET",
   "universe": 5920,
-  "scanned": 1153,
+  "scanned": 1092,
   "failed": 0,
-  "unconfirmed": 468,
+  "unconfirmed": 439,
   "source": "yahoo",
   "or_minutes": 15,
   "interval": "5m",
@@ -368,19 +368,6 @@
       "pct_over": 0.43
     },
     {
-      "symbol": "ABNB",
-      "setups": [
-        "orb"
-      ],
-      "price": 184.96,
-      "at": "9:55 AM",
-      "bar_start": "09:50",
-      "bar_index": 4,
-      "or_high": 184.36,
-      "or_low": 181.57,
-      "pct_over": 0.33
-    },
-    {
       "symbol": "ABT",
       "setups": [
         "orb"
@@ -431,6 +418,19 @@
       "or_high": 485.21,
       "or_low": 482.52,
       "pct_over": 0.32
+    },
+    {
+      "symbol": "CELH",
+      "setups": [
+        "orb"
+      ],
+      "price": 34.75,
+      "at": "9:55 AM",
+      "bar_start": "09:50",
+      "bar_index": 4,
+      "or_high": 34.54,
+      "or_low": 33.61,
+      "pct_over": 0.61
     },
     {
       "symbol": "CME",
@@ -691,19 +691,6 @@
       "or_high": 62.11,
       "or_low": 60.07,
       "pct_over": 0.81
-    },
-    {
-      "symbol": "UL",
-      "setups": [
-        "orb"
-      ],
-      "price": 67.75,
-      "at": "9:55 AM",
-      "bar_start": "09:50",
-      "bar_index": 4,
-      "or_high": 67.69,
-      "or_low": 67.4,
-      "pct_over": 0.07
     },
     {
       "symbol": "WAT",
@@ -1070,32 +1057,6 @@
       "pct_over": 0.06
     },
     {
-      "symbol": "NFLX",
-      "setups": [
-        "orb"
-      ],
-      "price": 59.07,
-      "at": "10:10 AM",
-      "bar_start": "10:05",
-      "bar_index": 7,
-      "or_high": 58.77,
-      "or_low": 58.02,
-      "pct_over": 0.51
-    },
-    {
-      "symbol": "AMD",
-      "setups": [
-        "orb"
-      ],
-      "price": 427.8,
-      "at": "10:15 AM",
-      "bar_start": "10:10",
-      "bar_index": 8,
-      "or_high": 427.3,
-      "or_low": 417.72,
-      "pct_over": 0.12
-    },
-    {
       "symbol": "HONA",
       "setups": [
         "orb"
@@ -1419,19 +1380,6 @@
       "or_high": 198.1,
       "or_low": 194.86,
       "pct_over": 0.05
-    },
-    {
-      "symbol": "AMAT",
-      "setups": [
-        "orb"
-      ],
-      "price": 312.04,
-      "at": "12:10 PM",
-      "bar_start": "12:05",
-      "bar_index": 31,
-      "or_high": 311.57,
-      "or_low": 304.03,
-      "pct_over": 0.15
     },
     {
       "symbol": "VALE",

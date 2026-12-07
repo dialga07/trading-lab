@@ -1,5 +1,5 @@
 {
-  "cash": 51936.74,
+  "cash": 72561.98,
   "positions": [
     {
       "ticker": "APP",
@@ -34,18 +34,6 @@
           "date": "2026-12-07",
           "shares": 21.0,
           "cost": 7010.43
-        }
-      ]
-    },
-    {
-      "ticker": "SPXS",
-      "shares": 721.0,
-      "lots": [
-        {
-          "id": "SPXS-1",
-          "date": "2026-12-07",
-          "shares": 721.0,
-          "cost": 20541.29
         }
       ]
     },

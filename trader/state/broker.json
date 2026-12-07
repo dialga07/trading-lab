@@ -3443,6 +3443,16 @@
       "reply": "yes - standing paper authorization from the account owner",
       "paper": true,
       "broker": "alpaca"
+    },
+    {
+      "at": "2026-12-07T13:20:39-05:00",
+      "date": "2026-12-07",
+      "status": "filled",
+      "symbol": "SPXS",
+      "side": "sell",
+      "qty": "721",
+      "price": 28.606435,
+      "plain": "SELL 721 SPXS at 28.61"
     }
   ]
 }
