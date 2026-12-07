@@ -2628,6 +2628,81 @@
       "qty": "38",
       "price": 224.58,
       "plain": "BUY 38 ADBE at 224.58"
+    },
+    {
+      "at": "2026-12-07T10:05:28-05:00",
+      "date": "2026-12-07",
+      "index": 1,
+      "fingerprint": "bb1b2c2ebe3c7116",
+      "symbol": "SPCX",
+      "side": "buy",
+      "plain": "BUY 48 SPCX, market, good for today / stop-loss 129.27 / take-profit 160.95 / max loss about $138.24 if the stop fills at 129.27 (it can fill worse in a fast market)",
+      "status": "placed",
+      "qty": "48",
+      "kind": "entry",
+      "max_loss": 138.24,
+      "stop": 129.27,
+      "broker_order_id": "11428e16-7443"
+    },
+    {
+      "at": "2026-12-07T10:05:28-05:00",
+      "date": "2026-12-07",
+      "status": "filled",
+      "symbol": "SPCX",
+      "side": "buy",
+      "qty": "48",
+      "price": 131.65,
+      "plain": "BUY 48 SPCX at 131.65"
+    },
+    {
+      "at": "2026-12-07T10:05:28-05:00",
+      "date": "2026-12-07",
+      "index": 3,
+      "fingerprint": "9a8e6dd2a0f1f29f",
+      "symbol": "XOM",
+      "side": "buy",
+      "plain": "BUY 139 XOM, market, good for today / stop-loss 163.67 / take-profit 174.78 / max loss about $140.39 if the stop fills at 163.67 (it can fill worse in a fast market)",
+      "status": "placed",
+      "qty": "139",
+      "kind": "entry",
+      "max_loss": 140.39,
+      "stop": 163.67,
+      "broker_order_id": "12a3d8e0-b19f"
+    },
+    {
+      "at": "2026-12-07T10:05:28-05:00",
+      "date": "2026-12-07",
+      "status": "filled",
+      "symbol": "XOM",
+      "side": "buy",
+      "qty": "139",
+      "price": 164.15,
+      "plain": "BUY 139 XOM at 164.15"
+    },
+    {
+      "at": "2026-12-07T10:05:28-05:00",
+      "date": "2026-12-07",
+      "index": 6,
+      "fingerprint": "84100480bf3b5b7b",
+      "symbol": "AMGN",
+      "side": "buy",
+      "plain": "BUY 48 AMGN, market, good for today / stop-loss 483.86 / take-profit 515.65 / max loss about $138.72 if the stop fills at 483.86 (it can fill worse in a fast market)",
+      "status": "placed",
+      "qty": "48",
+      "kind": "entry",
+      "max_loss": 138.72,
+      "stop": 483.86,
+      "broker_order_id": "4cdf1921-c606"
+    },
+    {
+      "at": "2026-12-07T10:05:28-05:00",
+      "date": "2026-12-07",
+      "status": "filled",
+      "symbol": "AMGN",
+      "side": "buy",
+      "qty": "48",
+      "price": 484.19,
+      "plain": "BUY 48 AMGN at 484.19"
     }
   ]
 }

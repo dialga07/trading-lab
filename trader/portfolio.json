@@ -1,5 +1,5 @@
 {
-  "cash": 64703.68,
+  "cash": 12326.51,
   "positions": [
     {
       "ticker": "APP",
@@ -34,6 +34,42 @@
           "date": "2026-12-07",
           "shares": 38.0,
           "cost": 8534.04
+        }
+      ]
+    },
+    {
+      "ticker": "SPCX",
+      "shares": 48.0,
+      "lots": [
+        {
+          "id": "SPCX-1",
+          "date": "2026-12-07",
+          "shares": 48.0,
+          "cost": 6319.2
+        }
+      ]
+    },
+    {
+      "ticker": "XOM",
+      "shares": 139.0,
+      "lots": [
+        {
+          "id": "XOM-1",
+          "date": "2026-12-07",
+          "shares": 139.0,
+          "cost": 22816.85
+        }
+      ]
+    },
+    {
+      "ticker": "AMGN",
+      "shares": 48.0,
+      "lots": [
+        {
+          "id": "AMGN-1",
+          "date": "2026-12-07",
+          "shares": 48.0,
+          "cost": 23241.12
         }
       ]
     }
