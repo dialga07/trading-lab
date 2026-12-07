@@ -3115,6 +3115,16 @@
       "qty": "721",
       "price": 28.49,
       "plain": "BUY 721 SPXS at 28.49"
+    },
+    {
+      "at": "2026-12-07T11:11:12-05:00",
+      "date": "2026-12-07",
+      "status": "filled",
+      "symbol": "APLD",
+      "side": "sell",
+      "qty": "416",
+      "price": 13.86351,
+      "plain": "SELL 416 APLD at 13.86"
     }
   ]
 }

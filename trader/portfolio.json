@@ -1,5 +1,5 @@
 {
-  "cash": 10526.72,
+  "cash": 16293.94,
   "positions": [
     {
       "ticker": "APP",
@@ -58,18 +58,6 @@
           "date": "2026-12-07",
           "shares": 58.0,
           "cost": 24673.2
-        }
-      ]
-    },
-    {
-      "ticker": "APLD",
-      "shares": 416.0,
-      "lots": [
-        {
-          "id": "APLD-1",
-          "date": "2026-12-07",
-          "shares": 416.0,
-          "cost": 5728.32
         }
       ]
     },
