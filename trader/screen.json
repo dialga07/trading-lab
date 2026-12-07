@@ -6,58 +6,13 @@
   "live_mult": 0.375,
   "market": "bearish",
   "time": "late morning: 22 trades, average +0.07 -> 1.00",
-  "market_why": "SPY 721.23 vs 50-day 752.90 (below), vs VWAP 723.37 (below)",
+  "market_why": "SPY 721.61 vs 50-day 752.89 (below), vs VWAP 723.30 (below)",
   "today": "today's closed trades $-492 -> 0.75"
  },
- "plans": {
-  "MDB": {
-   "symbol": "MDB",
-   "side": "buy",
-   "date": "2026-12-07",
-   "setup": "orb-late",
-   "entry": 264.45,
-   "stop": 260.99,
-   "target": 299.05,
-   "target_2r": 271.37,
-   "entry_time": "11:05 AM",
-   "flat_by": "15:55",
-   "stop_label": "opening-range midpoint",
-   "target_label": "2R (two times the risk)",
-   "or_high": 264.44,
-   "or_low": 257.54,
-   "qty": 23,
-   "trigger_price": 264.45,
-   "risk_usd": 79.58,
-   "risk_mult": 0.375
-  },
-  "LABD": {
-   "symbol": "LABD",
-   "side": "buy",
-   "date": "2026-12-07",
-   "setup": "orb-late",
-   "entry": 5.77,
-   "stop": 5.64,
-   "target": 7.07,
-   "target_2r": 6.03,
-   "entry_time": "11:05 AM",
-   "flat_by": "15:55",
-   "stop_label": "opening-range midpoint",
-   "target_label": "2R (two times the risk)",
-   "or_high": 5.74,
-   "or_low": 5.55,
-   "qty": 36,
-   "trigger_price": 5.77,
-   "risk_usd": 4.68,
-   "risk_mult": 0.375
-  }
- },
+ "plans": {},
  "skips": [
   [
    "NVDA",
-   "breakout at 10:20 was screened by an earlier run"
-  ],
-  [
-   "MU",
    "breakout at 10:20 was screened by an earlier run"
   ],
   [
@@ -65,12 +20,16 @@
    "breakout at 09:55 was screened by an earlier run"
   ],
   [
-   "ANT",
-   "breakout at 09:50 was screened by an earlier run"
+   "MU",
+   "no breakout close by 11:20 (waiting)"
   ],
   [
    "AMD",
    "breakout at 10:15 was screened by an earlier run"
+  ],
+  [
+   "ANT",
+   "breakout at 09:50 was screened by an earlier run"
   ],
   [
    "AVGO",
@@ -93,10 +52,6 @@
    "breakout at 10:25 was screened by an earlier run"
   ],
   [
-   "DELL",
-   "breakout at 10:40 was screened by an earlier run"
-  ],
-  [
    "ASML",
    "breakout at 10:00 was screened by an earlier run"
   ],
@@ -114,7 +69,7 @@
   ],
   [
    "SHOP",
-   "up 9.7% from the previous close (> 8%)"
+   "up 8.8% from the previous close (> 8%)"
   ],
   [
    "PLTR",
@@ -153,12 +108,12 @@
    "breakout at 09:50 was screened by an earlier run"
   ],
   [
-   "MCD",
-   "breakout at 10:00 was screened by an earlier run"
-  ],
-  [
    "MA",
    "breakout at 09:50 was screened by an earlier run"
+  ],
+  [
+   "MCD",
+   "breakout at 10:00 was screened by an earlier run"
   ],
   [
    "RKLB",
@@ -201,11 +156,11 @@
    "breakout at 10:20 was screened by an earlier run"
   ],
   [
-   "AMGN",
+   "REGN",
    "breakout at 09:55 was screened by an earlier run"
   ],
   [
-   "REGN",
+   "AMGN",
    "breakout at 09:55 was screened by an earlier run"
   ],
   [
@@ -221,16 +176,16 @@
    "breakout at 09:55 was screened by an earlier run"
   ],
   [
-   "BMNR",
-   "breakout at 10:05 was screened by an earlier run"
+   "DHR",
+   "breakout at 09:50 was screened by an earlier run"
   ],
   [
    "MPWR",
    "breakout at 09:50 was screened by an earlier run"
   ],
   [
-   "DHR",
-   "breakout at 09:50 was screened by an earlier run"
+   "BMNR",
+   "breakout at 10:05 was screened by an earlier run"
   ],
   [
    "ABNB",
@@ -241,20 +196,16 @@
    "breakout at 10:25 was screened by an earlier run"
   ],
   [
-   "APLD",
+   "F",
    "breakout at 10:40 was screened by an earlier run"
   ],
   [
-   "F",
+   "APLD",
    "breakout at 10:40 was screened by an earlier run"
   ],
   [
    "MO",
    "breakout at 10:00 was screened by an earlier run"
-  ],
-  [
-   "CDE",
-   "breakout at 09:50 was screened by an earlier run"
   ],
   [
    "HPQ",
@@ -269,10 +220,6 @@
    "breakout at 10:05 was screened by an earlier run"
   ],
   [
-   "FIX",
-   "breakout at 10:25 was screened by an earlier run"
-  ],
-  [
    "NOK",
    "breakout at 10:05 was screened by an earlier run"
   ],
@@ -281,19 +228,31 @@
    "breakout at 09:55 was screened by an earlier run"
   ],
   [
+   "FIX",
+   "breakout at 10:25 was screened by an earlier run"
+  ],
+  [
+   "MDB",
+   "breakout at 11:05 was screened by an earlier run"
+  ],
+  [
    "RDDT",
    "breakout at 10:35 was screened by an earlier run"
+  ],
+  [
+   "AXON",
+   "breakout at 09:50 was screened by an earlier run"
   ],
   [
    "CDNS",
    "breakout at 09:50 was screened by an earlier run"
   ],
   [
-   "DXCM",
-   "breakout at 09:50 was screened by an earlier run"
+   "SPGI",
+   "breakout at 09:55 was screened by an earlier run"
   ],
   [
-   "GLW",
+   "DXCM",
    "breakout at 09:50 was screened by an earlier run"
   ],
   [
@@ -301,35 +260,55 @@
    "breakout at 10:00 was screened by an earlier run"
   ],
   [
-   "SPGI",
+   "GLW",
+   "breakout at 09:50 was screened by an earlier run"
+  ],
+  [
+   "CNP",
+   "breakout at 09:50 was screened by an earlier run"
+  ],
+  [
+   "ZTS",
    "breakout at 09:55 was screened by an earlier run"
-  ],
-  [
-   "DOCU",
-   "breakout at 09:50 was screened by an earlier run"
-  ],
-  [
-   "AXON",
-   "breakout at 09:50 was screened by an earlier run"
   ],
   [
    "CVNA",
    "breakout at 10:00 was screened by an earlier run"
   ],
   [
+   "CHTR",
+   "breakout at 09:50 was screened by an earlier run"
+  ],
+  [
+   "DOCU",
+   "breakout at 09:50 was screened by an earlier run"
+  ],
+  [
    "QNT",
    "breakout at 10:05 was screened by an earlier run"
   ],
   [
-   "CHTR",
-   "breakout at 09:50 was screened by an earlier run"
+   "MELI",
+   "breakout at 10:00 was screened by an earlier run"
   ],
   [
    "VEEV",
    "breakout at 09:50 was screened by an earlier run"
   ],
   [
-   "ZTS",
+   "SM",
+   "up 9.2% from the previous close (> 8%)"
+  ],
+  [
+   "CMG",
+   "breakout at 10:00 was screened by an earlier run"
+  ],
+  [
+   "CEG",
+   "breakout at 10:20 was screened by an earlier run"
+  ],
+  [
+   "PYPL",
    "breakout at 09:55 was screened by an earlier run"
   ],
   [
@@ -341,20 +320,8 @@
    "breakout at 10:25 was screened by an earlier run"
   ],
   [
-   "CEG",
-   "breakout at 10:20 was screened by an earlier run"
-  ],
-  [
-   "MELI",
+   "CB",
    "breakout at 10:00 was screened by an earlier run"
-  ],
-  [
-   "CMG",
-   "breakout at 10:00 was screened by an earlier run"
-  ],
-  [
-   "PYPL",
-   "breakout at 09:55 was screened by an earlier run"
   ],
   [
    "OXY",
@@ -365,16 +332,20 @@
    "breakout at 10:35 was screened by an earlier run"
   ],
   [
+   "DVN",
+   "breakout at 09:50 was screened by an earlier run"
+  ],
+  [
+   "ASTS",
+   "breakout at 10:05 was screened by an earlier run"
+  ],
+  [
    "NTRA",
    "breakout at 09:55 was screened by an earlier run"
   ],
   [
-   "CB",
-   "breakout at 10:00 was screened by an earlier run"
-  ],
-  [
-   "DVN",
-   "breakout at 09:50 was screened by an earlier run"
+   "ALNY",
+   "breakout at 09:55 was screened by an earlier run"
   ],
   [
    "SE",
@@ -382,19 +353,15 @@
   ],
   [
    "VEEA",
-   "up 64.6% from the previous close (> 8%)"
+   "up 61.7% from the previous close (> 8%)"
+  ],
+  [
+   "CDE",
+   "breakout at 09:50 was screened by an earlier run"
   ],
   [
    "SPXS",
    "breakout at 10:50 was screened by an earlier run"
-  ],
-  [
-   "ALNY",
-   "breakout at 09:55 was screened by an earlier run"
-  ],
-  [
-   "TRV",
-   "breakout at 09:50 was screened by an earlier run"
   ],
   [
    "UL",
@@ -402,6 +369,10 @@
   ],
   [
    "RKT",
+   "breakout at 09:55 was screened by an earlier run"
+  ],
+  [
+   "MCK",
    "breakout at 09:55 was screened by an earlier run"
   ],
   [
@@ -413,16 +384,24 @@
    "breakout at 09:55 was screened by an earlier run"
   ],
   [
-   "EQNR",
-   "breakout at 10:00 was screened by an earlier run"
-  ],
-  [
    "TEL",
    "breakout at 09:50 was screened by an earlier run"
   ],
   [
    "TEM",
    "breakout at 09:55 was screened by an earlier run"
+  ],
+  [
+   "EQNR",
+   "breakout at 10:00 was screened by an earlier run"
+  ],
+  [
+   "PGR",
+   "breakout at 09:55 was screened by an earlier run"
+  ],
+  [
+   "AEM",
+   "breakout at 09:50 was screened by an earlier run"
   ],
   [
    "CHYM",
@@ -433,14 +412,6 @@
    "breakout at 10:25 was screened by an earlier run"
   ],
   [
-   "AEM",
-   "breakout at 09:50 was screened by an earlier run"
-  ],
-  [
-   "PGR",
-   "breakout at 09:55 was screened by an earlier run"
-  ],
-  [
    "HUT",
    "breakout at 10:05 was screened by an earlier run"
   ],
@@ -449,43 +420,7 @@
    "breakout at 10:10 was screened by an earlier run"
   ],
   [
-   "MCK",
-   "breakout at 09:55 was screened by an earlier run"
-  ],
-  [
    "HWM",
-   "breakout at 10:05 was screened by an earlier run"
-  ],
-  [
-   "CME",
-   "breakout at 09:55 was screened by an earlier run"
-  ],
-  [
-   "WAT",
-   "breakout at 09:55 was screened by an earlier run"
-  ],
-  [
-   "FN",
-   "breakout at 10:25 was screened by an earlier run"
-  ],
-  [
-   "TCOM",
-   "breakout at 10:35 was screened by an earlier run"
-  ],
-  [
-   "MSTU",
-   "breakout at 10:05 was screened by an earlier run"
-  ],
-  [
-   "NTAP",
-   "breakout at 10:05 was screened by an earlier run"
-  ],
-  [
-   "CELH",
-   "breakout at 09:55 was screened by an earlier run"
-  ],
-  [
-   "ASST",
    "breakout at 10:05 was screened by an earlier run"
   ],
   [
@@ -493,12 +428,44 @@
    "breakout at 10:05 was screened by an earlier run"
   ],
   [
+   "FN",
+   "breakout at 10:25 was screened by an earlier run"
+  ],
+  [
+   "WAT",
+   "breakout at 09:55 was screened by an earlier run"
+  ],
+  [
+   "CME",
+   "breakout at 09:55 was screened by an earlier run"
+  ],
+  [
+   "CELH",
+   "breakout at 09:55 was screened by an earlier run"
+  ],
+  [
+   "NTAP",
+   "breakout at 10:05 was screened by an earlier run"
+  ],
+  [
+   "MCO",
+   "breakout at 09:55 was screened by an earlier run"
+  ],
+  [
+   "MSTU",
+   "breakout at 10:05 was screened by an earlier run"
+  ],
+  [
+   "LABD",
+   "breakout at 11:05 was screened by an earlier run"
+  ],
+  [
    "FAZ",
    "breakout at 10:40 was screened by an earlier run"
   ],
   [
    "CONL",
-   "up 12.4% from the previous close (> 8%)"
+   "up 13.2% from the previous close (> 8%)"
   ]
  ]
 }

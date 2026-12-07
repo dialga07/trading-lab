@@ -1,54 +1,9 @@
 {
   "created_by": "trader-budget",
-  "created_at": "2026-12-07T16:12:39Z",
+  "created_at": "2026-12-07T16:21:59Z",
   "status": "proposed",
   "paper": true,
   "note": "Proposals only. Nothing is placed until trader-risk passes each order and you say yes to it in the chat.",
   "source": "scripts/screen_candidates.py 2026-12-07",
-  "orders": [
-    {
-      "symbol": "MDB",
-      "side": "buy",
-      "qty": "23",
-      "type": "market",
-      "time_in_force": "day",
-      "order_class": "bracket",
-      "take_profit_limit_price": "299.05",
-      "stop_loss_stop_price": "260.99",
-      "why": "orb-late on MDB: 23 shares, bound by your cash after the buffer (23 x 3.46 = $79.58 at the stop)",
-      "plan": {
-        "entry": 264.45,
-        "stop": 260.99,
-        "target": 299.05,
-        "risk_per_share": 3.46,
-        "max_loss": 79.58,
-        "setup": "orb-late",
-        "entry_time": "11:05 AM",
-        "flat_by": "15:55"
-      },
-      "client_order_id": "tl-20261207-MDB-1"
-    },
-    {
-      "symbol": "LABD",
-      "side": "buy",
-      "qty": "36",
-      "type": "market",
-      "time_in_force": "day",
-      "order_class": "bracket",
-      "take_profit_limit_price": "7.07",
-      "stop_loss_stop_price": "5.64",
-      "why": "orb-late on LABD: 36 shares, bound by your cash after the buffer (36 x 0.13 = $4.68 at the stop)",
-      "plan": {
-        "entry": 5.77,
-        "stop": 5.64,
-        "target": 7.07,
-        "risk_per_share": 0.13,
-        "max_loss": 4.68,
-        "setup": "orb-late",
-        "entry_time": "11:05 AM",
-        "flat_by": "15:55"
-      },
-      "client_order_id": "tl-20261207-LABD-1"
-    }
-  ]
+  "orders": []
 }
