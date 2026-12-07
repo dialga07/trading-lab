@@ -1,8 +1,8 @@
 {
   "created_by": "trader-scanner",
-  "created_at": "2026-12-07T15:22:15Z",
+  "created_at": "2026-12-07T15:36:42Z",
   "mode": "orb",
-  "as_of": "2026-12-07 10:20 ET",
+  "as_of": "2026-12-07 10:30 ET",
   "universe": 30,
   "scanned": 30,
   "failed": 0,
@@ -47,13 +47,13 @@
       "setups": [
         "orb"
       ],
-      "price": 48.29,
+      "price": 48.33,
       "at": "10:10 AM",
       "bar_start": "10:05",
       "bar_index": 7,
       "or_high": 48.22,
       "or_low": 47.41,
-      "pct_over": 0.16
+      "pct_over": 0.23
     },
     {
       "symbol": "NVDL",
@@ -67,6 +67,19 @@
       "or_high": 10.18,
       "or_low": 9.55,
       "pct_over": 0.15
+    },
+    {
+      "symbol": "SMH",
+      "setups": [
+        "orb"
+      ],
+      "price": 425.1,
+      "at": "10:25 AM",
+      "bar_start": "10:20",
+      "bar_index": 10,
+      "or_high": 425.0,
+      "or_low": 415.98,
+      "pct_over": 0.02
     }
   ]
 }

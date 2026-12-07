@@ -2937,6 +2937,48 @@
       "qty": "86",
       "price": 287.51,
       "plain": "SELL 86 MCD at 287.51"
+    },
+    {
+      "at": "2026-12-07T10:37:11-05:00",
+      "date": "2026-12-07",
+      "index": 1,
+      "fingerprint": "5365edacde336926",
+      "symbol": "SMH",
+      "side": "buy",
+      "qty": "58",
+      "kind": "entry",
+      "max_loss": 267.38,
+      "stop": 420.49,
+      "plain": "BUY 58 SMH, market, good for today / stop-loss 420.49 / take-profit 471.20 / max loss about $267.38 if the stop fills at 420.49 (it can fill worse in a fast market)",
+      "status": "approved",
+      "reply": "yes - standing paper authorization from the account owner",
+      "paper": true,
+      "broker": "alpaca"
+    },
+    {
+      "at": "2026-12-07T10:37:26-05:00",
+      "date": "2026-12-07",
+      "index": 1,
+      "fingerprint": "5365edacde336926",
+      "symbol": "SMH",
+      "side": "buy",
+      "plain": "BUY 58 SMH, market, good for today / stop-loss 420.49 / take-profit 471.20 / max loss about $267.38 if the stop fills at 420.49 (it can fill worse in a fast market)",
+      "status": "placed",
+      "qty": "58",
+      "kind": "entry",
+      "max_loss": 267.38,
+      "stop": 420.49,
+      "broker_order_id": "bbb41372-699c-4cb3-9241-f120bb45e93b"
+    },
+    {
+      "at": "2026-12-07T10:37:26-05:00",
+      "date": "2026-12-07",
+      "status": "filled",
+      "symbol": "SMH",
+      "side": "buy",
+      "qty": "58",
+      "price": 425.4,
+      "plain": "BUY 58 SMH at 425.40"
     }
   ]
 }
