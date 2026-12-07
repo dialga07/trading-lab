@@ -3354,6 +3354,16 @@
       "qty": "1562",
       "price": 10.35,
       "plain": "BUY 1562 VALE at 10.35"
+    },
+    {
+      "at": "2026-12-07T12:35:24-05:00",
+      "date": "2026-12-07",
+      "status": "filled",
+      "symbol": "ATI",
+      "side": "sell",
+      "qty": "73",
+      "price": 196.27,
+      "plain": "SELL 73 ATI at 196.27"
     }
   ]
 }

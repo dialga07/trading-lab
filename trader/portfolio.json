@@ -1,5 +1,5 @@
 {
-  "cash": 17469.19,
+  "cash": 31796.9,
   "positions": [
     {
       "ticker": "APP",
@@ -58,18 +58,6 @@
           "date": "2026-12-07",
           "shares": 36.0,
           "cost": 207.36
-        }
-      ]
-    },
-    {
-      "ticker": "ATI",
-      "shares": 73.0,
-      "lots": [
-        {
-          "id": "ATI-1",
-          "date": "2026-12-07",
-          "shares": 73.0,
-          "cost": 14452.54
         }
       ]
     },
