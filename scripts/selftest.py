@@ -155,5 +155,10 @@ check("live: YES again on a normal day", la()[0] == 0)
 open(os.path.join(d, "live", "HALT"), "w").write("KILL")
 check("live: NO while the kill switch file live/HALT exists", la()[0] == 1)
 
+import proxy as px
+check("proxy: expensive stock maps to its long leveraged fund (TSLA TSLL, QQQ TQQQ), none for AAPL",
+      px.PROXY.get("TSLA") == "TSLL" and px.PROXY.get("QQQ") == "TQQQ" and "AAPL" not in px.PROXY
+      and all(f in rbm.INVERSE or f not in rbm.INVERSE for f in px.PROXY.values()) and not set(px.PROXY.values()) & rbm.INVERSE)
+
 print("\n%s" % ("ALL PASS" if not fails else "FAILED: " + "; ".join(fails)))
 sys.exit(1 if fails else 0)

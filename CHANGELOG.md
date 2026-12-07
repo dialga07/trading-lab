@@ -1,5 +1,12 @@
 # Rule changes
 
+## 2026-12-07 13:00 (owner: "if the stock price is too high just buy leveraged instead")
+
+- **Live position rule 5b:** a screened pick too expensive for one whole share is
+  replaced by its long leveraged fund (scripts/proxy.py), only if the fund passes
+  the same screen on its own chart. Tagged `lev proxy for SYM`. Live only (paper
+  can always afford a share).
+
 ## 2026-12-07 12:45 (owner: "yes add it for both")
 
 - **Inverse funds get the market weight flipped** in the risk budget (paper and

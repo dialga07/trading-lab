@@ -359,6 +359,15 @@ Every live entry routine follows these, with the limits from
    reward:risk under 1.5 (measured to the plan's target_2r, not the far 10R
    take-profit), qty under 1, cash under $10, or after 15:45 ET. The OCO's
    take_profit_limit_price is the plan's "target" (10R, far away).
+5b. **Too expensive -> leveraged fund** (owner 2026-12-07): if a pick fails only
+   because one share costs more than max_per_trade_usd or the cash left (qty under 1),
+   run `python3 scripts/proxy.py SYMBOL`. It maps the stock or index to its long
+   leveraged fund (TSLA TSLL, NVDA NVDL, COIN CONL, MSTR MSTU, SNDK SNDG, QQQ TQQQ, SPY
+   SPXL, IWM TNA, XLF FAS, SMH SOXL, XLK TECL) and screens the FUND on its own chart
+   (its own breakout, stop, reward:risk, news). If it prints a plan, trade that plan
+   with steps 2-5 (the fund's own price, stop and live_mult; skipped if the fund or
+   its family is already held or traded today); notes `lev proxy for SYMBOL`. No plan
+   = skip, never a guess.
 6. **Profit lock first:** before any buy, run `python3 scripts/profit_lock.py --live`.
    For each raise_stop: replace that position's OCO (cancel it, then
    review_advanced_order + place_advanced_order with the same qty and target and
