@@ -1,56 +1,33 @@
 {
   "date": "2026-12-07",
-  "now_new_york": "2026-12-07 14:04",
+  "now_new_york": "2026-12-07 14:52",
   "paper": true,
   "results": [
     {
       "index": 1,
-      "symbol": "URI",
+      "symbol": "HCA",
       "side": "buy",
       "kind": "entry",
-      "amount": "10 shares",
-      "value_usd": 11346.6,
-      "entry_ref": 1134.66,
+      "amount": "45 shares",
+      "value_usd": 21368.25,
+      "entry_ref": 474.85,
       "entry_ref_from": "plan",
-      "stop": 1122.97,
-      "target": 1251.56,
-      "risk_per_share": 11.69,
-      "max_loss": 116.9,
-      "reward_risk": 10.0,
-      "fingerprint": "f568f10ec903b6d4",
+      "stop": 473.23,
+      "target": 489.84,
+      "risk_per_share": 1.62,
+      "max_loss": 72.9,
+      "reward_risk": 9.25,
+      "fingerprint": "2085c7aab0c32823",
       "verdict": "PASS",
       "reasons": [],
       "warnings": [],
       "info": [
-        "entry 1134.66 (the plan's entry), stop 1122.97, target 1251.56: risk 11.69 a share",
-        "max loss $116.90 (limit $750), reward:risk 10.00 (min 1.5)"
-      ]
-    },
-    {
-      "index": 2,
-      "symbol": "VST",
-      "side": "buy",
-      "kind": "entry",
-      "amount": "81 shares",
-      "value_usd": 10215.72,
-      "entry_ref": 126.12,
-      "entry_ref_from": "plan",
-      "stop": 124.59,
-      "target": 140.32,
-      "risk_per_share": 1.53,
-      "max_loss": 123.93,
-      "reward_risk": 9.28,
-      "fingerprint": "983a8233e38ccd1a",
-      "verdict": "PASS",
-      "reasons": [],
-      "warnings": [],
-      "info": [
-        "entry 126.12 (the plan's entry), stop 124.59, target 140.32: risk 1.53 a share",
-        "max loss $123.93 (limit $750), reward:risk 9.28 (min 1.5)"
+        "entry 474.85 (the plan's entry), stop 473.23, target 489.84: risk 1.62 a share",
+        "max loss $72.90 (limit $750), reward:risk 9.25 (min 1.5)"
       ]
     }
   ],
-  "pass": 2,
+  "pass": 1,
   "block": 0,
   "warnings": [
     "no price for NVDA: valued at its cost basis $8,105.88",
@@ -59,16 +36,17 @@
     "no price for SQQQ: valued at its cost basis $8,926.45",
     "no price for LRCX: valued at its cost basis $6,288.81",
     "no price for CMCSA: valued at its cost basis $7,040.48",
-    "no price for ORLY: valued at its cost basis $21,017.93"
+    "no price for ORLY: valued at its cost basis $21,017.93",
+    "no price for URI: valued at its cost basis $11,342.50"
   ],
-  "cash_after": 21365.32,
+  "cash_after": 10216.89,
   "today": {
-    "orders_placed": 22,
-    "entries_placed": 22,
-    "loss_at_risk": 3220.25,
+    "orders_placed": 23,
+    "entries_placed": 23,
+    "loss_at_risk": 3337.15,
     "day_trades_5d": null
   },
-  "prices_as_of": "2026-12-07T19:03:51Z",
-  "checked_at": "2026-12-07T19:04:09Z",
+  "prices_as_of": "2026-12-07T19:52:26Z",
+  "checked_at": "2026-12-07T19:52:41Z",
   "orders_file": "trader/orders.json"
 }

@@ -1,9 +1,32 @@
 {
   "created_by": "trader-budget",
-  "created_at": "2026-12-07T19:42:35Z",
+  "created_at": "2026-12-07T19:52:26Z",
   "status": "proposed",
   "paper": true,
   "note": "Proposals only. Nothing is placed until trader-risk passes each order and you say yes to it in the chat.",
   "source": "scripts/screen_candidates.py 2026-12-07",
-  "orders": []
+  "orders": [
+    {
+      "symbol": "HCA",
+      "side": "buy",
+      "qty": "45",
+      "type": "market",
+      "time_in_force": "day",
+      "order_class": "bracket",
+      "take_profit_limit_price": "489.84",
+      "stop_loss_stop_price": "473.23",
+      "why": "orb-late on HCA: 45 shares, bound by your cash after the buffer (45 x 1.62 = $72.90 at the stop)",
+      "plan": {
+        "entry": 474.85,
+        "stop": 473.23,
+        "target": 489.84,
+        "risk_per_share": 1.62,
+        "max_loss": 72.9,
+        "setup": "orb-late",
+        "entry_time": "2:45 PM",
+        "flat_by": "15:55"
+      },
+      "client_order_id": "tl-20261207-HCA-1"
+    }
+  ]
 }

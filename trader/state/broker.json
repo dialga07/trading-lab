@@ -3648,6 +3648,37 @@
       "qty": "10",
       "price": 1134.25,
       "plain": "BUY 10 URI at 1134.25"
+    },
+    {
+      "at": "2026-12-07T14:52:52-05:00",
+      "date": "2026-12-07",
+      "index": 1,
+      "fingerprint": "2085c7aab0c32823",
+      "symbol": "HCA",
+      "side": "buy",
+      "qty": "45",
+      "kind": "entry",
+      "max_loss": 72.9,
+      "stop": 473.23,
+      "plain": "BUY 45 HCA, market, good for today / stop-loss 473.23 / take-profit 489.84 / max loss about $72.90 if the stop fills at 473.23 (it can fill worse in a fast market)",
+      "status": "approved",
+      "reply": "yes - standing paper authorization from the account owner",
+      "paper": true,
+      "broker": "alpaca"
+    },
+    {
+      "at": "2026-12-07T14:52:56-05:00",
+      "date": "2026-12-07",
+      "index": 1,
+      "fingerprint": "2085c7aab0c32823",
+      "symbol": "HCA",
+      "side": "buy",
+      "plain": "BUY 45 HCA, market, good for today / stop-loss 473.23 / take-profit 489.84 / max loss about $72.90 if the stop fills at 473.23 (it can fill worse in a fast market)",
+      "status": "denied",
+      "qty": "45",
+      "kind": "entry",
+      "max_loss": 72.9,
+      "stop": 473.23
     }
   ]
 }
