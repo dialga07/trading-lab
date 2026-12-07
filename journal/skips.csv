@@ -12337,3 +12337,51 @@ date,symbol,reason
 2026-12-07,ANT,"preflight NO-GO D4: at IEX ask 119.50 reward:risk 1.47, under 1.5 (re-quoted once, same)"
 2026-12-07,MA,"preflight NO-GO D3: value $25615 over the $25000 order cap (IEX ask 711.53, wide quote; re-quoted once, same)"
 2026-12-07,ANET,"preflight NO-GO D4: at IEX ask 198.03 loss at stop $877 over $750 (wide IEX quote; re-quoted once, same)"
+2026-12-07,ANT,breakout at 09:50 was screened by an earlier run
+2026-12-07,SHOP,up 9.3% from the previous close (> 8%)
+2026-12-07,ASML,"at 1322.26 the plan no longer works (stop 1312.33, target 1334.62, reward:risk under 1.5)"
+2026-12-07,COHR,breakout at 09:50 was screened by an earlier run
+2026-12-07,LITE,breakout at 09:50 was screened by an earlier run
+2026-12-07,COIN,"at 95.11 the plan no longer works (stop 91.90, target 97.57, reward:risk under 1.5)"
+2026-12-07,CRCL,"at 47.20 the plan no longer works (stop 45.11, target 48.92, reward:risk under 1.5)"
+2026-12-07,MA,breakout at 09:50 was screened by an earlier run
+2026-12-07,REGN,"at 1024.96 the plan no longer works (stop 1025.15, target 1048.16, reward:risk under 1.5)"
+2026-12-07,ANET,breakout at 09:50 was screened by an earlier run
+2026-12-07,MPWR,breakout at 09:50 was screened by an earlier run
+2026-12-07,DHR,breakout at 09:50 was screened by an earlier run
+2026-12-07,TMO,breakout at 09:50 was screened by an earlier run
+2026-12-07,GLW,breakout at 09:50 was screened by an earlier run
+2026-12-07,SM,up 9.9% from the previous close (> 8%)
+2026-12-07,CIEN,breakout at 09:50 was screened by an earlier run
+2026-12-07,DXCM,breakout at 09:50 was screened by an earlier run
+2026-12-07,DOCU,breakout at 09:50 was screened by an earlier run
+2026-12-07,CDNS,breakout at 09:50 was screened by an earlier run
+2026-12-07,CHTR,breakout at 09:50 was screened by an earlier run
+2026-12-07,AXON,breakout at 09:50 was screened by an earlier run
+2026-12-07,CBOE,breakout at 09:50 was screened by an earlier run
+2026-12-07,SAP,breakout at 09:50 was screened by an earlier run
+2026-12-07,OCS,up 9.1% from the previous close (> 8%)
+2026-12-07,HPQ,breakout at 09:50 was screened by an earlier run
+2026-12-07,ZTS,"at 83.05 the plan no longer works (stop 82.02, target 83.70, reward:risk under 1.5)"
+2026-12-07,BAH,"at 106.09 the plan no longer works (stop 104.66, target 107.78, reward:risk under 1.5)"
+2026-12-07,HLN,breakout at 09:50 was screened by an earlier run
+2026-12-07,TRV,breakout at 09:50 was screened by an earlier run
+2026-12-07,VEEV,breakout at 09:50 was screened by an earlier run
+2026-12-07,TWST,breakout at 09:50 was screened by an earlier run
+2026-12-07,NI,breakout at 09:50 was screened by an earlier run
+2026-12-07,DVN,breakout at 09:50 was screened by an earlier run
+2026-12-07,TEL,"at 213.96 the plan no longer works (stop 212.57, target 215.69, reward:risk under 1.5)"
+2026-12-07,AEM,breakout at 09:50 was screened by an earlier run
+2026-12-07,GFI,breakout at 09:50 was screened by an earlier run
+2026-12-07,ILMN,breakout at 09:50 was screened by an earlier run
+2026-12-07,ECHO,breakout at 09:50 was screened by an earlier run
+2026-12-07,CELH,"at 34.97 the plan no longer works (stop 34.07, target 36.11, reward:risk under 1.5)"
+2026-12-07,MMSI,breakout at 09:50 was screened by an earlier run
+2026-12-07,CHYM,breakout at 09:50 was screened by an earlier run
+2026-12-07,CNP,breakout at 09:50 was screened by an earlier run
+2026-12-07,GTLB,breakout at 09:50 was screened by an earlier run
+2026-12-07,EQIX,breakout at 09:50 was screened by an earlier run
+2026-12-07,EQT,breakout at 09:50 was screened by an earlier run
+2026-12-07,CDE,breakout at 09:50 was screened by an earlier run
+2026-12-07,IDXX,breakout at 09:50 was screened by an earlier run
+2026-12-07,CONL,"at 1.30 the plan no longer works (stop 1.22, target 1.37, reward:risk under 1.5)"

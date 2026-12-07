@@ -1,4 +1,41 @@
 {
-  "cash": 102884.44,
-  "positions": []
+  "cash": 64703.68,
+  "positions": [
+    {
+      "ticker": "APP",
+      "shares": 12.0,
+      "lots": [
+        {
+          "id": "APP-1",
+          "date": "2026-12-07",
+          "shares": 12.0,
+          "cost": 4858.08
+        }
+      ]
+    },
+    {
+      "ticker": "MCD",
+      "shares": 86.0,
+      "lots": [
+        {
+          "id": "MCD-1",
+          "date": "2026-12-07",
+          "shares": 86.0,
+          "cost": 24788.64
+        }
+      ]
+    },
+    {
+      "ticker": "ADBE",
+      "shares": 38.0,
+      "lots": [
+        {
+          "id": "ADBE-1",
+          "date": "2026-12-07",
+          "shares": 38.0,
+          "cost": 8534.04
+        }
+      ]
+    }
+  ]
 }
