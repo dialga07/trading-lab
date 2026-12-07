@@ -1,5 +1,5 @@
 {
-  "cash": 66742.72,
+  "cash": 52895.81,
   "positions": [
     {
       "ticker": "APP",
@@ -34,6 +34,18 @@
           "date": "2026-12-07",
           "shares": 48.0,
           "cost": 6319.2
+        }
+      ]
+    },
+    {
+      "ticker": "PLTR",
+      "shares": 77.0,
+      "lots": [
+        {
+          "id": "PLTR-1",
+          "date": "2026-12-07",
+          "shares": 77.0,
+          "cost": 13846.91
         }
       ]
     }
