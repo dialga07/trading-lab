@@ -3167,6 +3167,26 @@
       "qty": "36",
       "price": 5.76,
       "plain": "BUY 36 LABD at 5.76"
+    },
+    {
+      "at": "2026-12-07T11:35:30-05:00",
+      "date": "2026-12-07",
+      "status": "filled",
+      "symbol": "CEG",
+      "side": "sell",
+      "qty": "60",
+      "price": 242.07,
+      "plain": "SELL 60 CEG at 242.07"
+    },
+    {
+      "at": "2026-12-07T11:35:30-05:00",
+      "date": "2026-12-07",
+      "status": "filled",
+      "symbol": "SMH",
+      "side": "sell",
+      "qty": "58",
+      "price": 420.37,
+      "plain": "SELL 58 SMH at 420.37"
     }
   ]
 }

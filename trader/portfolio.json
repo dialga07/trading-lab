@@ -1,5 +1,5 @@
 {
-  "cash": 16086.58,
+  "cash": 54992.24,
   "positions": [
     {
       "ticker": "APP",
@@ -34,30 +34,6 @@
           "date": "2026-12-07",
           "shares": 62.0,
           "cost": 8105.88
-        }
-      ]
-    },
-    {
-      "ticker": "CEG",
-      "shares": 60.0,
-      "lots": [
-        {
-          "id": "CEG-1",
-          "date": "2026-12-07",
-          "shares": 60.0,
-          "cost": 14650.2
-        }
-      ]
-    },
-    {
-      "ticker": "SMH",
-      "shares": 58.0,
-      "lots": [
-        {
-          "id": "SMH-1",
-          "date": "2026-12-07",
-          "shares": 58.0,
-          "cost": 24673.2
         }
       ]
     },
