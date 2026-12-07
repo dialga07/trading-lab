@@ -1,121 +1,51 @@
 {
   "date": "2026-12-07",
-  "now_new_york": "2026-12-07 10:43",
+  "now_new_york": "2026-12-07 10:52",
   "paper": true,
   "results": [
     {
       "index": 1,
-      "symbol": "SOXL",
+      "symbol": "SPXS",
       "side": "buy",
       "kind": "entry",
-      "amount": "156 shares",
-      "value_usd": 5304.0,
-      "entry_ref": 34.0,
+      "amount": "721 shares",
+      "value_usd": 20526.87,
+      "entry_ref": 28.47,
       "entry_ref_from": "plan",
-      "stop": 32.8,
-      "target": 46.0,
-      "risk_per_share": 1.2,
-      "max_loss": 187.2,
+      "stop": 28.21,
+      "target": 31.07,
+      "risk_per_share": 0.26,
+      "max_loss": 187.46,
       "reward_risk": 10.0,
-      "fingerprint": "06f369ce01e31a3b",
+      "fingerprint": "1fa07913cc772f68",
       "verdict": "PASS",
       "reasons": [],
       "warnings": [],
       "info": [
-        "entry 34.00 (the plan's entry), stop 32.80, target 46.00: risk 1.20 a share",
-        "max loss $187.20 (limit $750), reward:risk 10.00 (min 1.5)"
-      ]
-    },
-    {
-      "index": 2,
-      "symbol": "DELL",
-      "side": "buy",
-      "kind": "entry",
-      "amount": "21 shares",
-      "value_usd": 7049.07,
-      "entry_ref": 335.67,
-      "entry_ref_from": "plan",
-      "stop": 326.84,
-      "target": 423.97,
-      "risk_per_share": 8.83,
-      "max_loss": 185.43,
-      "reward_risk": 10.0,
-      "fingerprint": "5473df00173a72a5",
-      "verdict": "PASS",
-      "reasons": [],
-      "warnings": [],
-      "info": [
-        "entry 335.67 (the plan's entry), stop 326.84, target 423.97: risk 8.83 a share",
-        "max loss $185.43 (limit $750), reward:risk 10.00 (min 1.5)"
-      ]
-    },
-    {
-      "index": 3,
-      "symbol": "APLD",
-      "side": "buy",
-      "kind": "entry",
-      "amount": "416 shares",
-      "value_usd": 5832.32,
-      "entry_ref": 14.02,
-      "entry_ref_from": "plan",
-      "stop": 13.57,
-      "target": 18.52,
-      "risk_per_share": 0.45,
-      "max_loss": 187.2,
-      "reward_risk": 10.0,
-      "fingerprint": "b8aa645cf7cf5c62",
-      "verdict": "PASS",
-      "reasons": [],
-      "warnings": [],
-      "info": [
-        "entry 14.02 (the plan's entry), stop 13.57, target 18.52: risk 0.45 a share",
-        "max loss $187.20 (limit $750), reward:risk 10.00 (min 1.5)"
-      ]
-    },
-    {
-      "index": 4,
-      "symbol": "F",
-      "side": "buy",
-      "kind": "entry",
-      "amount": "166 shares",
-      "value_usd": 2001.96,
-      "entry_ref": 12.06,
-      "entry_ref_from": "plan",
-      "stop": 11.98,
-      "target": 12.86,
-      "risk_per_share": 0.08,
-      "max_loss": 13.28,
-      "reward_risk": 10.0,
-      "fingerprint": "f19beadbc1e578a4",
-      "verdict": "BLOCK",
-      "reasons": [
-        "cash: leaves $10,005.04 cash, under your 10% buffer of $10,264.59"
-      ],
-      "warnings": [],
-      "info": [
-        "entry 12.06 (the plan's entry), stop 11.98, target 12.86: risk 0.08 a share",
-        "max loss $13.28 (limit $750), reward:risk 10.00 (min 1.5)"
+        "entry 28.47 (the plan's entry), stop 28.21, target 31.07: risk 0.26 a share",
+        "max loss $187.46 (limit $750), reward:risk 10.00 (min 1.5)"
       ]
     }
   ],
-  "pass": 3,
-  "block": 1,
+  "pass": 1,
+  "block": 0,
   "warnings": [
     "no price for APP: valued at its cost basis $4,858.08",
     "no price for SPCX: valued at its cost basis $6,319.20",
-    "no price for PLTR: valued at its cost basis $13,846.91",
     "no price for NVDA: valued at its cost basis $8,105.88",
     "no price for CEG: valued at its cost basis $14,650.20",
-    "no price for SMH: valued at its cost basis $24,673.20"
+    "no price for SMH: valued at its cost basis $24,673.20",
+    "no price for APLD: valued at its cost basis $5,728.32",
+    "no price for DELL: valued at its cost basis $7,010.43"
   ],
-  "cash_after": 12007.0,
+  "cash_after": 10541.14,
   "today": {
-    "orders_placed": 11,
-    "entries_placed": 11,
-    "loss_at_risk": 1831.58,
+    "orders_placed": 13,
+    "entries_placed": 13,
+    "loss_at_risk": 2204.21,
     "day_trades_5d": null
   },
-  "prices_as_of": "2026-12-07T15:42:58Z",
-  "checked_at": "2026-12-07T15:43:38Z",
+  "prices_as_of": "2026-12-07T15:52:18Z",
+  "checked_at": "2026-12-07T15:52:34Z",
   "orders_file": "trader/orders.json"
 }

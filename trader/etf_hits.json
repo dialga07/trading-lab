@@ -1,10 +1,10 @@
 {
   "created_by": "trader-scanner",
-  "created_at": "2026-12-07T15:42:17Z",
+  "created_at": "2026-12-07T15:52:14Z",
   "mode": "orb",
-  "as_of": "2026-12-07 10:40 ET",
+  "as_of": "2026-12-07 10:50 ET",
   "universe": 30,
-  "scanned": 28,
+  "scanned": 27,
   "failed": 0,
   "unconfirmed": 0,
   "source": "yahoo",
@@ -106,6 +106,19 @@
       "or_high": 34.0,
       "or_low": 31.6,
       "pct_over": 0.01
+    },
+    {
+      "symbol": "SPXS",
+      "setups": [
+        "orb"
+      ],
+      "price": 28.47,
+      "at": "10:50 AM",
+      "bar_start": "10:45",
+      "bar_index": 15,
+      "or_high": 28.42,
+      "or_low": 28.01,
+      "pct_over": 0.16
     }
   ]
 }

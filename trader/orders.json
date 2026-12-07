@@ -1,98 +1,32 @@
 {
   "created_by": "trader-budget",
-  "created_at": "2026-12-07T15:42:58Z",
+  "created_at": "2026-12-07T15:52:18Z",
   "status": "proposed",
   "paper": true,
   "note": "Proposals only. Nothing is placed until trader-risk passes each order and you say yes to it in the chat.",
   "source": "scripts/screen_candidates.py 2026-12-07",
   "orders": [
     {
-      "symbol": "SOXL",
+      "symbol": "SPXS",
       "side": "buy",
-      "qty": "156",
+      "qty": "721",
       "type": "market",
       "time_in_force": "day",
       "order_class": "bracket",
-      "take_profit_limit_price": "46.00",
-      "stop_loss_stop_price": "32.80",
-      "why": "orb-late on SOXL: 156 shares, bound by your $187.50 max loss per trade (156 x 1.20 = $187.20 at the stop)",
+      "take_profit_limit_price": "31.07",
+      "stop_loss_stop_price": "28.21",
+      "why": "orb-late on SPXS: 721 shares, bound by your $187.50 max loss per trade (721 x 0.26 = $187.46 at the stop)",
       "plan": {
-        "entry": 34.0,
-        "stop": 32.8,
-        "target": 46.0,
-        "risk_per_share": 1.2,
-        "max_loss": 187.2,
+        "entry": 28.47,
+        "stop": 28.21,
+        "target": 31.07,
+        "risk_per_share": 0.26,
+        "max_loss": 187.46,
         "setup": "orb-late",
-        "entry_time": "10:40 AM",
+        "entry_time": "10:50 AM",
         "flat_by": "15:55"
       },
-      "client_order_id": "tl-20261207-SOXL-1"
-    },
-    {
-      "symbol": "DELL",
-      "side": "buy",
-      "qty": "21",
-      "type": "market",
-      "time_in_force": "day",
-      "order_class": "bracket",
-      "take_profit_limit_price": "423.97",
-      "stop_loss_stop_price": "326.84",
-      "why": "orb-late on DELL: 21 shares, bound by your $187.50 max loss per trade (21 x 8.83 = $185.43 at the stop)",
-      "plan": {
-        "entry": 335.67,
-        "stop": 326.84,
-        "target": 423.97,
-        "risk_per_share": 8.83,
-        "max_loss": 185.43,
-        "setup": "orb-late",
-        "entry_time": "10:40 AM",
-        "flat_by": "15:55"
-      },
-      "client_order_id": "tl-20261207-DELL-1"
-    },
-    {
-      "symbol": "APLD",
-      "side": "buy",
-      "qty": "416",
-      "type": "market",
-      "time_in_force": "day",
-      "order_class": "bracket",
-      "take_profit_limit_price": "18.52",
-      "stop_loss_stop_price": "13.57",
-      "why": "orb-late on APLD: 416 shares, bound by your $187.50 max loss per trade (416 x 0.45 = $187.20 at the stop)",
-      "plan": {
-        "entry": 14.02,
-        "stop": 13.57,
-        "target": 18.52,
-        "risk_per_share": 0.45,
-        "max_loss": 187.2,
-        "setup": "orb-late",
-        "entry_time": "10:40 AM",
-        "flat_by": "15:55"
-      },
-      "client_order_id": "tl-20261207-APLD-1"
-    },
-    {
-      "symbol": "F",
-      "side": "buy",
-      "qty": "166",
-      "type": "market",
-      "time_in_force": "day",
-      "order_class": "bracket",
-      "take_profit_limit_price": "12.86",
-      "stop_loss_stop_price": "11.98",
-      "why": "orb-late on F: 166 shares, bound by your cash after the buffer (166 x 0.08 = $13.28 at the stop)",
-      "plan": {
-        "entry": 12.06,
-        "stop": 11.98,
-        "target": 12.86,
-        "risk_per_share": 0.08,
-        "max_loss": 13.28,
-        "setup": "orb-late",
-        "entry_time": "10:40 AM",
-        "flat_by": "15:55"
-      },
-      "client_order_id": "tl-20261207-F-1"
+      "client_order_id": "tl-20261207-SPXS-1"
     }
   ]
 }

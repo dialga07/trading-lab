@@ -3073,6 +3073,48 @@
       "qty": "77",
       "price": 176.81,
       "plain": "SELL 77 PLTR at 176.81"
+    },
+    {
+      "at": "2026-12-07T10:52:42-05:00",
+      "date": "2026-12-07",
+      "index": 1,
+      "fingerprint": "1fa07913cc772f68",
+      "symbol": "SPXS",
+      "side": "buy",
+      "qty": "721",
+      "kind": "entry",
+      "max_loss": 187.46,
+      "stop": 28.21,
+      "plain": "BUY 721 SPXS, market, good for today / stop-loss 28.21 / take-profit 31.07 / max loss about $187.46 if the stop fills at 28.21 (it can fill worse in a fast market)",
+      "status": "approved",
+      "reply": "yes - standing paper authorization from the account owner",
+      "paper": true,
+      "broker": "alpaca"
+    },
+    {
+      "at": "2026-12-07T10:52:58-05:00",
+      "date": "2026-12-07",
+      "index": 1,
+      "fingerprint": "1fa07913cc772f68",
+      "symbol": "SPXS",
+      "side": "buy",
+      "plain": "BUY 721 SPXS, market, good for today / stop-loss 28.21 / take-profit 31.07 / max loss about $187.46 if the stop fills at 28.21 (it can fill worse in a fast market)",
+      "status": "placed",
+      "qty": "721",
+      "kind": "entry",
+      "max_loss": 187.46,
+      "stop": 28.21,
+      "broker_order_id": "6b9ab6ce-03a8-4c8c-81c4-ac879b5309d2"
+    },
+    {
+      "at": "2026-12-07T10:52:58-05:00",
+      "date": "2026-12-07",
+      "status": "filled",
+      "symbol": "SPXS",
+      "side": "buy",
+      "qty": "721",
+      "price": 28.49,
+      "plain": "BUY 721 SPXS at 28.49"
     }
   ]
 }
