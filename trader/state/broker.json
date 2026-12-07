@@ -3679,6 +3679,23 @@
       "kind": "entry",
       "max_loss": 72.9,
       "stop": 473.23
+    },
+    {
+      "at": "2026-12-07T15:22:47-05:00",
+      "date": "2026-12-07",
+      "index": 1,
+      "fingerprint": "7cd06db9caddc73e",
+      "symbol": "KEYS",
+      "side": "buy",
+      "qty": "21",
+      "kind": "entry",
+      "max_loss": 121.59,
+      "stop": 284.85,
+      "plain": "BUY 21 KEYS, market, good for today / stop-loss 284.85 / take-profit 348.54 / max loss about $121.59 if the stop fills at 284.85 (it can fill worse in a fast market)",
+      "status": "approved",
+      "reply": "yes - standing paper authorization from the account owner",
+      "paper": true,
+      "broker": "alpaca"
     }
   ]
 }

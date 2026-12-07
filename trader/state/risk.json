@@ -1,29 +1,29 @@
 {
   "date": "2026-12-07",
-  "now_new_york": "2026-12-07 14:52",
+  "now_new_york": "2026-12-07 15:22",
   "paper": true,
   "results": [
     {
       "index": 1,
-      "symbol": "HCA",
+      "symbol": "KEYS",
       "side": "buy",
       "kind": "entry",
-      "amount": "45 shares",
-      "value_usd": 21368.25,
-      "entry_ref": 474.85,
+      "amount": "21 shares",
+      "value_usd": 6103.44,
+      "entry_ref": 290.64,
       "entry_ref_from": "plan",
-      "stop": 473.23,
-      "target": 489.84,
-      "risk_per_share": 1.62,
-      "max_loss": 72.9,
-      "reward_risk": 9.25,
-      "fingerprint": "2085c7aab0c32823",
+      "stop": 284.85,
+      "target": 348.54,
+      "risk_per_share": 5.79,
+      "max_loss": 121.59,
+      "reward_risk": 10.0,
+      "fingerprint": "7cd06db9caddc73e",
       "verdict": "PASS",
       "reasons": [],
       "warnings": [],
       "info": [
-        "entry 474.85 (the plan's entry), stop 473.23, target 489.84: risk 1.62 a share",
-        "max loss $72.90 (limit $750), reward:risk 9.25 (min 1.5)"
+        "entry 290.64 (the plan's entry), stop 284.85, target 348.54: risk 5.79 a share",
+        "max loss $121.59 (limit $750), reward:risk 10.00 (min 1.5)"
       ]
     }
   ],
@@ -39,14 +39,14 @@
     "no price for ORLY: valued at its cost basis $21,017.93",
     "no price for URI: valued at its cost basis $11,342.50"
   ],
-  "cash_after": 10216.89,
+  "cash_after": 25481.7,
   "today": {
     "orders_placed": 23,
     "entries_placed": 23,
     "loss_at_risk": 3337.15,
     "day_trades_5d": null
   },
-  "prices_as_of": "2026-12-07T19:52:26Z",
-  "checked_at": "2026-12-07T19:52:41Z",
+  "prices_as_of": "2026-12-07T20:22:18Z",
+  "checked_at": "2026-12-07T20:22:39Z",
   "orders_file": "trader/orders.json"
 }

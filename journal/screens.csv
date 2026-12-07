@@ -108,3 +108,4 @@ date,cut,since,market,risk_mult,risk_usd,candidates,go,symbols
 2026-12-07,14:50,14:40,bearish,0.25,125.0,119,1,HCA
 2026-12-07,15:00,14:50,bearish,0.25,125.0,120,0,
 2026-12-07,15:10,15:00,bearish,0.25,125.0,120,0,
+2026-12-07,15:20,15:10,bearish,0.25,125.0,119,1,KEYS
