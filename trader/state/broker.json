@@ -2979,6 +2979,65 @@
       "qty": "58",
       "price": 425.4,
       "plain": "BUY 58 SMH at 425.40"
+    },
+    {
+      "at": "2026-12-07T10:43:48-05:00",
+      "date": "2026-12-07",
+      "index": 2,
+      "fingerprint": "5473df00173a72a5",
+      "symbol": "DELL",
+      "side": "buy",
+      "qty": "21",
+      "kind": "entry",
+      "max_loss": 185.43,
+      "stop": 326.84,
+      "plain": "BUY 21 DELL, market, good for today / stop-loss 326.84 / take-profit 423.97 / max loss about $185.43 if the stop fills at 326.84 (it can fill worse in a fast market)",
+      "status": "approved",
+      "reply": "yes - standing paper authorization from the account owner",
+      "paper": true,
+      "broker": "alpaca"
+    },
+    {
+      "at": "2026-12-07T10:43:48-05:00",
+      "date": "2026-12-07",
+      "index": 3,
+      "fingerprint": "b8aa645cf7cf5c62",
+      "symbol": "APLD",
+      "side": "buy",
+      "qty": "416",
+      "kind": "entry",
+      "max_loss": 187.2,
+      "stop": 13.57,
+      "plain": "BUY 416 APLD, market, good for today / stop-loss 13.57 / take-profit 18.52 / max loss about $187.20 if the stop fills at 13.57 (it can fill worse in a fast market)",
+      "status": "approved",
+      "reply": "yes - standing paper authorization from the account owner",
+      "paper": true,
+      "broker": "alpaca"
+    },
+    {
+      "at": "2026-12-07T10:44:04-05:00",
+      "date": "2026-12-07",
+      "index": 3,
+      "fingerprint": "b8aa645cf7cf5c62",
+      "symbol": "APLD",
+      "side": "buy",
+      "plain": "BUY 416 APLD, market, good for today / stop-loss 13.57 / take-profit 18.52 / max loss about $187.20 if the stop fills at 13.57 (it can fill worse in a fast market)",
+      "status": "placed",
+      "qty": "416",
+      "kind": "entry",
+      "max_loss": 187.2,
+      "stop": 13.57,
+      "broker_order_id": "5c38e993-c1c4-4258-a0bc-e205ddc40a93"
+    },
+    {
+      "at": "2026-12-07T10:44:04-05:00",
+      "date": "2026-12-07",
+      "status": "filled",
+      "symbol": "APLD",
+      "side": "buy",
+      "qty": "416",
+      "price": 13.77,
+      "plain": "BUY 416 APLD at 13.77"
     }
   ]
 }
