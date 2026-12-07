@@ -1,50 +1,95 @@
 {
   "date": "2026-12-07",
-  "now_new_york": "2026-12-07 13:12",
+  "now_new_york": "2026-12-07 13:43",
   "paper": true,
   "results": [
     {
       "index": 1,
-      "symbol": "SBUX",
+      "symbol": "LRCX",
       "side": "buy",
       "kind": "entry",
-      "amount": "215 shares",
-      "value_usd": 23824.15,
-      "entry_ref": 110.81,
+      "amount": "33 shares",
+      "value_usd": 6285.84,
+      "entry_ref": 190.48,
       "entry_ref_from": "plan",
-      "stop": 110.23,
-      "target": 116.61,
-      "risk_per_share": 0.58,
-      "max_loss": 124.7,
+      "stop": 186.79,
+      "target": 227.38,
+      "risk_per_share": 3.69,
+      "max_loss": 121.77,
       "reward_risk": 10.0,
-      "fingerprint": "58e5a28aae873f5c",
+      "fingerprint": "bfe88e7d19614b65",
       "verdict": "PASS",
       "reasons": [],
       "warnings": [],
       "info": [
-        "entry 110.81 (the plan's entry), stop 110.23, target 116.61: risk 0.58 a share",
-        "max loss $124.70 (limit $750), reward:risk 10.00 (min 1.5)"
+        "entry 190.48 (the plan's entry), stop 186.79, target 227.38: risk 3.69 a share",
+        "max loss $121.77 (limit $750), reward:risk 10.00 (min 1.5)"
+      ]
+    },
+    {
+      "index": 2,
+      "symbol": "CMCSA",
+      "side": "buy",
+      "kind": "entry",
+      "amount": "277 shares",
+      "value_usd": 7035.8,
+      "entry_ref": 25.4,
+      "entry_ref_from": "plan",
+      "stop": 24.95,
+      "target": 29.46,
+      "risk_per_share": 0.45,
+      "max_loss": 124.65,
+      "reward_risk": 9.02,
+      "fingerprint": "5cb8a5256cf5f1c9",
+      "verdict": "PASS",
+      "reasons": [],
+      "warnings": [],
+      "info": [
+        "entry 25.40 (the plan's entry), stop 24.95, target 29.46: risk 0.45 a share",
+        "max loss $124.65 (limit $750), reward:risk 9.02 (min 1.5)"
+      ]
+    },
+    {
+      "index": 3,
+      "symbol": "ORLY",
+      "side": "buy",
+      "kind": "entry",
+      "amount": "227 shares",
+      "value_usd": 21017.93,
+      "entry_ref": 92.59,
+      "entry_ref_from": "plan",
+      "stop": 92.04,
+      "target": 97.54,
+      "risk_per_share": 0.55,
+      "max_loss": 124.85,
+      "reward_risk": 9.0,
+      "fingerprint": "823a46579baa72d8",
+      "verdict": "PASS",
+      "reasons": [],
+      "warnings": [],
+      "info": [
+        "entry 92.59 (the plan's entry), stop 92.04, target 97.54: risk 0.55 a share",
+        "max loss $124.85 (limit $750), reward:risk 9.00 (min 1.5)"
       ]
     }
   ],
-  "pass": 1,
+  "pass": 3,
   "block": 0,
   "warnings": [
     "no price for APP: valued at its cost basis $4,858.08",
     "no price for NVDA: valued at its cost basis $8,105.88",
     "no price for DELL: valued at its cost basis $7,010.43",
-    "no price for SPXS: valued at its cost basis $20,541.29",
     "no price for LABD: valued at its cost basis $207.36",
     "no price for SQQQ: valued at its cost basis $8,926.45"
   ],
-  "cash_after": 28112.59,
+  "cash_after": 38222.41,
   "today": {
     "orders_placed": 19,
     "entries_placed": 19,
     "loss_at_risk": 2848.98,
     "day_trades_5d": null
   },
-  "prices_as_of": "2026-12-07T18:12:28Z",
-  "checked_at": "2026-12-07T18:12:40Z",
+  "prices_as_of": "2026-12-07T18:42:18Z",
+  "checked_at": "2026-12-07T18:43:03Z",
   "orders_file": "trader/orders.json"
 }

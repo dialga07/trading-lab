@@ -1,5 +1,5 @@
 {
-  "cash": 72561.98,
+  "cash": 38214.76,
   "positions": [
     {
       "ticker": "APP",
@@ -58,6 +58,42 @@
           "date": "2026-12-07",
           "shares": 189.0,
           "cost": 8926.45
+        }
+      ]
+    },
+    {
+      "ticker": "LRCX",
+      "shares": 33.0,
+      "lots": [
+        {
+          "id": "LRCX-1",
+          "date": "2026-12-07",
+          "shares": 33.0,
+          "cost": 6288.81
+        }
+      ]
+    },
+    {
+      "ticker": "CMCSA",
+      "shares": 277.0,
+      "lots": [
+        {
+          "id": "CMCSA-1",
+          "date": "2026-12-07",
+          "shares": 277.0,
+          "cost": 7040.48
+        }
+      ]
+    },
+    {
+      "ticker": "ORLY",
+      "shares": 227.0,
+      "lots": [
+        {
+          "id": "ORLY-1",
+          "date": "2026-12-07",
+          "shares": 227.0,
+          "cost": 21017.93
         }
       ]
     }
