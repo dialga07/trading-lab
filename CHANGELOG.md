@@ -1,5 +1,14 @@
 # Rule changes
 
+## 2026-12-07 (owner: "live test today")
+
+- **First live week authorized:** Mon Dec 7 to Fri Dec 11, MCP account ...9037,
+  starting balance $100 (Robinhood cash at 7:13 ET). Limits: $40 loss cap, $2 risk a
+  trade, up to 3 positions, whole shares, cash only.
+- **Live days off enforced in code:** live/authorization.json lists the week's
+  Fed/CPI days (Dec 9, Dec 10) in no_entry_days and live_auth.py answers NO on them
+  (the live routines have no calendar tool). Same rule as RULES 10, no change.
+
 ## 2026-12-03 (owner)
 
 - **Paper and live run side by side in live weeks.** Paper routines stay fully on

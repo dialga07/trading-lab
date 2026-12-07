@@ -6,7 +6,8 @@
 Owner, 2026-12-02: a live week uses ALL the money in the MCP account (no fixed
 $50), and the most it may lose is 40% of what was in it when the week started.
 live/authorization.json holds that starting balance (start_capital_usd, read from
-Robinhood get_portfolio when the owner says "live test today").
+Robinhood get_portfolio when the owner says "live test today") and the week's
+Fed/CPI/NFP days in no_entry_days (RULES 10), on which the answer is NO.
 
 Limits for the week (all from the starting balance C):
   money in use   up to all of C (cash only, never margin), normally up to 3 trades
@@ -54,6 +55,8 @@ def main():
         return say(False, "no Robinhood account named by the owner.", as_json=as_json)
     if not (start <= today <= end):
         return say(False, "authorization runs %s to %s; today is %s. Expired or not started." % (start, end, today), as_json=as_json)
+    if today.isoformat() in (a.get("no_entry_days") or []):  # RULES 10: Fed/CPI/NFP days (live runs have no calendar tool)
+        return say(False, "%s is a macro day off (RULES 10: Fed/CPI/NFP), no live entries today." % today, as_json=as_json)
     try:  # older files used max_capital_usd for the same thing
         cap = float(a.get("start_capital_usd") or a.get("max_capital_usd") or 0)
     except (TypeError, ValueError):

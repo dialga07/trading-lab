@@ -140,6 +140,10 @@ code, lim = la(True)
 check("live: near the cap, risk shrinks to the $1.50 room left", code == 0 and lim["risk_per_trade_usd"] == 1.5, str(lim))
 add("2026-12-08", "-1.50")
 check("live: NO once this week's losses reach 40% ($80 of $200)", la()[0] == 1)
+json.dump({"start": "2026-12-07", "end": "2026-12-11", "account_number": "954799037", "start_capital_usd": 100,
+           "no_entry_days": ["2026-12-08"]}, open(os.path.join(d, "live", "authorization.json"), "w"))
+open(os.path.join(d, "journal", "live-tests.csv"), "w").write(hdr)
+check("live: NO on a macro day off listed in no_entry_days", la()[0] == 1)
 
 print("\n%s" % ("ALL PASS" if not fails else "FAILED: " + "; ".join(fails)))
 sys.exit(1 if fails else 0)

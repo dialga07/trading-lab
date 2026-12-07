@@ -1,0 +1,9 @@
+{
+  "owner_phrase": "live test today (2026-12-07)",
+  "start": "2026-12-07",
+  "end": "2026-12-11",
+  "account_number": "954799037",
+  "start_capital_usd": 100,
+  "no_entry_days": ["2026-12-09", "2026-12-10"],
+  "_note": "all of it may be used; risk 2% a trade; stop at a 40% loss (scripts/live_auth.py). No entries Wed Dec 9 (Fed decision) or Thu Dec 10 (CPI), RULES 10."
+}
