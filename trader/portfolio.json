@@ -1,17 +1,4 @@
 {
-  "cash": 78331.5,
-  "positions": [
-    {
-      "ticker": "MPWR",
-      "shares": 19.0,
-      "lots": [
-        {
-          "id": "MPWR-1",
-          "date": "2026-12-07",
-          "shares": 19.0,
-          "cost": 24610.89
-        }
-      ]
-    }
-  ]
+  "cash": 102884.44,
+  "positions": []
 }

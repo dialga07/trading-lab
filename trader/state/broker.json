@@ -2441,6 +2441,16 @@
       "qty": "19",
       "price": 1295.31,
       "plain": "BUY 19 MPWR at 1295.31"
+    },
+    {
+      "at": "2026-12-07T10:02:31-05:00",
+      "date": "2026-12-07",
+      "status": "filled",
+      "symbol": "MPWR",
+      "side": "sell",
+      "qty": "19",
+      "price": 1292.26,
+      "plain": "SELL 19 MPWR at 1292.26"
     }
   ]
 }
