@@ -1,9 +1,54 @@
 {
   "created_by": "trader-budget",
-  "created_at": "2026-12-07T18:53:01Z",
+  "created_at": "2026-12-07T19:03:51Z",
   "status": "proposed",
   "paper": true,
   "note": "Proposals only. Nothing is placed until trader-risk passes each order and you say yes to it in the chat.",
   "source": "scripts/screen_candidates.py 2026-12-07",
-  "orders": []
+  "orders": [
+    {
+      "symbol": "URI",
+      "side": "buy",
+      "qty": "10",
+      "type": "market",
+      "time_in_force": "day",
+      "order_class": "bracket",
+      "take_profit_limit_price": "1251.56",
+      "stop_loss_stop_price": "1122.97",
+      "why": "orb-late on URI: 10 shares, bound by your $125 max loss per trade (10 x 11.69 = $116.90 at the stop)",
+      "plan": {
+        "entry": 1134.66,
+        "stop": 1122.97,
+        "target": 1251.56,
+        "risk_per_share": 11.69,
+        "max_loss": 116.9,
+        "setup": "orb-late",
+        "entry_time": "1:55 PM",
+        "flat_by": "15:55"
+      },
+      "client_order_id": "tl-20261207-URI-1"
+    },
+    {
+      "symbol": "VST",
+      "side": "buy",
+      "qty": "81",
+      "type": "market",
+      "time_in_force": "day",
+      "order_class": "bracket",
+      "take_profit_limit_price": "140.32",
+      "stop_loss_stop_price": "124.59",
+      "why": "orb-late on VST: 81 shares, bound by your $125 max loss per trade (81 x 1.53 = $123.93 at the stop)",
+      "plan": {
+        "entry": 126.12,
+        "stop": 124.59,
+        "target": 140.32,
+        "risk_per_share": 1.53,
+        "max_loss": 123.93,
+        "setup": "orb-late",
+        "entry_time": "1:55 PM",
+        "flat_by": "15:55"
+      },
+      "client_order_id": "tl-20261207-VST-1"
+    }
+  ]
 }

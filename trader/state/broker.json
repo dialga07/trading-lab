@@ -3589,6 +3589,65 @@
       "qty": "12",
       "price": 392.74,
       "plain": "SELL 12 APP at 392.74"
+    },
+    {
+      "at": "2026-12-07T14:04:17-05:00",
+      "date": "2026-12-07",
+      "index": 1,
+      "fingerprint": "f568f10ec903b6d4",
+      "symbol": "URI",
+      "side": "buy",
+      "qty": "10",
+      "kind": "entry",
+      "max_loss": 116.9,
+      "stop": 1122.97,
+      "plain": "BUY 10 URI, market, good for today / stop-loss 1122.97 / take-profit 1251.56 / max loss about $116.90 if the stop fills at 1122.97 (it can fill worse in a fast market)",
+      "status": "approved",
+      "reply": "yes - standing paper authorization from the account owner",
+      "paper": true,
+      "broker": "alpaca"
+    },
+    {
+      "at": "2026-12-07T14:04:25-05:00",
+      "date": "2026-12-07",
+      "index": 2,
+      "fingerprint": "983a8233e38ccd1a",
+      "symbol": "VST",
+      "side": "buy",
+      "qty": "81",
+      "kind": "entry",
+      "max_loss": 123.93,
+      "stop": 124.59,
+      "plain": "BUY 81 VST, market, good for today / stop-loss 124.59 / take-profit 140.32 / max loss about $123.93 if the stop fills at 124.59 (it can fill worse in a fast market)",
+      "status": "approved",
+      "reply": "yes - standing paper authorization from the account owner",
+      "paper": true,
+      "broker": "alpaca"
+    },
+    {
+      "at": "2026-12-07T14:04:43-05:00",
+      "date": "2026-12-07",
+      "index": 1,
+      "fingerprint": "f568f10ec903b6d4",
+      "symbol": "URI",
+      "side": "buy",
+      "plain": "BUY 10 URI, market, good for today / stop-loss 1122.97 / take-profit 1251.56 / max loss about $116.90 if the stop fills at 1122.97 (it can fill worse in a fast market)",
+      "status": "placed",
+      "qty": "10",
+      "kind": "entry",
+      "max_loss": 116.9,
+      "stop": 1122.97,
+      "broker_order_id": "9f7cbc17-3be9-41e0-821b-54b6c64b3eb0"
+    },
+    {
+      "at": "2026-12-07T14:04:43-05:00",
+      "date": "2026-12-07",
+      "status": "filled",
+      "symbol": "URI",
+      "side": "buy",
+      "qty": "10",
+      "price": 1134.25,
+      "plain": "BUY 10 URI at 1134.25"
     }
   ]
 }
