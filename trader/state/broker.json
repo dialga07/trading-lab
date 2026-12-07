@@ -3416,6 +3416,16 @@
       "qty": "11",
       "price": 1184.05,
       "plain": "SELL 11 ARGX at 1184.05"
+    },
+    {
+      "at": "2026-12-07T13:02:35-05:00",
+      "date": "2026-12-07",
+      "status": "filled",
+      "symbol": "VALE",
+      "side": "sell",
+      "qty": "1562",
+      "price": 10.27,
+      "plain": "SELL 1562 VALE at 10.27"
     }
   ]
 }

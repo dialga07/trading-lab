@@ -1,5 +1,5 @@
 {
-  "cash": 35895.0,
+  "cash": 51936.74,
   "positions": [
     {
       "ticker": "APP",
@@ -58,18 +58,6 @@
           "date": "2026-12-07",
           "shares": 36.0,
           "cost": 207.36
-        }
-      ]
-    },
-    {
-      "ticker": "VALE",
-      "shares": 1562.0,
-      "lots": [
-        {
-          "id": "VALE-1",
-          "date": "2026-12-07",
-          "shares": 1562.0,
-          "cost": 16166.7
         }
       ]
     },
