@@ -71,3 +71,21 @@ GO-LIVE GATE (decision Sat Feb 20 2027, trades through Fri Feb 19; go-live Mon F
   drawdown < 15R, never halted                   1.75R      PASS
 GO-LIVE: NOT READY - keep paper trading
 VERDICT: NOT READY - do not go live
+v2 closed trades: 52  (journal/trades.csv); 3 earlier-version trades not counted
+R = dollar P&L / $500. win rate 40.4%, mean R after 0.03R slippage +0.021, 95% CI [-0.111, +0.153]
+total +1.07R, max drawdown 3.61R, months 1 (1 profitable)
+  leveraged ETFs (lev): 3 trades, win 33%, mean +0.021R, $+32 | everything else: 49 trades, win 41%, mean +0.021R, $+505
+    of which inverse (inv): 3 trades, win 33%, mean +0.021R, $+32
+  sample (>=200 trades, >=3 months)          not yet / FAIL
+  edge (mean > +0.20R)                       not yet / FAIL
+  confidence (CI low > 0)                    not yet / FAIL
+  drawdown (< 15R)                           PASS
+  consistency (>= 2/3 months profitable)     PASS
+GO-LIVE GATE (decision Sat Feb 20 2027, trades through Fri Feb 19; go-live Mon Feb 22 2027):
+  win rate >= 51%                                40.4%      not yet / FAIL
+  win rate not luck (95% low > break-even 37%)   28.2%      not yet / FAIL
+  average R > +0.30                              +0.021     not yet / FAIL
+  95% low > 0                                    -0.111     not yet / FAIL
+  drawdown < 15R, never halted                   3.61R      PASS
+GO-LIVE: NOT READY - keep paper trading
+VERDICT: NOT READY - do not go live

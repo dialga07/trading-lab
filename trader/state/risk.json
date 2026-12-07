@@ -1,52 +1,42 @@
 {
   "date": "2026-12-07",
-  "now_new_york": "2026-12-07 15:22",
+  "now_new_york": "2026-12-07 15:48",
   "paper": true,
   "results": [
     {
       "index": 1,
-      "symbol": "KEYS",
-      "side": "buy",
-      "kind": "entry",
-      "amount": "21 shares",
-      "value_usd": 6103.44,
-      "entry_ref": 290.64,
-      "entry_ref_from": "plan",
-      "stop": 284.85,
-      "target": 348.54,
-      "risk_per_share": 5.79,
-      "max_loss": 121.59,
-      "reward_risk": 10.0,
-      "fingerprint": "7cd06db9caddc73e",
+      "symbol": "URI",
+      "side": "sell",
+      "kind": "exit",
+      "amount": "10 shares",
+      "value_usd": null,
+      "entry_ref": null,
+      "entry_ref_from": null,
+      "stop": null,
+      "target": null,
+      "risk_per_share": null,
+      "max_loss": null,
+      "reward_risk": null,
+      "fingerprint": "59f9e2db9d091ba8",
       "verdict": "PASS",
       "reasons": [],
       "warnings": [],
-      "info": [
-        "entry 290.64 (the plan's entry), stop 284.85, target 348.54: risk 5.79 a share",
-        "max loss $121.59 (limit $750), reward:risk 10.00 (min 1.5)"
-      ]
+      "info": []
     }
   ],
   "pass": 1,
   "block": 0,
   "warnings": [
-    "no price for NVDA: valued at its cost basis $8,105.88",
-    "no price for DELL: valued at its cost basis $7,010.43",
-    "no price for LABD: valued at its cost basis $207.36",
-    "no price for SQQQ: valued at its cost basis $8,926.45",
-    "no price for LRCX: valued at its cost basis $6,288.81",
-    "no price for CMCSA: valued at its cost basis $7,040.48",
-    "no price for ORLY: valued at its cost basis $21,017.93",
     "no price for URI: valued at its cost basis $11,342.50"
   ],
-  "cash_after": 25481.7,
+  "cash_after": 90020.05,
   "today": {
-    "orders_placed": 23,
+    "orders_placed": 30,
     "entries_placed": 23,
     "loss_at_risk": 3337.15,
     "day_trades_5d": null
   },
-  "prices_as_of": "2026-12-07T20:22:18Z",
-  "checked_at": "2026-12-07T20:22:39Z",
+  "prices_as_of": "2026-12-07T20:42:11Z",
+  "checked_at": "2026-12-07T20:48:22Z",
   "orders_file": "trader/orders.json"
 }
