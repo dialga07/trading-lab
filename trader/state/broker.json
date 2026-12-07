@@ -2927,6 +2927,16 @@
       "qty": "60",
       "price": 244.17,
       "plain": "BUY 60 CEG at 244.17"
+    },
+    {
+      "at": "2026-12-07T10:35:29-05:00",
+      "date": "2026-12-07",
+      "status": "filled",
+      "symbol": "MCD",
+      "side": "sell",
+      "qty": "86",
+      "price": 287.51,
+      "plain": "SELL 86 MCD at 287.51"
     }
   ]
 }
