@@ -1,6 +1,6 @@
 {
   "created_by": "trader-budget",
-  "created_at": "2026-12-07T19:22:02Z",
+  "created_at": "2026-12-07T19:36:40Z",
   "status": "proposed",
   "paper": true,
   "note": "Proposals only. Nothing is placed until trader-risk passes each order and you say yes to it in the chat.",
