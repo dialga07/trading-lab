@@ -3426,6 +3426,23 @@
       "qty": "1562",
       "price": 10.27,
       "plain": "SELL 1562 VALE at 10.27"
+    },
+    {
+      "at": "2026-12-07T13:12:46-05:00",
+      "date": "2026-12-07",
+      "index": 1,
+      "fingerprint": "58e5a28aae873f5c",
+      "symbol": "SBUX",
+      "side": "buy",
+      "qty": "215",
+      "kind": "entry",
+      "max_loss": 124.7,
+      "stop": 110.23,
+      "plain": "BUY 215 SBUX, market, good for today / stop-loss 110.23 / take-profit 116.61 / max loss about $124.70 if the stop fills at 110.23 (it can fill worse in a fast market)",
+      "status": "approved",
+      "reply": "yes - standing paper authorization from the account owner",
+      "paper": true,
+      "broker": "alpaca"
     }
   ]
 }

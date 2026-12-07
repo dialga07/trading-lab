@@ -1,29 +1,29 @@
 {
   "date": "2026-12-07",
-  "now_new_york": "2026-12-07 12:43",
+  "now_new_york": "2026-12-07 13:12",
   "paper": true,
   "results": [
     {
       "index": 1,
-      "symbol": "SQQQ",
+      "symbol": "SBUX",
       "side": "buy",
       "kind": "entry",
-      "amount": "189 shares",
-      "value_usd": 8960.49,
-      "entry_ref": 47.41,
+      "amount": "215 shares",
+      "value_usd": 23824.15,
+      "entry_ref": 110.81,
       "entry_ref_from": "plan",
-      "stop": 46.75,
-      "target": 54.01,
-      "risk_per_share": 0.66,
-      "max_loss": 124.74,
+      "stop": 110.23,
+      "target": 116.61,
+      "risk_per_share": 0.58,
+      "max_loss": 124.7,
       "reward_risk": 10.0,
-      "fingerprint": "6d3843f8d5635edf",
+      "fingerprint": "58e5a28aae873f5c",
       "verdict": "PASS",
       "reasons": [],
       "warnings": [],
       "info": [
-        "entry 47.41 (the plan's entry), stop 46.75, target 54.01: risk 0.66 a share",
-        "max loss $124.74 (limit $750), reward:risk 10.00 (min 1.5)"
+        "entry 110.81 (the plan's entry), stop 110.23, target 116.61: risk 0.58 a share",
+        "max loss $124.70 (limit $750), reward:risk 10.00 (min 1.5)"
       ]
     }
   ],
@@ -35,17 +35,16 @@
     "no price for DELL: valued at its cost basis $7,010.43",
     "no price for SPXS: valued at its cost basis $20,541.29",
     "no price for LABD: valued at its cost basis $207.36",
-    "no price for ARGX: valued at its cost basis $13,109.25",
-    "no price for VALE: valued at its cost basis $16,166.70"
+    "no price for SQQQ: valued at its cost basis $8,926.45"
   ],
-  "cash_after": 22836.41,
+  "cash_after": 28112.59,
   "today": {
-    "orders_placed": 18,
-    "entries_placed": 18,
-    "loss_at_risk": 2724.24,
+    "orders_placed": 19,
+    "entries_placed": 19,
+    "loss_at_risk": 2848.98,
     "day_trades_5d": null
   },
-  "prices_as_of": "2026-12-07T17:42:53Z",
-  "checked_at": "2026-12-07T17:43:13Z",
+  "prices_as_of": "2026-12-07T18:12:28Z",
+  "checked_at": "2026-12-07T18:12:40Z",
   "orders_file": "trader/orders.json"
 }
