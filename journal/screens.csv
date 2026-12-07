@@ -90,3 +90,4 @@ date,cut,since,market,risk_mult,risk_usd,candidates,go,symbols
 2026-12-07,12:10,12:00,bearish,0.25,125.0,118,1,VALE
 2026-12-07,12:20,12:10,bearish,0.25,125.0,118,0,
 2026-12-07,12:30,12:20,bearish,0.25,125.0,121,0,
+2026-12-07,12:40,12:30,bearish,0.25,125.0,120,1,SQQQ

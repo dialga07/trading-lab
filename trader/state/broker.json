@@ -3364,6 +3364,48 @@
       "qty": "73",
       "price": 196.27,
       "plain": "SELL 73 ATI at 196.27"
+    },
+    {
+      "at": "2026-12-07T12:43:21-05:00",
+      "date": "2026-12-07",
+      "index": 1,
+      "fingerprint": "6d3843f8d5635edf",
+      "symbol": "SQQQ",
+      "side": "buy",
+      "qty": "189",
+      "kind": "entry",
+      "max_loss": 124.74,
+      "stop": 46.75,
+      "plain": "BUY 189 SQQQ, market, good for today / stop-loss 46.75 / take-profit 54.01 / max loss about $124.74 if the stop fills at 46.75 (it can fill worse in a fast market)",
+      "status": "approved",
+      "reply": "yes - standing paper authorization from the account owner",
+      "paper": true,
+      "broker": "alpaca"
+    },
+    {
+      "at": "2026-12-07T12:43:37-05:00",
+      "date": "2026-12-07",
+      "index": 1,
+      "fingerprint": "6d3843f8d5635edf",
+      "symbol": "SQQQ",
+      "side": "buy",
+      "plain": "BUY 189 SQQQ, market, good for today / stop-loss 46.75 / take-profit 54.01 / max loss about $124.74 if the stop fills at 46.75 (it can fill worse in a fast market)",
+      "status": "placed",
+      "qty": "189",
+      "kind": "entry",
+      "max_loss": 124.74,
+      "stop": 46.75,
+      "broker_order_id": "9dfda0d2-db32-4ba0-be48-1bb6add36ff5"
+    },
+    {
+      "at": "2026-12-07T12:43:37-05:00",
+      "date": "2026-12-07",
+      "status": "filled",
+      "symbol": "SQQQ",
+      "side": "buy",
+      "qty": "189",
+      "price": 47.229894,
+      "plain": "BUY 189 SQQQ at 47.23"
     }
   ]
 }
