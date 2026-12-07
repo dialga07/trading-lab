@@ -1,2 +1,3 @@
 date,symbol,qty,entry,stop,target,order_ids,status,exit_date,exit,exit_reason,pnl_usd,r_multiple,notes
 2026-12-07,HPQ,2,32.5638,32.08,38.13,buy 6b16c861-4279-4ec7-b26e-9a2dce32dfa3 / oco 6b16c60b-5a60-4bc0-a816-acb938e396d8,open,,,,,,"live test; plumbing test; setup orb; risk used $0.97; profit at target $11.13; approvals off"
+2026-12-07,RKT,2,15.335,15.16,16.81,buy 6b16c880-875f-47f7-bcf5-87123c899b0d / oco 6b16c64a-7590-417d-8d7c-56805ef61e62,open,,,,,,"live test; plumbing test; setup orb; risk used $0.35; profit at target $2.95; approvals off"
