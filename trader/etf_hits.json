@@ -1,10 +1,10 @@
 {
   "created_by": "trader-scanner",
-  "created_at": "2026-12-07T16:52:16Z",
+  "created_at": "2026-12-07T17:03:30Z",
   "mode": "orb",
-  "as_of": "2026-12-07 11:50 ET",
+  "as_of": "2026-12-07 12:00 ET",
   "universe": 30,
-  "scanned": 26,
+  "scanned": 25,
   "failed": 0,
   "unconfirmed": 0,
   "source": "yahoo",
@@ -16,19 +16,6 @@
   },
   "note": "A scan is a list of charts that match a rule, not a list of stocks to buy.",
   "hits": [
-    {
-      "symbol": "CONL",
-      "setups": [
-        "orb"
-      ],
-      "price": 1.27,
-      "at": "9:55 AM",
-      "bar_start": "09:50",
-      "bar_index": 4,
-      "or_high": 1.26,
-      "or_low": 1.18,
-      "pct_over": 0.54
-    },
     {
       "symbol": "MSTU",
       "setups": [
