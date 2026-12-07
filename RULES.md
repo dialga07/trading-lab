@@ -270,6 +270,20 @@ reading the Feb 20 review. Going live means:
 
 ## Live plumbing tests (real money, Robinhood, owner-started)
 
+### Live kill switch (owner, 2026-12-07)
+Two chat words, live money only (paper is not affected):
+- **KILL**: Claude disables the 7 live order routines and writes `live/HALT` (pushed
+  to main). `live_auth.py` answers NO while the file exists, so a run already
+  starting places nothing. Open positions keep their broker stops; the 15:49
+  Liquidation stays on and still sells them at the close.
+- **SELL ALL**: KILL, then on the MCP account (...9037) only: cancel every open
+  order, sell every position at market (whole shares, never more than held), and
+  record the exits in journal/live-tests.csv.
+- **RESUME**: Claude deletes `live/HALT` and re-enables the routines (only inside
+  an authorized week).
+Backup if Claude can't be reached: sell in the Robinhood app, and pause routines in
+the Claude app.
+
 Owner, 2026-12-03: paper trading keeps running in full during live weeks (both on,
 for more data and a same-day paper-vs-live comparison).
 

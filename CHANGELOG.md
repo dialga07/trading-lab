@@ -1,5 +1,13 @@
 # Rule changes
 
+## 2026-12-07 10:30 (owner)
+
+- **Live kill switch** (RULES "Live kill switch"): chat words KILL / SELL ALL /
+  RESUME; `live/HALT` makes live_auth.py answer NO. Live only.
+- **Fix: live runs pushed their journal rows to side branches**, so main (and the
+  loss-cap check) missed HPQ/RKT/NFLX. Rows merged onto main; all 8 live routine
+  prompts now work on main and push with `git push origin HEAD:main`.
+
 ## 2026-12-07 (owner: leveraged ETFs "as a new variable to the test", no restart)
 
 - **Leveraged ETFs added to the scan** (RULES 1b), paper and live: TSLL, NVDL, SOXL,

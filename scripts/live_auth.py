@@ -26,6 +26,7 @@ import csv, datetime, json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 P = os.path.join(HERE, "..", "live", "authorization.json")
 J = os.path.join(HERE, "..", "journal", "live-tests.csv")
+HALT = os.path.join(HERE, "..", "live", "HALT")
 RISK_PCT, LOSS_PCT, MAX_POSITIONS = 2.0, 40.0, 3
 MIN_POSITION_USD = 100.0  # a position may always use up to $100 (or all of C if less): small accounts need it for whole shares
 
@@ -43,6 +44,8 @@ def main():
     today = datetime.date.today()
     if "--today" in sys.argv:
         today = datetime.date.fromisoformat(sys.argv[sys.argv.index("--today") + 1])
+    if os.path.exists(HALT):  # owner's kill switch (RULES "Live kill switch"): nothing new, whatever else holds
+        return say(False, "HALT: the owner's kill switch is on (live/HALT). No live entries until the owner says RESUME.", as_json=as_json)
     try:
         a = json.load(open(P))
     except (OSError, ValueError):

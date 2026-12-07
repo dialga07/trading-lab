@@ -144,6 +144,11 @@ json.dump({"start": "2026-12-07", "end": "2026-12-11", "account_number": "954799
            "no_entry_days": ["2026-12-08"]}, open(os.path.join(d, "live", "authorization.json"), "w"))
 open(os.path.join(d, "journal", "live-tests.csv"), "w").write(hdr)
 check("live: NO on a macro day off listed in no_entry_days", la()[0] == 1)
+open(os.path.join(d, "live", "authorization.json"), "w").write(json.dumps({"start": "2026-12-07", "end": "2026-12-11",
+     "account_number": "954799037", "start_capital_usd": 100}))
+check("live: YES again on a normal day", la()[0] == 0)
+open(os.path.join(d, "live", "HALT"), "w").write("KILL")
+check("live: NO while the kill switch file live/HALT exists", la()[0] == 1)
 
 print("\n%s" % ("ALL PASS" if not fails else "FAILED: " + "; ".join(fails)))
 sys.exit(1 if fails else 0)
