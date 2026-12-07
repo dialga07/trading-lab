@@ -24,13 +24,20 @@ kept in the journal but not counted. See `CHANGELOG.md`.)
 1. **Universe:** US common stocks from `trader/universe.txt` ($5+), plus the ETFs
    SPY, QQQ, IWM, DIA, XLK, XLF, XLE, SMH.
 1b. **Leveraged ETFs (test variable, owner 2026-12-07):** also scan TSLL, NVDL,
-   SOXL, TQQQ, UPRO, SPXL, TNA, TECL, FAS, LABU, CONL, MSTU, SNDG (2x/3x long, bought
-   with cash, never inverse; the ETF scan's price floor is $1, not $5, for SNDG). Same rules, sizing and stops as any other pick; the stop
+   SOXL, TQQQ, UPRO, SPXL, TNA, TECL, FAS, LABU, CONL, MSTU, SNDG (2x/3x long) and the
+   inverse funds SQQQ, SOXS, SPXS, TZA, FAZ, LABD, TSLQ, NVD, MSTZ (2x/3x short: they
+   rise when the market or stock falls). All are BOUGHT with cash on their own
+   breakout: never short selling, never margin. The ETF scan's price floor is $1
+   (SNDG trades near $1.60). Same rules, sizing and stops as any other pick; the stop
    distance already caps the $ risk. Extra skips: when the underlying reports earnings
-   (TSLL TSLA, NVDL NVDA, CONL COIN, MSTU MSTR, SNDG SNDK), and never hold a leveraged ETF together
-   with its own underlying. Write `lev` in the trade's notes. They stay in the v2 count
+   (TSLL/TSLQ TSLA, NVDL/NVD NVDA, CONL COIN, MSTU/MSTZ MSTR, SNDG SNDK), and never
+   hold two positions on the same underlying at once, long or inverse (families:
+   QQQ TQQQ SQQQ; SMH SOXL SOXS; SPY UPRO SPXL SPXS; IWM TNA TZA; XLF FAS FAZ; LABU
+   LABD; TSLA TSLL TSLQ; NVDA NVDL NVD; MSTR MSTU MSTZ; SNDK SNDG). Write `lev` in the
+   notes (and `inv` for an inverse fund). They stay in the v2 count
    (no restart); `stats.py` shows them on a separate line so their effect can be judged.
-   Backtest (Sep-Nov, 9:50, current exits): 87 trades, 52% win, about +0.36R a trade.
+   Backtest (Sep-Nov, 9:50, current exits): long funds 87 trades, 52% win, about
+   +0.36R a trade; inverse funds 57 trades, 65% win, about +0.38R a trade.
 2. **Setup:** 15-minute opening-range breakout (`scan.py orb`), long only.
 3. **Selection:** the breakout hits, most traded first (price x volume). Skip a
    name if any of these is true:

@@ -8,6 +8,11 @@
 - **SNDG added** (owner, same day): Leverage Shares 2x long SanDisk (SNDK), the more
   traded of the two SNDK 2x funds (~21.7M shares a day vs ~1.6M for SNDC). It trades
   near $1.60, so the ETF scan's price floor is $1 instead of $5.
+- **Inverse leveraged ETFs added** (owner, same day: "both long and shorts"): SQQQ,
+  SOXS, SPXS, TZA, FAZ, LABD, TSLQ, NVD, MSTZ (each over ~1.5M shares a day; TECS,
+  CONI and an SNDK inverse were left out: too thin or none on Robinhood). Bought with
+  cash on their own breakout, never short selling. Never two positions on the same
+  underlying at once. Tagged `lev inv`. Backtest: 57 trades, 65% win, +0.38R a trade.
 - **Count not restarted** (owner's choice): stats.py prints a separate line for `lev`
   trades vs everything else so the variable can be judged at the reviews.
 

@@ -51,6 +51,9 @@ def main():
         line = lambda xs: "%d trades, win %.0f%%, mean %+.3fR, $%+.0f" % (
             len(xs), 100.0 * sum(1 for x in xs if x > 0) / len(xs), sum(xs) / len(xs), 500 * sum(xs)) if xs else "none"
         print("  leveraged ETFs (lev): %s | everything else: %s" % (line(lev), line(rest)))
+        inv = [x for r, x in zip(rows, rs) if re.search(r"\binv\b", r.get("notes") or "")]
+        if inv:
+            print("    of which inverse (inv): %s" % line(inv))
     tests = [
         ("sample (>=200 trades, >=3 months)", n >= 200 and len(months) >= 3),
         ("edge (mean > +0.20R)", mean > 0.20),
