@@ -3579,6 +3579,16 @@
       "qty": "227",
       "price": 92.59,
       "plain": "BUY 227 ORLY at 92.59"
+    },
+    {
+      "at": "2026-12-07T13:51:40-05:00",
+      "date": "2026-12-07",
+      "status": "filled",
+      "symbol": "APP",
+      "side": "sell",
+      "qty": "12",
+      "price": 392.74,
+      "plain": "SELL 12 APP at 392.74"
     }
   ]
 }

@@ -1,18 +1,6 @@
 {
-  "cash": 38214.76,
+  "cash": 42927.64,
   "positions": [
-    {
-      "ticker": "APP",
-      "shares": 12.0,
-      "lots": [
-        {
-          "id": "APP-1",
-          "date": "2026-12-07",
-          "shares": 12.0,
-          "cost": 4858.08
-        }
-      ]
-    },
     {
       "ticker": "NVDA",
       "shares": 62.0,
