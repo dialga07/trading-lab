@@ -1,51 +1,15 @@
 {
-  "cash": 10870.88,
+  "cash": 78331.5,
   "positions": [
     {
-      "ticker": "ACN",
-      "shares": 106.0,
+      "ticker": "MPWR",
+      "shares": 19.0,
       "lots": [
         {
-          "id": "ACN-1",
-          "date": "2026-12-03",
-          "shares": 106.0,
-          "cost": 25029.78
-        }
-      ]
-    },
-    {
-      "ticker": "LIN",
-      "shares": 30.0,
-      "lots": [
-        {
-          "id": "LIN-1",
-          "date": "2026-12-03",
-          "shares": 30.0,
-          "cost": 15802.2
-        }
-      ]
-    },
-    {
-      "ticker": "KO",
-      "shares": 264.0,
-      "lots": [
-        {
-          "id": "KO-1",
-          "date": "2026-12-03",
-          "shares": 264.0,
-          "cost": 24955.92
-        }
-      ]
-    },
-    {
-      "ticker": "HSY",
-      "shares": 141.0,
-      "lots": [
-        {
-          "id": "HSY-1",
-          "date": "2026-12-03",
-          "shares": 141.0,
-          "cost": 24848.43
+          "id": "MPWR-1",
+          "date": "2026-12-07",
+          "shares": 19.0,
+          "cost": 24610.89
         }
       ]
     }

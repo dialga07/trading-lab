@@ -1,33 +1,19 @@
 {
   "created_by": "trader-scanner",
-  "created_at": "2026-12-04T20:41:59Z",
+  "created_at": "2026-12-07T14:52:09Z",
   "mode": "orb",
-  "as_of": "2026-12-04 15:40 ET",
-  "universe": 8,
-  "scanned": 5,
+  "as_of": "2026-12-07 09:50 ET",
+  "universe": 30,
+  "scanned": 30,
   "failed": 0,
   "unconfirmed": 0,
   "source": "yahoo",
   "or_minutes": 15,
   "interval": "5m",
   "filters": {
-    "min_price": 5.0,
+    "min_price": 1.0,
     "min_volume": 0
   },
   "note": "A scan is a list of charts that match a rule, not a list of stocks to buy.",
-  "hits": [
-    {
-      "symbol": "SMH",
-      "setups": [
-        "orb"
-      ],
-      "price": 447.21,
-      "at": "2:40 PM",
-      "bar_start": "14:35",
-      "bar_index": 61,
-      "or_high": 446.79,
-      "or_low": 441.83,
-      "pct_over": 0.09
-    }
-  ]
+  "hits": []
 }
