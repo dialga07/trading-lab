@@ -5,6 +5,9 @@
 - **Leveraged ETFs added to the scan** (RULES 1b), paper and live: TSLL, NVDL, SOXL,
   TQQQ, UPRO, SPXL, TNA, TECL, FAS, LABU, CONL, MSTU. Same rules and sizing; skip on
   the underlying's earnings; never together with their own underlying; tagged `lev`.
+- **SNDG added** (owner, same day): Leverage Shares 2x long SanDisk (SNDK), the more
+  traded of the two SNDK 2x funds (~21.7M shares a day vs ~1.6M for SNDC). It trades
+  near $1.60, so the ETF scan's price floor is $1 instead of $5.
 - **Count not restarted** (owner's choice): stats.py prints a separate line for `lev`
   trades vs everything else so the variable can be judged at the reviews.
 

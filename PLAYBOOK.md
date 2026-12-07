@@ -32,7 +32,7 @@ Do every step even on a quiet day, and always end by committing and pushing.
    high_close=fill, stop_order_id). Stop when `size` answers NO.
 4. Scan:
    `python3 $S/trader-scanner/scan.py orb --at 09:50` and
-   `python3 $S/trader-scanner/scan.py orb --at 09:50 --symbols SPY,QQQ,IWM,DIA,XLK,XLF,XLE,SMH,TSLL,NVDL,SOXL,TQQQ,UPRO,SPXL,TNA,TECL,FAS,LABU,CONL,MSTU --out trader/etf_hits.json --min-volume 0`.
+   `python3 $S/trader-scanner/scan.py orb --at 09:50 --symbols SPY,QQQ,IWM,DIA,XLK,XLF,XLE,SMH,TSLL,NVDL,SOXL,TQQQ,UPRO,SPXL,TNA,TECL,FAS,LABU,CONL,MSTU,SNDG --out trader/etf_hits.json --min-volume 0 --min-price 1`.
    The cutoff is always 9:50 (RULES.md step 4), even if the run starts late.
    Exit code 1 with "No chart closed above its opening-range high" means no
    breakouts, not an error: log `no setups` and finish normally.
