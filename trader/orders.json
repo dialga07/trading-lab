@@ -1,18 +1,98 @@
 {
-  "created_by": "trader-broker",
-  "created_at": "2026-12-07T20:48:22Z",
+  "created_by": "trader-budget",
+  "created_at": "2026-12-08T14:52:24Z",
   "status": "proposed",
   "paper": true,
-  "note": "Flatten ticket. Nothing is placed until trader-risk passes it and you say yes in the chat.",
-  "source": "ticket.py flatten URI on 2026-12-07",
+  "note": "Proposals only. Nothing is placed until trader-risk passes each order and you say yes to it in the chat.",
+  "source": "scripts/screen_candidates.py 2026-12-08",
   "orders": [
     {
-      "symbol": "URI",
-      "side": "sell",
-      "qty": "10",
+      "symbol": "QQQ",
+      "side": "buy",
+      "qty": "38",
       "type": "market",
       "time_in_force": "day",
-      "why": "flat by 15:55 New York: closes the URI day trade before the close (qty from the broker, get_open_position)"
+      "order_class": "bracket",
+      "take_profit_limit_price": "683.02",
+      "stop_loss_stop_price": "647.71",
+      "why": "opening-range breakout on QQQ: 38 shares, bound by your position cap (38 x 3.83 = $145.54 at the stop)",
+      "plan": {
+        "entry": 651.54,
+        "stop": 647.71,
+        "target": 683.02,
+        "risk_per_share": 3.83,
+        "max_loss": 145.54,
+        "setup": "orb",
+        "entry_time": "9:50 AM",
+        "flat_by": "15:55"
+      },
+      "client_order_id": "tl-20261208-QQQ-1"
+    },
+    {
+      "symbol": "MSFT",
+      "side": "buy",
+      "qty": "52",
+      "type": "market",
+      "time_in_force": "day",
+      "order_class": "bracket",
+      "take_profit_limit_price": "545.02",
+      "stop_loss_stop_price": "466.92",
+      "why": "opening-range breakout on MSFT: 52 shares, bound by your position cap (52 x 7.30 = $379.60 at the stop)",
+      "plan": {
+        "entry": 474.22,
+        "stop": 466.92,
+        "target": 545.02,
+        "risk_per_share": 7.3,
+        "max_loss": 379.6,
+        "setup": "orb",
+        "entry_time": "9:50 AM",
+        "flat_by": "15:55"
+      },
+      "client_order_id": "tl-20261208-MSFT-1"
+    },
+    {
+      "symbol": "AMZN",
+      "side": "buy",
+      "qty": "95",
+      "type": "market",
+      "time_in_force": "day",
+      "order_class": "bracket",
+      "take_profit_limit_price": "292.32",
+      "stop_loss_stop_price": "258.00",
+      "why": "opening-range breakout on AMZN: 95 shares, bound by your position cap (95 x 3.12 = $296.40 at the stop)",
+      "plan": {
+        "entry": 261.12,
+        "stop": 258.0,
+        "target": 292.32,
+        "risk_per_share": 3.12,
+        "max_loss": 296.4,
+        "setup": "orb",
+        "entry_time": "9:50 AM",
+        "flat_by": "15:55"
+      },
+      "client_order_id": "tl-20261208-AMZN-1"
+    },
+    {
+      "symbol": "TQQQ",
+      "side": "buy",
+      "qty": "351",
+      "type": "market",
+      "time_in_force": "day",
+      "order_class": "bracket",
+      "take_profit_limit_price": "55.59",
+      "stop_loss_stop_price": "47.78",
+      "why": "opening-range breakout on TQQQ: 351 shares, bound by your cash after the buffer (351 x 0.84 = $294.84 at the stop)",
+      "plan": {
+        "entry": 48.62,
+        "stop": 47.78,
+        "target": 55.59,
+        "risk_per_share": 0.84,
+        "max_loss": 294.84,
+        "setup": "orb",
+        "entry_time": "9:50 AM",
+        "flat_by": "15:55"
+      },
+      "client_order_id": "tl-20261208-TQQQ-1"
     }
   ]
 }

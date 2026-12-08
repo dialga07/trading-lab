@@ -1,502 +1,271 @@
 {
- "date": "2026-12-07",
+ "date": "2026-12-08",
  "risk": {
-  "mult": 0.25,
-  "risk_usd": 125.0,
-  "live_mult": 0.25,
-  "inv_mult": 0.375,
-  "inv_risk_usd": 187.5,
-  "inv_live_mult": 0.375,
-  "market": "bearish",
-  "time": "afternoon: prior 0.50 (6 of 20 trades needed)",
-  "market_why": "SPY 720.60 vs 50-day 752.88 (below), vs VWAP 721.71 (below)",
-  "today": "today's closed trades $-1416 -> 0.50"
+  "mult": 1.0,
+  "risk_usd": 500.0,
+  "live_mult": 1.0,
+  "inv_mult": 1.0,
+  "inv_risk_usd": 500.0,
+  "inv_live_mult": 1.0,
+  "market": "neutral",
+  "time": "opening: prior 1.00 (6 of 20 trades needed)",
+  "market_why": "SPY 725.56 vs 50-day 752.09 (below), vs VWAP 724.05 (above)",
+  "today": "today's closed trades $+0 -> 1.00"
  },
- "plans": {},
+ "plans": {
+  "QQQ": {
+   "symbol": "QQQ",
+   "side": "buy",
+   "date": "2026-12-08",
+   "setup": "orb",
+   "entry": 650.92,
+   "stop": 647.71,
+   "target": 683.02,
+   "target_2r": 657.34,
+   "entry_time": "9:50 AM",
+   "flat_by": "15:55",
+   "stop_label": "opening-range midpoint",
+   "target_label": "2R (two times the risk)",
+   "or_high": 649.92,
+   "or_low": 645.5,
+   "qty": 38,
+   "trigger_price": 650.92,
+   "risk_usd": 121.98,
+   "risk_mult": 1.0,
+   "live_mult": 1.0,
+   "inverse": false
+  },
+  "MSFT": {
+   "symbol": "MSFT",
+   "side": "buy",
+   "date": "2026-12-08",
+   "setup": "orb",
+   "entry": 474.02,
+   "stop": 466.92,
+   "target": 545.02,
+   "target_2r": 488.22,
+   "entry_time": "9:50 AM",
+   "flat_by": "15:55",
+   "stop_label": "opening-range midpoint",
+   "target_label": "2R (two times the risk)",
+   "or_high": 473.16,
+   "or_low": 460.69,
+   "qty": 52,
+   "trigger_price": 474.02,
+   "risk_usd": 369.2,
+   "risk_mult": 1.0,
+   "live_mult": 1.0,
+   "inverse": false
+  },
+  "AMZN": {
+   "symbol": "AMZN",
+   "side": "buy",
+   "date": "2026-12-08",
+   "setup": "orb",
+   "entry": 261.12,
+   "stop": 258.0,
+   "target": 292.32,
+   "target_2r": 267.36,
+   "entry_time": "9:50 AM",
+   "flat_by": "15:55",
+   "stop_label": "opening-range midpoint",
+   "target_label": "2R (two times the risk)",
+   "or_high": 260.34,
+   "or_low": 255.66,
+   "qty": 95,
+   "trigger_price": 261.12,
+   "risk_usd": 296.4,
+   "risk_mult": 1.0,
+   "live_mult": 1.0,
+   "inverse": false
+  },
+  "TQQQ": {
+   "symbol": "TQQQ",
+   "side": "buy",
+   "date": "2026-12-08",
+   "setup": "orb",
+   "entry": 48.49,
+   "stop": 47.78,
+   "target": 55.59,
+   "target_2r": 49.91,
+   "entry_time": "9:50 AM",
+   "flat_by": "15:55",
+   "stop_label": "opening-range midpoint",
+   "target_label": "2R (two times the risk)",
+   "or_high": 48.27,
+   "or_low": 47.3,
+   "qty": 351,
+   "trigger_price": 48.49,
+   "risk_usd": 249.21,
+   "risk_mult": 1.0,
+   "live_mult": 1.0,
+   "inverse": false
+  }
+ },
  "skips": [
   [
-   "NVDA",
-   "breakout at 10:20 was screened by an earlier run"
+   "SPY",
+   "at 725.67 the plan no longer works (stop 723.28, target 728.56, reward:risk under 1.5)"
   ],
   [
-   "SPCX",
-   "breakout at 09:55 was screened by an earlier run"
+   "SNOW",
+   "up 8.2% from the previous close (> 8%)"
   ],
   [
-   "ANT",
-   "breakout at 09:50 was screened by an earlier run"
+   "IONQ",
+   "at 31.11 the plan no longer works (stop 29.71, target 32.44, reward:risk under 1.5)"
   ],
   [
-   "MU",
-   "breakout at 10:20 was screened by an earlier run"
+   "XLK",
+   "at 160.19 the plan no longer works (stop 158.84, target 162.20, reward:risk under 1.5)"
   ],
   [
-   "AMD",
-   "breakout at 10:15 was screened by an earlier run"
+   "NOW",
+   "at 86.65 the plan no longer works (stop 84.63, target 89.28, reward:risk under 1.5)"
   ],
   [
-   "SMH",
-   "breakout at 10:25 was screened by an earlier run"
+   "SAIL",
+   "up 11.7% from the previous close (> 8%)"
   ],
   [
-   "ORCL",
-   "breakout at 10:25 was screened by an earlier run"
+   "OKTA",
+   "up 10.1% from the previous close (> 8%)"
   ],
   [
-   "AVGO",
-   "breakout at 10:25 was screened by an earlier run"
+   "CRM",
+   "at 186.20 the plan no longer works (stop 182.99, target 190.01, reward:risk under 1.5)"
   ],
   [
-   "SQQQ",
-   "breakout at 12:35 was screened by an earlier run"
+   "SHOP",
+   "at 152.08 the plan no longer works (stop 148.72, target 156.43, reward:risk under 1.5)"
   ],
   [
-   "MRVL",
-   "breakout at 10:15 was screened by an earlier run"
+   "SPXL",
+   "at 230.69 the plan no longer works (stop 228.54, target 232.98, reward:risk under 1.5)"
   ],
   [
-   "MSTR",
-   "breakout at 10:05 was screened by an earlier run"
-  ],
-  [
-   "APP",
-   "breakout at 10:00 was screened by an earlier run"
-  ],
-  [
-   "DELL",
-   "breakout at 10:40 was screened by an earlier run"
-  ],
-  [
-   "ASML",
-   "breakout at 10:00 was screened by an earlier run"
-  ],
-  [
-   "PLTR",
-   "breakout at 10:05 was screened by an earlier run"
-  ],
-  [
-   "LITE",
-   "breakout at 09:50 was screened by an earlier run"
-  ],
-  [
-   "NFLX",
-   "breakout at 10:10 was screened by an earlier run"
-  ],
-  [
-   "MRNA",
-   "breakout at 10:10 was screened by an earlier run"
-  ],
-  [
-   "COHR",
-   "breakout at 09:50 was screened by an earlier run"
-  ],
-  [
-   "LRCX",
-   "breakout at 13:35 was screened by an earlier run"
-  ],
-  [
-   "AMAT",
-   "breakout at 12:10 was screened by an earlier run"
-  ],
-  [
-   "COIN",
-   "breakout at 09:55 was screened by an earlier run"
-  ],
-  [
-   "MA",
-   "breakout at 09:50 was screened by an earlier run"
-  ],
-  [
-   "TMO",
-   "breakout at 09:50 was screened by an earlier run"
-  ],
-  [
-   "CHTR",
-   "breakout at 09:50 was screened by an earlier run"
-  ],
-  [
-   "MCD",
-   "breakout at 10:00 was screened by an earlier run"
-  ],
-  [
-   "ANET",
-   "breakout at 09:50 was screened by an earlier run"
-  ],
-  [
-   "XOM",
-   "breakout at 09:55 was screened by an earlier run"
-  ],
-  [
-   "AZO",
-   "breakout at 13:35 was screened by an earlier run"
-  ],
-  [
-   "CMCSA",
-   "breakout at 13:40 was screened by an earlier run"
+   "ACN",
+   "at 254.92 the plan no longer works (stop 249.08, target 261.71, reward:risk under 1.5)"
   ],
   [
    "S",
-   "breakout at 10:05 was screened by an earlier run"
+   "at 33.85 the plan no longer works (stop 32.76, target 35.46, reward:risk under 1.5)"
   ],
   [
-   "PWR",
-   "breakout at 10:20 was screened by an earlier run"
+   "DDOG",
+   "up 10.1% from the previous close (> 8%)"
   ],
   [
-   "URI",
-   "breakout at 13:55 was screened by an earlier run"
+   "NTSK",
+   "at 36.33 the plan no longer works (stop 35.17, target 38.02, reward:risk under 1.5)"
   ],
   [
-   "REGN",
-   "breakout at 09:55 was screened by an earlier run"
+   "UPRO",
+   "at 120.55 the plan no longer works (stop 119.41, target 121.93, reward:risk under 1.5)"
   ],
   [
-   "ABT",
-   "breakout at 09:55 was screened by an earlier run"
+   "RGTI",
+   "at 10.90 the plan no longer works (stop 10.48, target 11.26, reward:risk under 1.5)"
   ],
   [
-   "BAH",
-   "breakout at 10:00 was screened by an earlier run"
+   "RBRK",
+   "at 118.74 the plan no longer works (stop 113.95, target 124.66, reward:risk under 1.5)"
   ],
   [
-   "EOG",
-   "breakout at 09:55 was screened by an earlier run"
+   "CHKP",
+   "at 183.16 the plan no longer works (stop 179.95, target 187.51, reward:risk under 1.5)"
   ],
   [
-   "AEM",
-   "breakout at 09:50 was screened by an earlier run"
-  ],
-  [
-   "ATI",
-   "breakout at 12:00 was screened by an earlier run"
-  ],
-  [
-   "DVN",
-   "breakout at 09:50 was screened by an earlier run"
-  ],
-  [
-   "RKLB",
-   "breakout at 10:05 was screened by an earlier run"
-  ],
-  [
-   "ZTS",
-   "breakout at 09:55 was screened by an earlier run"
-  ],
-  [
-   "ADBE",
-   "breakout at 09:55 was screened by an earlier run"
-  ],
-  [
-   "CIEN",
-   "breakout at 09:50 was screened by an earlier run"
-  ],
-  [
-   "ARM",
-   "breakout at 10:20 was screened by an earlier run"
-  ],
-  [
-   "SPOT",
-   "breakout at 09:55 was screened by an earlier run"
-  ],
-  [
-   "TRV",
-   "breakout at 09:50 was screened by an earlier run"
-  ],
-  [
-   "AMGN",
-   "breakout at 09:55 was screened by an earlier run"
-  ],
-  [
-   "CBOE",
-   "breakout at 09:50 was screened by an earlier run"
-  ],
-  [
-   "ABNB",
-   "breakout at 09:55 was screened by an earlier run"
-  ],
-  [
-   "VEEV",
-   "breakout at 09:50 was screened by an earlier run"
-  ],
-  [
-   "BDX",
-   "breakout at 14:05 was screened by an earlier run"
-  ],
-  [
-   "MMM",
-   "breakout at 09:55 was screened by an earlier run"
-  ],
-  [
-   "MPWR",
-   "breakout at 09:50 was screened by an earlier run"
-  ],
-  [
-   "MELI",
-   "breakout at 10:00 was screened by an earlier run"
-  ],
-  [
-   "FIX",
-   "breakout at 10:25 was screened by an earlier run"
-  ],
-  [
-   "CDNS",
-   "breakout at 09:50 was screened by an earlier run"
-  ],
-  [
-   "OXY",
-   "breakout at 10:00 was screened by an earlier run"
-  ],
-  [
-   "SM",
-   "breakout at 09:55 was screened by an earlier run"
-  ],
-  [
-   "CEG",
-   "breakout at 10:20 was screened by an earlier run"
-  ],
-  [
-   "ORLY",
-   "breakout at 13:35 was screened by an earlier run"
-  ],
-  [
-   "IR",
-   "breakout at 11:10 was screened by an earlier run"
-  ],
-  [
-   "PDD",
-   "breakout at 10:25 was screened by an earlier run"
-  ],
-  [
-   "XYZ",
-   "breakout at 09:55 was screened by an earlier run"
-  ],
-  [
-   "DHR",
-   "breakout at 09:50 was screened by an earlier run"
-  ],
-  [
-   "MCK",
-   "breakout at 09:55 was screened by an earlier run"
-  ],
-  [
-   "BMNR",
-   "breakout at 10:05 was screened by an earlier run"
-  ],
-  [
-   "VST",
-   "breakout at 13:55 was screened by an earlier run"
-  ],
-  [
-   "MDB",
-   "breakout at 11:05 was screened by an earlier run"
-  ],
-  [
-   "EQT",
-   "breakout at 09:50 was screened by an earlier run"
-  ],
-  [
-   "AXON",
-   "breakout at 09:50 was screened by an earlier run"
-  ],
-  [
-   "PGR",
-   "breakout at 09:55 was screened by an earlier run"
-  ],
-  [
-   "SE",
-   "breakout at 09:55 was screened by an earlier run"
-  ],
-  [
-   "DXCM",
-   "breakout at 09:50 was screened by an earlier run"
-  ],
-  [
-   "NOK",
-   "breakout at 10:05 was screened by an earlier run"
-  ],
-  [
-   "ON",
-   "no breakout close by 15:40 (expired)"
-  ],
-  [
-   "CVNA",
-   "breakout at 10:00 was screened by an earlier run"
-  ],
-  [
-   "SPGI",
-   "breakout at 09:55 was screened by an earlier run"
-  ],
-  [
-   "SAP",
-   "breakout at 09:50 was screened by an earlier run"
-  ],
-  [
-   "CB",
-   "breakout at 10:00 was screened by an earlier run"
-  ],
-  [
-   "WULF",
-   "breakout at 10:25 was screened by an earlier run"
-  ],
-  [
-   "RDDT",
-   "breakout at 10:35 was screened by an earlier run"
-  ],
-  [
-   "GLW",
-   "breakout at 09:50 was screened by an earlier run"
-  ],
-  [
-   "TEL",
-   "breakout at 09:50 was screened by an earlier run"
-  ],
-  [
-   "MO",
-   "breakout at 10:00 was screened by an earlier run"
-  ],
-  [
-   "HCA",
-   "breakout at 14:45 was screened by an earlier run"
-  ],
-  [
-   "PYPL",
-   "breakout at 09:55 was screened by an earlier run"
-  ],
-  [
-   "SPXS",
-   "breakout at 10:50 was screened by an earlier run"
-  ],
-  [
-   "PH",
-   "breakout at 11:55 was screened by an earlier run"
-  ],
-  [
-   "CHYM",
-   "breakout at 09:50 was screened by an earlier run"
-  ],
-  [
-   "FN",
-   "breakout at 10:25 was screened by an earlier run"
-  ],
-  [
-   "WST",
-   "breakout at 09:55 was screened by an earlier run"
-  ],
-  [
-   "MAR",
-   "breakout at 09:55 was screened by an earlier run"
-  ],
-  [
-   "NI",
-   "breakout at 09:50 was screened by an earlier run"
-  ],
-  [
-   "EQIX",
-   "breakout at 09:50 was screened by an earlier run"
-  ],
-  [
-   "DOCU",
-   "breakout at 09:50 was screened by an earlier run"
-  ],
-  [
-   "ICE",
-   "breakout at 10:10 was screened by an earlier run"
-  ],
-  [
-   "ALNY",
-   "breakout at 09:55 was screened by an earlier run"
-  ],
-  [
-   "ENTG",
-   "breakout at 10:25 was screened by an earlier run"
-  ],
-  [
-   "HONA",
-   "breakout at 10:15 was screened by an earlier run"
-  ],
-  [
-   "RIOT",
-   "breakout at 10:35 was screened by an earlier run"
-  ],
-  [
-   "UL",
-   "breakout at 09:55 was screened by an earlier run"
-  ],
-  [
-   "HWM",
-   "breakout at 10:05 was screened by an earlier run"
-  ],
-  [
-   "CME",
-   "breakout at 09:55 was screened by an earlier run"
+   "WDAY",
+   "at 175.50 the plan no longer works (stop 171.91, target 180.22, reward:risk under 1.5)"
   ],
   [
    "QNT",
-   "breakout at 10:05 was screened by an earlier run"
+   "at 52.89 the plan no longer works (stop 49.25, target 56.90, reward:risk under 1.5)"
   ],
   [
-   "KEYS",
-   "breakout at 15:15 was screened by an earlier run"
+   "TWLO",
+   "at 189.85 the plan no longer works (stop 184.68, target 196.86, reward:risk under 1.5)"
   ],
   [
-   "NRG",
-   "no breakout close by 15:40 (expired)"
+   "PATH",
+   "at 10.72 the plan no longer works (stop 10.42, target 11.08, reward:risk under 1.5)"
   ],
   [
-   "MCO",
-   "breakout at 09:55 was screened by an earlier run"
+   "DKS",
+   "at 139.81 the plan no longer works (stop 137.58, target 142.23, reward:risk under 1.5)"
   ],
   [
-   "DGX",
-   "breakout at 09:55 was screened by an earlier run"
+   "INFQ",
+   "at 9.06 the plan no longer works (stop 8.76, target 9.36, reward:risk under 1.5)"
   ],
   [
-   "NTAP",
-   "breakout at 10:05 was screened by an earlier run"
+   "ZETA",
+   "at 35.66 the plan no longer works (stop 34.42, target 37.33, reward:risk under 1.5)"
   ],
   [
-   "NTRA",
-   "breakout at 09:55 was screened by an earlier run"
+   "IOT",
+   "at 43.21 the plan no longer works (stop 42.46, target 44.17, reward:risk under 1.5)"
   ],
   [
-   "IBKR",
-   "breakout at 09:55 was screened by an earlier run"
+   "GD",
+   "at 373.45 the plan no longer works (stop 371.40, target 376.08, reward:risk under 1.5)"
   ],
   [
-   "CELH",
-   "breakout at 09:55 was screened by an earlier run"
+   "BURL",
+   "at 222.79 the plan no longer works (stop 218.78, target 228.38, reward:risk under 1.5)"
   ],
   [
-   "SSNC",
-   "breakout at 09:55 was screened by an earlier run"
+   "DT",
+   "at 50.26 the plan no longer works (stop 48.76, target 52.30, reward:risk under 1.5)"
   ],
   [
-   "VSXY",
-   "breakout at 10:25 was screened by an earlier run"
+   "GEN",
+   "at 32.43 the plan no longer works (stop 31.70, target 33.20, reward:risk under 1.5)"
   ],
   [
-   "HUT",
-   "breakout at 10:05 was screened by an earlier run"
+   "FAZ",
+   "at 33.58 the plan no longer works (stop 33.60, target 34.47, reward:risk under 1.5)"
   ],
   [
-   "OKE",
-   "breakout at 09:55 was screened by an earlier run"
+   "TYL",
+   "at 430.41 the plan no longer works (stop 425.89, target 435.13, reward:risk under 1.5)"
   ],
   [
-   "WAT",
-   "breakout at 09:55 was screened by an earlier run"
+   "AFRM",
+   "at 63.95 the plan no longer works (stop 63.07, target 64.81, reward:risk under 1.5)"
   ],
   [
-   "IDXX",
-   "breakout at 09:50 was screened by an earlier run"
+   "ROP",
+   "at 495.74 the plan no longer works (stop 490.62, target 502.11, reward:risk under 1.5)"
   ],
   [
-   "LABD",
-   "breakout at 11:05 was screened by an earlier run"
+   "HUBS",
+   "at 192.24 the plan no longer works (stop 187.52, target 197.54, reward:risk under 1.5)"
   ],
   [
-   "MSTU",
-   "breakout at 10:05 was screened by an earlier run"
+   "GWRE",
+   "at 146.10 the plan no longer works (stop 141.60, target 150.09, reward:risk under 1.5)"
+  ],
+  [
+   "DOCN",
+   "at 78.64 the plan no longer works (stop 76.67, target 79.88, reward:risk under 1.5)"
+  ],
+  [
+   "BSY",
+   "at 43.10 the plan no longer works (stop 42.52, target 43.75, reward:risk under 1.5)"
+  ],
+  [
+   "MTCH",
+   "at 42.55 the plan no longer works (stop 42.20, target 42.92, reward:risk under 1.5)"
+  ],
+  [
+   "COR",
+   "at 357.88 the plan no longer works (stop 356.23, target 360.01, reward:risk under 1.5)"
+  ],
+  [
+   "NWSA",
+   "at 26.85 the plan no longer works (stop 26.49, target 27.18, reward:risk under 1.5)"
   ]
  ]
 }

@@ -1,4 +1,17 @@
 {
-  "cash": 101337.75,
-  "positions": []
+  "cash": 76583.41,
+  "positions": [
+    {
+      "ticker": "QQQ",
+      "shares": 38.0,
+      "lots": [
+        {
+          "id": "QQQ-1",
+          "date": "2026-12-08",
+          "shares": 38.0,
+          "cost": 24754.34
+        }
+      ]
+    }
+  ]
 }
