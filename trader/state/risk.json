@@ -1,31 +1,31 @@
 {
   "date": "2026-12-08",
-  "now_new_york": "2026-12-08 10:36",
+  "now_new_york": "2026-12-08 10:42",
   "paper": true,
   "results": [
     {
       "index": 1,
-      "symbol": "CCL",
+      "symbol": "EW",
       "side": "buy",
       "kind": "entry",
-      "amount": "796 shares",
-      "value_usd": 22916.84,
-      "entry_ref": 28.79,
+      "amount": "212 shares",
+      "value_usd": 22857.84,
+      "entry_ref": 107.82,
       "entry_ref_from": "plan",
-      "stop": 28.59,
-      "target": 30.79,
-      "risk_per_share": 0.2,
-      "max_loss": 159.2,
+      "stop": 107.18,
+      "target": 114.22,
+      "risk_per_share": 0.64,
+      "max_loss": 135.68,
       "reward_risk": 10.0,
-      "fingerprint": "0518e0ccad288053",
+      "fingerprint": "85740c1496d1a712",
       "verdict": "BLOCK",
       "reasons": [
-        "cash: leaves $10,006.80 cash, under your 10% buffer of $10,098.38"
+        "cash: leaves $10,065.80 cash, under your 10% buffer of $10,098.38"
       ],
       "warnings": [],
       "info": [
-        "entry 28.79 (the plan's entry), stop 28.59, target 30.79: risk 0.20 a share",
-        "max loss $159.20 (limit $750), reward:risk 10.00 (min 1.5)"
+        "entry 107.82 (the plan's entry), stop 107.18, target 114.22: risk 0.64 a share",
+        "max loss $135.68 (limit $750), reward:risk 10.00 (min 1.5)"
       ]
     }
   ],
@@ -45,7 +45,7 @@
     "loss_at_risk": 1517.42,
     "day_trades_5d": null
   },
-  "prices_as_of": "2026-12-08T15:36:42Z",
-  "checked_at": "2026-12-08T15:36:59Z",
+  "prices_as_of": "2026-12-08T15:42:14Z",
+  "checked_at": "2026-12-08T15:42:35Z",
   "orders_file": "trader/orders.json"
 }
