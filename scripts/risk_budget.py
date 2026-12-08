@@ -95,7 +95,7 @@ def market_state(today=None, quotes=None):
 MARKET_W = {"bullish": 1.5, "neutral": 1.0, "bearish": 0.5}
 # Inverse leveraged ETFs (RULES 1b) rise when the market falls, so their market weight is
 # flipped (owner 2026-12-07): bearish 1.5, neutral 1.0, bullish 0.5.
-INVERSE = {"SQQQ", "SOXS", "SPXS", "TZA", "FAZ", "LABD", "TSLQ", "NVD", "MSTZ"}
+INVERSE = {"SQQQ", "SOXS", "SPXS", "TZA", "FAZ", "LABD", "TSLQ", "NVD", "MSTZ", "UVXY", "VXX"}  # VIX funds rise when stocks fall
 LEVERAGED_LONG = {"TSLL", "NVDL", "SOXL", "TQQQ", "UPRO", "SPXL", "TNA", "TECL", "FAS", "LABU", "CONL", "MSTU", "SNDG"}
 FLIP = {"bullish": "bearish", "neutral": "neutral", "bearish": "bullish"}
 

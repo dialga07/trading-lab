@@ -26,14 +26,16 @@ kept in the journal but not counted. See `CHANGELOG.md`.)
 1b. **Leveraged ETFs (test variable, owner 2026-12-07):** also scan TSLL, NVDL,
    SOXL, TQQQ, UPRO, SPXL, TNA, TECL, FAS, LABU, CONL, MSTU, SNDG (2x/3x long) and the
    inverse funds SQQQ, SOXS, SPXS, TZA, FAZ, LABD, TSLQ, NVD, MSTZ (2x/3x short: they
-   rise when the market or stock falls). All are BOUGHT with cash on their own
+   rise when the market or stock falls), plus the VIX funds UVXY (1.5x) and VXX (owner
+   2026-12-08; treated as inverse: they rise when stocks fall; day trades only, they
+   lose value over time; backtest 12 trades, 67% win, too few to judge). All are BOUGHT with cash on their own
    breakout: never short selling, never margin. The ETF scan's price floor is $1
    (SNDG trades near $1.60). Same rules, sizing and stops as any other pick; the stop
    distance already caps the $ risk. Extra skips: when the underlying reports earnings
    (TSLL/TSLQ TSLA, NVDL/NVD NVDA, CONL COIN, MSTU/MSTZ MSTR, SNDG SNDK), and never
    hold two positions on the same underlying at once, long or inverse (families:
    QQQ TQQQ SQQQ; SMH SOXL SOXS; SPY UPRO SPXL SPXS; IWM TNA TZA; XLF FAS FAZ; LABU
-   LABD; TSLA TSLL TSLQ; NVDA NVDL NVD; MSTR MSTU MSTZ; SNDK SNDG). Write `lev` in the
+   LABD; UVXY VXX; TSLA TSLL TSLQ; NVDA NVDL NVD; MSTR MSTU MSTZ; SNDK SNDG). Write `lev` in the
    notes (and `inv` for an inverse fund). They stay in the v2 count
    (no restart); `stats.py` shows them on a separate line so their effect can be judged.
    Backtest (Sep-Nov, 9:50, current exits): long funds 87 trades, 52% win, about

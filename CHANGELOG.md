@@ -1,5 +1,10 @@
 # Rule changes
 
+## 2026-12-08 18:45 (owner: VIX "that's a good buy")
+
+- **UVXY and VXX added** to the leveraged funds, treated as inverse (flipped market
+  weight, `lev inv`, one of the two at a time). Backtest: 12 trades, 67% win.
+
 ## 2026-12-08 18:30 (owner: "keep the live running throughout the week", "pause paper for now")
 
 - **Live trades Wed Dec 9 and Thu Dec 10 too** (owner chose it for more data, knowing
