@@ -1,70 +1,47 @@
 {
   "date": "2026-12-08",
-  "now_new_york": "2026-12-08 11:12",
+  "now_new_york": "2026-12-08 11:22",
   "paper": true,
   "results": [
     {
       "index": 1,
-      "symbol": "APP",
+      "symbol": "IBN",
       "side": "buy",
       "kind": "entry",
-      "amount": "14 shares",
-      "value_usd": 5733.84,
-      "entry_ref": 409.56,
+      "amount": "660 shares",
+      "value_usd": 24967.8,
+      "entry_ref": 37.83,
       "entry_ref_from": "plan",
-      "stop": 396.5,
-      "target": 540.16,
-      "risk_per_share": 13.06,
-      "max_loss": 182.84,
+      "stop": 37.63,
+      "target": 39.83,
+      "risk_per_share": 0.2,
+      "max_loss": 132.0,
       "reward_risk": 10.0,
-      "fingerprint": "f0c5536ad5ba9792",
+      "fingerprint": "0a587517fb4793fa",
       "verdict": "PASS",
       "reasons": [],
       "warnings": [],
       "info": [
-        "entry 409.56 (the plan's entry), stop 396.50, target 540.16: risk 13.06 a share",
-        "max loss $182.84 (limit $750), reward:risk 10.00 (min 1.5)"
-      ]
-    },
-    {
-      "index": 2,
-      "symbol": "COGT",
-      "side": "buy",
-      "kind": "entry",
-      "amount": "146 shares",
-      "value_usd": 3965.36,
-      "entry_ref": 27.16,
-      "entry_ref_from": "plan",
-      "stop": 25.88,
-      "target": 39.96,
-      "risk_per_share": 1.28,
-      "max_loss": 186.88,
-      "reward_risk": 10.0,
-      "fingerprint": "b857163d18520397",
-      "verdict": "PASS",
-      "reasons": [],
-      "warnings": [],
-      "info": [
-        "entry 27.16 (the plan's entry), stop 25.88, target 39.96: risk 1.28 a share",
-        "max loss $186.88 (limit $750), reward:risk 10.00 (min 1.5)"
+        "entry 37.83 (the plan's entry), stop 37.63, target 39.83: risk 0.20 a share",
+        "max loss $132 (limit $750), reward:risk 10.00 (min 1.5)"
       ]
     }
   ],
-  "pass": 2,
+  "pass": 1,
   "block": 0,
   "warnings": [
     "no price for SOXS: valued at its cost basis $12,732.86",
     "no price for CMCSA: valued at its cost basis $9,897.54",
-    "no price for SQQQ: valued at its cost basis $24,807.95"
+    "no price for COGT: valued at its cost basis $3,975.58"
   ],
-  "cash_after": 44075.94,
+  "cash_after": 49810.91,
   "today": {
-    "orders_placed": 8,
-    "entries_placed": 8,
-    "loss_at_risk": 1822.37,
+    "orders_placed": 9,
+    "entries_placed": 9,
+    "loss_at_risk": 2009.25,
     "day_trades_5d": null
   },
-  "prices_as_of": "2026-12-08T16:12:16Z",
-  "checked_at": "2026-12-08T16:12:33Z",
+  "prices_as_of": "2026-12-08T16:22:34Z",
+  "checked_at": "2026-12-08T16:22:49Z",
   "orders_file": "trader/orders.json"
 }
