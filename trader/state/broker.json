@@ -4605,6 +4605,16 @@
       "kind": "entry",
       "max_loss": 182.84,
       "stop": 396.5
+    },
+    {
+      "at": "2026-12-08T11:21:01-05:00",
+      "date": "2026-12-08",
+      "status": "filled",
+      "symbol": "SQQQ",
+      "side": "sell",
+      "qty": "535",
+      "price": 46.69,
+      "plain": "SELL 535 SQQQ at 46.69"
     }
   ]
 }

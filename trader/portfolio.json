@@ -1,5 +1,5 @@
 {
-  "cash": 49799.56,
+  "cash": 74778.71,
   "positions": [
     {
       "ticker": "SOXS",
@@ -22,18 +22,6 @@
           "date": "2026-12-08",
           "shares": 367.0,
           "cost": 9897.54
-        }
-      ]
-    },
-    {
-      "ticker": "SQQQ",
-      "shares": 535.0,
-      "lots": [
-        {
-          "id": "SQQQ-1",
-          "date": "2026-12-08",
-          "shares": 535.0,
-          "cost": 24807.95
         }
       ]
     },
