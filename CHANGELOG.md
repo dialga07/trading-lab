@@ -4,7 +4,7 @@
 
 - **Live trades Wed Dec 9 and Thu Dec 10 too** (owner chose it for more data, knowing
   the macro-day backtest was negative): no_entry_days emptied for this week. Focus
-  for those days: default (all). Paper routines paused until the owner says otherwise.
+  for those days: leveraged only ("lev", owner: "no stocks just leveraged funds"). Paper routines paused until the owner says otherwise.
 
 ## 2026-12-08 11:20 (owner: "make leveraged only the default for next live week")
 

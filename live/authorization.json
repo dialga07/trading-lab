@@ -9,5 +9,6 @@
   "focus": {
     "2026-12-08": "inverse",
     "2026-12-11": "inverse+lev"
-  }
+  },
+  "default_focus": "lev"
 }
