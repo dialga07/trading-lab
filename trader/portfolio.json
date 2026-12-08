@@ -1,5 +1,5 @@
 {
-  "cash": 53775.14,
+  "cash": 49799.56,
   "positions": [
     {
       "ticker": "SOXS",
@@ -34,6 +34,18 @@
           "date": "2026-12-08",
           "shares": 535.0,
           "cost": 24807.95
+        }
+      ]
+    },
+    {
+      "ticker": "COGT",
+      "shares": 146.0,
+      "lots": [
+        {
+          "id": "COGT-1",
+          "date": "2026-12-08",
+          "shares": 146.0,
+          "cost": 3975.58
         }
       ]
     }
