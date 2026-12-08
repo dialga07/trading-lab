@@ -344,6 +344,9 @@ of every test week and report it.
 Every live entry routine follows these, with the limits from
 `python3 scripts/live_auth.py --json`:
 1. Picks in rank order (best first), each already screened (`screen_candidates.py`).
+1b. **Day focus:** if live_auth's "focus" is "inverse", buy only plans with
+   "inverse": true (inverse leveraged funds) that day; everything else is skipped
+   with "owner focus: inverse only". Exits are never affected.
 2. **Size:** risk = risk_per_trade_usd x the plan's live_mult (risk.live_mult; inverse funds
    use their own, flipped one, in the plan), never more than
    loss_room_usd; qty = floor(min(risk / (entry - stop), max_per_trade_usd / price,

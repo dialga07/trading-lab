@@ -1,5 +1,11 @@
 # Rule changes
 
+## 2026-12-08 10:25 (owner: "today let's focus on shorts and puts")
+
+- **Live day focus:** live/authorization.json "focus" {"2026-12-08": "inverse"};
+  live_auth.py reports it, live rule 1b buys only inverse-fund plans that day.
+  Paper unchanged. Puts not started (no tested options order path; proposal only).
+
 ## 2026-12-07 13:00 (owner: "if the stock price is too high just buy leveraged instead")
 
 - **Live position rule 5b:** a screened pick too expensive for one whole share is
