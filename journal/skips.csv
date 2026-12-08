@@ -16784,3 +16784,123 @@ date,symbol,reason
 2026-12-08,RKLB,"data mismatch: IEX 09:50 bar close 55.53 vs trigger 55.31 (0.40% > 0.3%), 10:00 run"
 2026-12-08,TMO,"preflight NO-GO D4 at 711.99: reward:risk 1.10 under 1.5, 10:00 run"
 2026-12-08,WM,"risk BLOCK: cash buffer (leaves $10,047 under $10,098), 10:00 run"
+2026-12-08,QQQ,breakout at 09:50 was screened by an earlier run
+2026-12-08,SPY,breakout at 09:50 was screened by an earlier run
+2026-12-08,AMZN,breakout at 09:50 was screened by an earlier run
+2026-12-08,SPCX,breakout at 09:55 was screened by an earlier run
+2026-12-08,MSFT,breakout at 09:50 was screened by an earlier run
+2026-12-08,SOXS,breakout at 10:00 was screened by an earlier run
+2026-12-08,TQQQ,breakout at 09:50 was screened by an earlier run
+2026-12-08,PANW,breakout at 09:50 was screened by an earlier run
+2026-12-08,GDDY,breakout at 10:00 was screened by an earlier run
+2026-12-08,CRWD,breakout at 09:50 was screened by an earlier run
+2026-12-08,PLTR,breakout at 09:50 was screened by an earlier run
+2026-12-08,SNOW,breakout at 09:50 was screened by an earlier run
+2026-12-08,CSCO,breakout at 09:50 was screened by an earlier run
+2026-12-08,FTNT,breakout at 09:50 was screened by an earlier run
+2026-12-08,CMCSA,breakout at 10:00 was screened by an earlier run
+2026-12-08,NET,breakout at 09:50 was screened by an earlier run
+2026-12-08,IONQ,breakout at 09:50 was screened by an earlier run
+2026-12-08,DDOG,up 8.9% from the previous close (> 8%)
+2026-12-08,SCHW,breakout at 09:55 was screened by an earlier run
+2026-12-08,T,breakout at 09:55 was screened by an earlier run
+2026-12-08,V,breakout at 09:55 was screened by an earlier run
+2026-12-08,IBM,breakout at 09:50 was screened by an earlier run
+2026-12-08,XLK,breakout at 09:50 was screened by an earlier run
+2026-12-08,OKTA,up 9.2% from the previous close (> 8%)
+2026-12-08,NOW,breakout at 09:50 was screened by an earlier run
+2026-12-08,DIA,breakout at 09:55 was screened by an earlier run
+2026-12-08,ANET,breakout at 09:50 was screened by an earlier run
+2026-12-08,SAIL,breakout at 09:50 was screened by an earlier run
+2026-12-08,LTH,breakout at 09:55 was screened by an earlier run
+2026-12-08,SHOP,breakout at 09:50 was screened by an earlier run
+2026-12-08,ACN,breakout at 09:50 was screened by an earlier run
+2026-12-08,CRM,breakout at 09:50 was screened by an earlier run
+2026-12-08,VZ,breakout at 10:00 was screened by an earlier run
+2026-12-08,FFIV,breakout at 09:50 was screened by an earlier run
+2026-12-08,PG,breakout at 09:55 was screened by an earlier run
+2026-12-08,AKAM,breakout at 09:50 was screened by an earlier run
+2026-12-08,INTU,breakout at 09:50 was screened by an earlier run
+2026-12-08,MA,breakout at 09:55 was screened by an earlier run
+2026-12-08,S,breakout at 09:50 was screened by an earlier run
+2026-12-08,ZS,breakout at 09:50 was screened by an earlier run
+2026-12-08,TMO,breakout at 10:00 was screened by an earlier run
+2026-12-08,RBLX,breakout at 09:50 was screened by an earlier run
+2026-12-08,RKLB,breakout at 09:55 was screened by an earlier run
+2026-12-08,ADBE,breakout at 09:50 was screened by an earlier run
+2026-12-08,CDNS,breakout at 09:50 was screened by an earlier run
+2026-12-08,SPXL,breakout at 09:50 was screened by an earlier run
+2026-12-08,ZM,breakout at 09:50 was screened by an earlier run
+2026-12-08,CVNA,breakout at 09:50 was screened by an earlier run
+2026-12-08,MOD,breakout at 09:55 was screened by an earlier run
+2026-12-08,NU,breakout at 09:55 was screened by an earlier run
+2026-12-08,WM,breakout at 09:55 was screened by an earlier run
+2026-12-08,SNPS,breakout at 09:50 was screened by an earlier run
+2026-12-08,AXON,breakout at 09:50 was screened by an earlier run
+2026-12-08,NTSK,breakout at 09:50 was screened by an earlier run
+2026-12-08,BKNG,breakout at 09:50 was screened by an earlier run
+2026-12-08,HPE,breakout at 09:55 was screened by an earlier run
+2026-12-08,REGN,breakout at 10:00 was screened by an earlier run
+2026-12-08,MDB,breakout at 09:50 was screened by an earlier run
+2026-12-08,UPRO,breakout at 09:50 was screened by an earlier run
+2026-12-08,SAP,breakout at 09:50 was screened by an earlier run
+2026-12-08,ABNB,breakout at 09:50 was screened by an earlier run
+2026-12-08,TZA,breakout at 10:00 was screened by an earlier run
+2026-12-08,TTWO,breakout at 09:50 was screened by an earlier run
+2026-12-08,MSI,breakout at 10:00 was screened by an earlier run
+2026-12-08,PYPL,breakout at 09:55 was screened by an earlier run
+2026-12-08,RGTI,breakout at 09:50 was screened by an earlier run
+2026-12-08,BAH,breakout at 09:50 was screened by an earlier run
+2026-12-08,RBRK,breakout at 09:50 was screened by an earlier run
+2026-12-08,TEAM,breakout at 09:50 was screened by an earlier run
+2026-12-08,ALH,breakout at 09:50 was screened by an earlier run
+2026-12-08,HLT,"at 375.09 the plan no longer works (stop 371.79, target 379.26, reward:risk under 1.5)"
+2026-12-08,VST,breakout at 09:55 was screened by an earlier run
+2026-12-08,ICE,breakout at 10:00 was screened by an earlier run
+2026-12-08,ADP,breakout at 10:00 was screened by an earlier run
+2026-12-08,WDAY,breakout at 09:50 was screened by an earlier run
+2026-12-08,CHKP,breakout at 09:50 was screened by an earlier run
+2026-12-08,TJX,breakout at 09:55 was screened by an earlier run
+2026-12-08,QNT,breakout at 09:50 was screened by an earlier run
+2026-12-08,CB,breakout at 10:00 was screened by an earlier run
+2026-12-08,EBAY,breakout at 10:00 was screened by an earlier run
+2026-12-08,PGR,breakout at 10:00 was screened by an earlier run
+2026-12-08,GTLB,breakout at 09:50 was screened by an earlier run
+2026-12-08,TWLO,breakout at 09:50 was screened by an earlier run
+2026-12-08,NTRA,breakout at 09:50 was screened by an earlier run
+2026-12-08,MAR,breakout at 10:00 was screened by an earlier run
+2026-12-08,QBTS,breakout at 09:55 was screened by an earlier run
+2026-12-08,NTAP,breakout at 09:50 was screened by an earlier run
+2026-12-08,ONC,breakout at 09:55 was screened by an earlier run
+2026-12-08,DOCU,breakout at 09:50 was screened by an earlier run
+2026-12-08,TENB,breakout at 09:55 was screened by an earlier run
+2026-12-08,TSCO,breakout at 09:50 was screened by an earlier run
+2026-12-08,ILMN,breakout at 09:50 was screened by an earlier run
+2026-12-08,CPRT,breakout at 09:50 was screened by an earlier run
+2026-12-08,CTSH,breakout at 09:50 was screened by an earlier run
+2026-12-08,DKS,breakout at 09:50 was screened by an earlier run
+2026-12-08,KEYS,breakout at 09:55 was screened by an earlier run
+2026-12-08,DBX,breakout at 09:50 was screened by an earlier run
+2026-12-08,QLYS,breakout at 09:50 was screened by an earlier run
+2026-12-08,KDP,"at 34.90 the plan no longer works (stop 34.63, target 35.26, reward:risk under 1.5)"
+2026-12-08,TEM,breakout at 09:50 was screened by an earlier run
+2026-12-08,GSK,"at 52.51 the plan no longer works (stop 52.26, target 52.86, reward:risk under 1.5)"
+2026-12-08,BNY,breakout at 09:55 was screened by an earlier run
+2026-12-08,LMT,breakout at 09:55 was screened by an earlier run
+2026-12-08,IDXX,breakout at 09:50 was screened by an earlier run
+2026-12-08,TTD,breakout at 09:50 was screened by an earlier run
+2026-12-08,BB,breakout at 09:50 was screened by an earlier run
+2026-12-08,CNM,breakout at 09:55 was screened by an earlier run
+2026-12-08,DECK,breakout at 09:55 was screened by an earlier run
+2026-12-08,XYZ,breakout at 09:55 was screened by an earlier run
+2026-12-08,MTN,breakout at 09:55 was screened by an earlier run
+2026-12-08,NOC,breakout at 10:00 was screened by an earlier run
+2026-12-08,ADSK,breakout at 09:50 was screened by an earlier run
+2026-12-08,BR,breakout at 09:50 was screened by an earlier run
+2026-12-08,MET,breakout at 10:00 was screened by an earlier run
+2026-12-08,TECL,breakout at 09:50 was screened by an earlier run
+2026-12-08,FAZ,breakout at 09:50 was screened by an earlier run
+2026-12-08,WMT,earnings headline (verify): Edible Garden Reports 51.0% Increase in Preliminary Unit Sales Results During Ke
+2026-12-08,PEP,news: Pepsi-Cola Went Bankrupt in 1923 and Again in 1931. Its New Owner Offered the Company to C
+2026-12-08,OLLI,earnings headline (verify): Ollie’s Bargain Outlet Shares Fall More Than 10% Despite Third-Quarter Earnings 
+2026-12-08,KO,news: Pepsi-Cola Went Bankrupt in 1923 and Again in 1931. Its New Owner Offered the Company to C

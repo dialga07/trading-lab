@@ -4294,6 +4294,65 @@
       "qty": "367",
       "price": 26.968774,
       "plain": "BUY 367 CMCSA at 26.97"
+    },
+    {
+      "at": "2026-12-08T10:13:45-05:00",
+      "date": "2026-12-08",
+      "index": 2,
+      "fingerprint": "c8db9c172cf0c1eb",
+      "symbol": "GILD",
+      "side": "buy",
+      "qty": "131",
+      "kind": "entry",
+      "max_loss": 187.33,
+      "stop": 172.07,
+      "plain": "BUY 131 GILD, market, good for today / stop-loss 172.07 / take-profit 186.04 / max loss about $187.33 if the stop fills at 172.07 (it can fill worse in a fast market)",
+      "status": "approved",
+      "reply": "yes - standing paper authorization from the account owner",
+      "paper": true,
+      "broker": "alpaca"
+    },
+    {
+      "at": "2026-12-08T10:13:45-05:00",
+      "date": "2026-12-08",
+      "index": 3,
+      "fingerprint": "9d77921d3e19fddf",
+      "symbol": "INSM",
+      "side": "buy",
+      "qty": "65",
+      "kind": "entry",
+      "max_loss": 8.45,
+      "stop": 170.6,
+      "plain": "BUY 65 INSM, market, good for today / stop-loss 170.60 / take-profit 172.03 / max loss about $8.45 if the stop fills at 170.60 (it can fill worse in a fast market)",
+      "status": "approved",
+      "reply": "yes - standing paper authorization from the account owner",
+      "paper": true,
+      "broker": "alpaca"
+    },
+    {
+      "at": "2026-12-08T10:14:09-05:00",
+      "date": "2026-12-08",
+      "index": 3,
+      "fingerprint": "9d77921d3e19fddf",
+      "symbol": "INSM",
+      "side": "buy",
+      "plain": "BUY 65 INSM, market, good for today / stop-loss 170.60 / take-profit 172.03 / max loss about $8.45 if the stop fills at 170.60 (it can fill worse in a fast market)",
+      "status": "placed",
+      "qty": "65",
+      "kind": "entry",
+      "max_loss": 8.45,
+      "stop": 170.6,
+      "broker_order_id": "eaf70b7a-3dab-4c65-99ee-b37c2fe7940a"
+    },
+    {
+      "at": "2026-12-08T10:14:09-05:00",
+      "date": "2026-12-08",
+      "status": "filled",
+      "symbol": "INSM",
+      "side": "buy",
+      "qty": "65",
+      "price": 170.74,
+      "plain": "BUY 65 INSM at 170.74"
     }
   ]
 }

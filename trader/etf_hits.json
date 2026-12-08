@@ -1,10 +1,10 @@
 {
   "created_by": "trader-scanner",
-  "created_at": "2026-12-08T15:03:59Z",
+  "created_at": "2026-12-08T15:11:08Z",
   "mode": "orb",
-  "as_of": "2026-12-08 10:00 ET",
+  "as_of": "2026-12-08 10:10 ET",
   "universe": 30,
-  "scanned": 29,
+  "scanned": 27,
   "failed": 0,
   "unconfirmed": 0,
   "source": "yahoo",
@@ -30,19 +30,6 @@
       "pct_over": 0.03
     },
     {
-      "symbol": "MSTZ",
-      "setups": [
-        "orb"
-      ],
-      "price": 10.25,
-      "at": "9:50 AM",
-      "bar_start": "09:45",
-      "bar_index": 3,
-      "or_high": 10.0,
-      "or_low": 9.6,
-      "pct_over": 2.5
-    },
-    {
       "symbol": "QQQ",
       "setups": [
         "orb"
@@ -60,13 +47,13 @@
       "setups": [
         "orb"
       ],
-      "price": 230.02,
+      "price": 229.98,
       "at": "9:50 AM",
       "bar_start": "09:45",
       "bar_index": 3,
       "or_high": 229.66,
       "or_low": 227.43,
-      "pct_over": 0.16
+      "pct_over": 0.14
     },
     {
       "symbol": "SPY",
@@ -86,13 +73,13 @@
       "setups": [
         "orb"
       ],
-      "price": 109.78,
+      "price": 109.8,
       "at": "9:50 AM",
       "bar_start": "09:45",
       "bar_index": 3,
       "or_high": 108.98,
       "or_low": 106.13,
-      "pct_over": 0.73
+      "pct_over": 0.75
     },
     {
       "symbol": "TQQQ",
@@ -112,13 +99,13 @@
       "setups": [
         "orb"
       ],
-      "price": 120.25,
+      "price": 120.24,
       "at": "9:50 AM",
       "bar_start": "09:45",
       "bar_index": 3,
       "or_high": 120.0,
       "or_low": 118.83,
-      "pct_over": 0.21
+      "pct_over": 0.2
     },
     {
       "symbol": "XLK",

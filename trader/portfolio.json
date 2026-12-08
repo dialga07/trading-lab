@@ -1,5 +1,5 @@
 {
-  "cash": 68941.39,
+  "cash": 57843.29,
   "positions": [
     {
       "ticker": "SPCX",
@@ -34,6 +34,18 @@
           "date": "2026-12-08",
           "shares": 367.0,
           "cost": 9897.54
+        }
+      ]
+    },
+    {
+      "ticker": "INSM",
+      "shares": 65.0,
+      "lots": [
+        {
+          "id": "INSM-1",
+          "date": "2026-12-08",
+          "shares": 65.0,
+          "cost": 11098.1
         }
       ]
     }
