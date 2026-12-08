@@ -1,9 +1,18 @@
 {
-  "created_by": "trader-budget",
-  "created_at": "2026-12-08T20:42:00Z",
+  "created_by": "trader-broker",
+  "created_at": "2026-12-08T20:47:00Z",
   "status": "proposed",
   "paper": true,
-  "note": "Proposals only. Nothing is placed until trader-risk passes each order and you say yes to it in the chat.",
-  "source": "scripts/screen_candidates.py 2026-12-08",
-  "orders": []
+  "note": "Flatten ticket. Nothing is placed until trader-risk passes it and you say yes in the chat.",
+  "source": "ticket.py flatten TT on 2026-12-08",
+  "orders": [
+    {
+      "symbol": "TT",
+      "side": "sell",
+      "qty": "23",
+      "type": "market",
+      "time_in_force": "day",
+      "why": "flat by 15:55 New York: closes the TT day trade before the close (qty from the broker, get_open_position)"
+    }
+  ]
 }

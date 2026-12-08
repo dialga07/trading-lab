@@ -1,50 +1,42 @@
 {
   "date": "2026-12-08",
-  "now_new_york": "2026-12-08 15:37",
+  "now_new_york": "2026-12-08 15:47",
   "paper": true,
   "results": [
     {
       "index": 1,
       "symbol": "TT",
-      "side": "buy",
-      "kind": "entry",
+      "side": "sell",
+      "kind": "exit",
       "amount": "23 shares",
-      "value_usd": 9414.36,
-      "entry_ref": 409.32,
-      "entry_ref_from": "plan",
-      "stop": 405.32,
-      "target": 448.77,
-      "risk_per_share": 4.0,
-      "max_loss": 92.0,
-      "reward_risk": 9.86,
-      "fingerprint": "8a2d6643410eac10",
+      "value_usd": null,
+      "entry_ref": null,
+      "entry_ref_from": null,
+      "stop": null,
+      "target": null,
+      "risk_per_share": null,
+      "max_loss": null,
+      "reward_risk": null,
+      "fingerprint": "5acba1efbc346180",
       "verdict": "PASS",
       "reasons": [],
       "warnings": [],
-      "info": [
-        "entry 409.32 (the plan's entry), stop 405.32, target 448.77: risk 4.00 a share",
-        "max loss $92 (limit $750), reward:risk 9.86 (min 1.5)"
-      ]
+      "info": []
     }
   ],
   "pass": 1,
   "block": 0,
   "warnings": [
-    "no price for CMCSA: valued at its cost basis $9,897.54",
-    "no price for LNG: valued at its cost basis $25,006.52",
-    "no price for TEVA: valued at its cost basis $24,998.62",
-    "no price for CBOE: valued at its cost basis $2,300.46",
-    "no price for XOM: valued at its cost basis $163.24",
-    "no price for TSLA: valued at its cost basis $19,151.55"
+    "no price for TT: valued at its cost basis $9,416.43"
   ],
-  "cash_after": 10393.62,
+  "cash_after": 92270.24,
   "today": {
-    "orders_placed": 16,
-    "entries_placed": 16,
-    "loss_at_risk": 2899.36,
+    "orders_placed": 23,
+    "entries_placed": 17,
+    "loss_at_risk": 2991.36,
     "day_trades_5d": null
   },
-  "prices_as_of": "2026-12-08T20:36:53Z",
-  "checked_at": "2026-12-08T20:37:03Z",
+  "prices_as_of": "2026-12-08T20:42:00Z",
+  "checked_at": "2026-12-08T20:48:48Z",
   "orders_file": "trader/orders.json"
 }
