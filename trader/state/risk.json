@@ -1,36 +1,34 @@
 {
   "date": "2026-12-08",
-  "now_new_york": "2026-12-08 15:22",
+  "now_new_york": "2026-12-08 15:37",
   "paper": true,
   "results": [
     {
       "index": 1,
-      "symbol": "HON",
+      "symbol": "TT",
       "side": "buy",
       "kind": "entry",
-      "amount": "42 shares",
-      "value_usd": 9720.9,
-      "entry_ref": 231.45,
+      "amount": "23 shares",
+      "value_usd": 9414.36,
+      "entry_ref": 409.32,
       "entry_ref_from": "plan",
-      "stop": 230.45,
-      "target": 241.45,
-      "risk_per_share": 1.0,
-      "max_loss": 42.0,
-      "reward_risk": 10.0,
-      "fingerprint": "dc53af9e72361907",
-      "verdict": "BLOCK",
-      "reasons": [
-        "cash: leaves $10,087.08 cash, under your 10% buffer of $10,132.59"
-      ],
+      "stop": 405.32,
+      "target": 448.77,
+      "risk_per_share": 4.0,
+      "max_loss": 92.0,
+      "reward_risk": 9.86,
+      "fingerprint": "8a2d6643410eac10",
+      "verdict": "PASS",
+      "reasons": [],
       "warnings": [],
       "info": [
-        "entry 231.45 (the plan's entry), stop 230.45, target 241.45: risk 1.00 a share",
-        "max loss $42 (limit $750), reward:risk 10.00 (min 1.5)"
+        "entry 409.32 (the plan's entry), stop 405.32, target 448.77: risk 4.00 a share",
+        "max loss $92 (limit $750), reward:risk 9.86 (min 1.5)"
       ]
     }
   ],
-  "pass": 0,
-  "block": 1,
+  "pass": 1,
+  "block": 0,
   "warnings": [
     "no price for CMCSA: valued at its cost basis $9,897.54",
     "no price for LNG: valued at its cost basis $25,006.52",
@@ -39,14 +37,14 @@
     "no price for XOM: valued at its cost basis $163.24",
     "no price for TSLA: valued at its cost basis $19,151.55"
   ],
-  "cash_after": 19807.98,
+  "cash_after": 10393.62,
   "today": {
     "orders_placed": 16,
     "entries_placed": 16,
     "loss_at_risk": 2899.36,
     "day_trades_5d": null
   },
-  "prices_as_of": "2026-12-08T20:22:18Z",
-  "checked_at": "2026-12-08T20:22:35Z",
+  "prices_as_of": "2026-12-08T20:36:53Z",
+  "checked_at": "2026-12-08T20:37:03Z",
   "orders_file": "trader/orders.json"
 }

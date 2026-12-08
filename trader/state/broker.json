@@ -5014,6 +5014,48 @@
       "reply": "yes - standing paper authorization from the account owner",
       "paper": true,
       "broker": "alpaca"
+    },
+    {
+      "at": "2026-12-08T15:37:23-05:00",
+      "date": "2026-12-08",
+      "index": 1,
+      "fingerprint": "8a2d6643410eac10",
+      "symbol": "TT",
+      "side": "buy",
+      "qty": "23",
+      "kind": "entry",
+      "max_loss": 92.0,
+      "stop": 405.32,
+      "plain": "BUY 23 TT, market, good for today / stop-loss 405.32 / take-profit 448.77 / max loss about $92 if the stop fills at 405.32 (it can fill worse in a fast market)",
+      "status": "approved",
+      "reply": "yes - standing paper authorization from the account owner",
+      "paper": true,
+      "broker": "alpaca"
+    },
+    {
+      "at": "2026-12-08T15:37:39-05:00",
+      "date": "2026-12-08",
+      "index": 1,
+      "fingerprint": "8a2d6643410eac10",
+      "symbol": "TT",
+      "side": "buy",
+      "plain": "BUY 23 TT, market, good for today / stop-loss 405.32 / take-profit 448.77 / max loss about $92 if the stop fills at 405.32 (it can fill worse in a fast market)",
+      "status": "placed",
+      "qty": "23",
+      "kind": "entry",
+      "max_loss": 92.0,
+      "stop": 405.32,
+      "broker_order_id": "279cdd8e-8b93-404c-b42e-1b789a1a6601"
+    },
+    {
+      "at": "2026-12-08T15:37:39-05:00",
+      "date": "2026-12-08",
+      "status": "filled",
+      "symbol": "TT",
+      "side": "buy",
+      "qty": "23",
+      "price": 409.41,
+      "plain": "BUY 23 TT at 409.41"
     }
   ]
 }

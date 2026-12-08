@@ -1,32 +1,32 @@
 {
   "created_by": "trader-budget",
-  "created_at": "2026-12-08T20:22:18Z",
+  "created_at": "2026-12-08T20:36:53Z",
   "status": "proposed",
   "paper": true,
   "note": "Proposals only. Nothing is placed until trader-risk passes each order and you say yes to it in the chat.",
   "source": "scripts/screen_candidates.py 2026-12-08",
   "orders": [
     {
-      "symbol": "HON",
+      "symbol": "TT",
       "side": "buy",
-      "qty": "42",
+      "qty": "23",
       "type": "market",
       "time_in_force": "day",
       "order_class": "bracket",
-      "take_profit_limit_price": "241.45",
-      "stop_loss_stop_price": "230.45",
-      "why": "orb-late on HON: 42 shares, bound by your cash after the buffer (42 x 1.00 = $42 at the stop)",
+      "take_profit_limit_price": "448.77",
+      "stop_loss_stop_price": "405.32",
+      "why": "orb-late on TT: 23 shares, bound by your cash after the buffer (23 x 4.00 = $92 at the stop)",
       "plan": {
-        "entry": 231.45,
-        "stop": 230.45,
-        "target": 241.45,
-        "risk_per_share": 1.0,
-        "max_loss": 42.0,
+        "entry": 409.32,
+        "stop": 405.32,
+        "target": 448.77,
+        "risk_per_share": 4.0,
+        "max_loss": 92.0,
         "setup": "orb-late",
-        "entry_time": "3:15 PM",
+        "entry_time": "3:30 PM",
         "flat_by": "15:55"
       },
-      "client_order_id": "tl-20261208-HON-1"
+      "client_order_id": "tl-20261208-TT-1"
     }
   ]
 }
