@@ -133,3 +133,5 @@ date,cut,since,market,risk_mult,risk_usd,candidates,go,symbols
 2026-12-08,13:00,12:50,neutral,0.5,250.0,156,2,XOM LABD
 2026-12-08,13:10,13:00,neutral,0.5,250.0,156,0,
 2026-12-08,13:50,13:40,neutral,0.5,250.0,158,0,
+2026-12-08,14:00,13:50,neutral,0.5,250.0,161,1,CMI
+2026-12-08,14:00,13:50,neutral,0.5,250.0,161,1,CMI

@@ -4914,6 +4914,37 @@
       "qty": "660",
       "price": 37.92,
       "plain": "SELL 660 IBN at 37.92"
+    },
+    {
+      "at": "2026-12-08T14:04:15-05:00",
+      "date": "2026-12-08",
+      "index": 1,
+      "fingerprint": "7c7b94a9a1dd6771",
+      "symbol": "CMI",
+      "side": "buy",
+      "qty": "57",
+      "kind": "entry",
+      "max_loss": 201.21,
+      "stop": 430.05,
+      "plain": "BUY 57 CMI, market, good for today / stop-loss 430.05 / take-profit 468.11 / max loss about $201.21 if the stop fills at 430.05 (it can fill worse in a fast market)",
+      "status": "approved",
+      "reply": "yes - standing paper authorization from the account owner",
+      "paper": true,
+      "broker": "alpaca"
+    },
+    {
+      "at": "2026-12-08T14:04:28-05:00",
+      "date": "2026-12-08",
+      "index": 1,
+      "fingerprint": "7c7b94a9a1dd6771",
+      "symbol": "CMI",
+      "side": "buy",
+      "plain": "BUY 57 CMI, market, good for today / stop-loss 430.05 / take-profit 468.11 / max loss about $201.21 if the stop fills at 430.05 (it can fill worse in a fast market)",
+      "status": "denied",
+      "qty": "57",
+      "kind": "entry",
+      "max_loss": 201.21,
+      "stop": 430.05
     }
   ]
 }

@@ -1,75 +1,50 @@
 {
   "date": "2026-12-08",
-  "now_new_york": "2026-12-08 13:04",
+  "now_new_york": "2026-12-08 14:04",
   "paper": true,
   "results": [
     {
       "index": 1,
-      "symbol": "XOM",
+      "symbol": "CMI",
       "side": "buy",
       "kind": "entry",
-      "amount": "1 shares",
-      "value_usd": 163.21,
-      "entry_ref": 163.21,
+      "amount": "57 shares",
+      "value_usd": 24714.06,
+      "entry_ref": 433.58,
       "entry_ref_from": "plan",
-      "stop": 162.47,
-      "target": 170.61,
-      "risk_per_share": 0.74,
-      "max_loss": 0.74,
-      "reward_risk": 10.0,
-      "fingerprint": "12850cbc289f15d4",
+      "stop": 430.05,
+      "target": 468.11,
+      "risk_per_share": 3.53,
+      "max_loss": 201.21,
+      "reward_risk": 9.78,
+      "fingerprint": "7c7b94a9a1dd6771",
       "verdict": "PASS",
       "reasons": [],
       "warnings": [],
       "info": [
-        "entry 163.21 (the plan's entry), stop 162.47, target 170.61: risk 0.74 a share",
-        "max loss $0.74 (limit $750), reward:risk 10.00 (min 1.5)"
-      ]
-    },
-    {
-      "index": 2,
-      "symbol": "LABD",
-      "side": "buy",
-      "kind": "entry",
-      "amount": "26 shares",
-      "value_usd": 158.86,
-      "entry_ref": 6.11,
-      "entry_ref_from": "plan",
-      "stop": 5.93,
-      "target": 7.91,
-      "risk_per_share": 0.18,
-      "max_loss": 4.68,
-      "reward_risk": 10.0,
-      "fingerprint": "2e3afcbfde2fd4d2",
-      "verdict": "BLOCK",
-      "reasons": [
-        "cash: leaves $10,011.08 cash, under your 10% buffer of $10,147.97"
-      ],
-      "warnings": [],
-      "info": [
-        "entry 6.11 (the plan's entry), stop 5.93, target 7.91: risk 0.18 a share",
-        "max loss $4.68 (limit $750), reward:risk 10.00 (min 1.5)"
+        "entry 433.58 (the plan's entry), stop 430.05, target 468.11: risk 3.53 a share",
+        "max loss $201.21 (limit $750), reward:risk 9.78 (min 1.5)"
       ]
     }
   ],
   "pass": 1,
-  "block": 1,
+  "block": 0,
   "warnings": [
     "no price for CMCSA: valued at its cost basis $9,897.54",
     "no price for COGT: valued at its cost basis $3,975.58",
-    "no price for IBN: valued at its cost basis $24,967.80",
     "no price for LNG: valued at its cost basis $25,006.52",
     "no price for TEVA: valued at its cost basis $24,998.62",
-    "no price for CBOE: valued at its cost basis $2,300.46"
+    "no price for CBOE: valued at its cost basis $2,300.46",
+    "no price for XOM: valued at its cost basis $163.24"
   ],
-  "cash_after": 10169.94,
+  "cash_after": 10483.05,
   "today": {
-    "orders_placed": 14,
-    "entries_placed": 14,
-    "loss_at_risk": 2652.7,
+    "orders_placed": 15,
+    "entries_placed": 15,
+    "loss_at_risk": 2653.44,
     "day_trades_5d": null
   },
-  "prices_as_of": "2026-12-08T18:03:43Z",
-  "checked_at": "2026-12-08T18:04:25Z",
+  "prices_as_of": "2026-12-08T19:03:55Z",
+  "checked_at": "2026-12-08T19:04:10Z",
   "orders_file": "trader/orders.json"
 }
