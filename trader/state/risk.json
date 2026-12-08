@@ -1,31 +1,31 @@
 {
   "date": "2026-12-08",
-  "now_new_york": "2026-12-08 11:43",
+  "now_new_york": "2026-12-08 11:52",
   "paper": true,
   "results": [
     {
       "index": 1,
-      "symbol": "HONA",
+      "symbol": "ATI",
       "side": "buy",
       "kind": "entry",
-      "amount": "90 shares",
-      "value_usd": 14712.3,
-      "entry_ref": 163.47,
+      "amount": "73 shares",
+      "value_usd": 14758.41,
+      "entry_ref": 202.17,
       "entry_ref_from": "plan",
-      "stop": 162.25,
-      "target": 175.67,
-      "risk_per_share": 1.22,
-      "max_loss": 109.8,
-      "reward_risk": 10.0,
-      "fingerprint": "340fb3a24a0b2ba8",
+      "stop": 199.57,
+      "target": 226.63,
+      "risk_per_share": 2.6,
+      "max_loss": 189.8,
+      "reward_risk": 9.41,
+      "fingerprint": "e8f3a6293b9f08f9",
       "verdict": "BLOCK",
       "reasons": [
-        "cash: leaves $10,092.09 cash, under your 10% buffer of $10,138.47"
+        "cash: leaves $10,045.98 cash, under your 10% buffer of $10,138.47"
       ],
       "warnings": [],
       "info": [
-        "entry 163.47 (the plan's entry), stop 162.25, target 175.67: risk 1.22 a share",
-        "max loss $109.80 (limit $750), reward:risk 10.00 (min 1.5)"
+        "entry 202.17 (the plan's entry), stop 199.57, target 226.63: risk 2.60 a share",
+        "max loss $189.80 (limit $750), reward:risk 9.41 (min 1.5)"
       ]
     }
   ],
@@ -45,7 +45,7 @@
     "loss_at_risk": 2329.9,
     "day_trades_5d": null
   },
-  "prices_as_of": "2026-12-08T16:42:49Z",
-  "checked_at": "2026-12-08T16:43:05Z",
+  "prices_as_of": "2026-12-08T16:52:05Z",
+  "checked_at": "2026-12-08T16:52:40Z",
   "orders_file": "trader/orders.json"
 }
