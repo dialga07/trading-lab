@@ -4426,6 +4426,26 @@
       "kind": "entry",
       "max_loss": 187.5,
       "stop": 142.59
+    },
+    {
+      "at": "2026-12-08T10:51:01-05:00",
+      "date": "2026-12-08",
+      "status": "filled",
+      "symbol": "INSM",
+      "side": "sell",
+      "qty": "65",
+      "price": 170.6,
+      "plain": "SELL 65 INSM at 170.60"
+    },
+    {
+      "at": "2026-12-08T10:51:25-05:00",
+      "date": "2026-12-08",
+      "status": "filled",
+      "symbol": "SPXS",
+      "side": "sell",
+      "qty": "879",
+      "price": 28.575984,
+      "plain": "SELL 879 SPXS at 28.58"
     }
   ]
 }
