@@ -1,5 +1,10 @@
 # Rule changes
 
+## 2026-12-08 11:10 (owner: keep the inverse focus Friday, leveraged positions for a small account)
+
+- **Fri Dec 11 live focus "inverse+lev":** inverse funds always; long leveraged
+  funds only if SPY reads bullish; no plain stocks. Plans now carry "leveraged".
+
 ## 2026-12-08 10:25 (owner: "today let's focus on shorts and puts")
 
 - **Live day focus:** live/authorization.json "focus" {"2026-12-08": "inverse"};

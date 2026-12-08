@@ -346,7 +346,11 @@ Every live entry routine follows these, with the limits from
 1. Picks in rank order (best first), each already screened (`screen_candidates.py`).
 1b. **Day focus:** if live_auth's "focus" is "inverse", buy only plans with
    "inverse": true (inverse leveraged funds) that day; everything else is skipped
-   with "owner focus: inverse only". Exits are never affected.
+   with "owner focus: inverse only". If "focus" is "inverse+lev": inverse funds
+   always; long leveraged funds ("leveraged": true, "inverse": false) only when
+   risk.market is "bullish"; stocks skipped ("owner focus: leveraged only"). A
+   too-expensive stock's leveraged fund (rule 5b) counts as leveraged. Exits are
+   never affected.
 2. **Size:** risk = risk_per_trade_usd x the plan's live_mult (risk.live_mult; inverse funds
    use their own, flipped one, in the plan), never more than
    loss_room_usd; qty = floor(min(risk / (entry - stop), max_per_trade_usd / price,

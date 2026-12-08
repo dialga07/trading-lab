@@ -244,7 +244,8 @@ def main():
         o["client_order_id"] = "tl-%s-%s-1" % (today.strftime("%Y%m%d"), sym)
         orders.append(o); taken.append(sym); cash -= s["cost"]; plans[sym] = {**plan, "or_high": rng["high"], "or_low": rng["low"], "qty": s["qty"], "trigger_price": c["trigger_price"],
                                                                          "risk_usd": round(s["qty"] * (plan["entry"] - plan["stop"]), 2), "risk_mult": mult_s,
-                                                                         "live_mult": live_s, "inverse": sym.upper() in rb.INVERSE}
+                                                                         "live_mult": live_s, "inverse": sym.upper() in rb.INVERSE,
+                                                                         "leveraged": sym.upper() in rb.INVERSE | rb.LEVERAGED_LONG}
         buffer = float(cfg.get("budget") or 0) * float(cfg.get("cash_buffer_pct") or 0) / 100
         if cash - buffer < float(cfg.get("min_order_usd") or 0) or len(orders) >= int(cfg.get("max_trades_per_day") or 20):
             break
