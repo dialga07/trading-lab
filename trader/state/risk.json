@@ -1,31 +1,31 @@
 {
   "date": "2026-12-08",
-  "now_new_york": "2026-12-08 14:22",
+  "now_new_york": "2026-12-08 14:43",
   "paper": true,
   "results": [
     {
       "index": 1,
-      "symbol": "SKHY",
+      "symbol": "RIVN",
       "side": "buy",
       "kind": "entry",
-      "amount": "46 shares",
-      "value_usd": 5952.4,
-      "entry_ref": 129.4,
-      "entry_ref_from": "plan",
-      "stop": 128.24,
-      "target": 139.9,
-      "risk_per_share": 1.16,
-      "max_loss": 53.36,
-      "reward_risk": 9.05,
-      "fingerprint": "b289cbd07a8e23ab",
+      "amount": "830 shares",
+      "value_usd": 9794.0,
+      "entry_ref": 11.8,
+      "entry_ref_from": "price",
+      "stop": 11.68,
+      "target": 13.0,
+      "risk_per_share": 0.12,
+      "max_loss": 99.6,
+      "reward_risk": 10.0,
+      "fingerprint": "122676adabd63bbd",
       "verdict": "BLOCK",
       "reasons": [
-        "cash: leaves $10,093.16 cash, under your 10% buffer of $10,153.91"
+        "cash: leaves $10,013.98 cash, under your 10% buffer of $10,132.59"
       ],
       "warnings": [],
       "info": [
-        "entry 129.40 (the plan's entry), stop 128.24, target 139.90: risk 1.16 a share",
-        "max loss $53.36 (limit $750), reward:risk 9.05 (min 1.5)"
+        "entry 11.80 (the latest price), stop 11.68, target 13.00: risk 0.12 a share",
+        "max loss $99.60 (limit $750), reward:risk 10.00 (min 1.5)"
       ]
     }
   ],
@@ -33,21 +33,20 @@
   "block": 1,
   "warnings": [
     "no price for CMCSA: valued at its cost basis $9,897.54",
-    "no price for COGT: valued at its cost basis $3,975.58",
     "no price for LNG: valued at its cost basis $25,006.52",
     "no price for TEVA: valued at its cost basis $24,998.62",
     "no price for CBOE: valued at its cost basis $2,300.46",
     "no price for XOM: valued at its cost basis $163.24",
     "no price for TSLA: valued at its cost basis $19,151.55"
   ],
-  "cash_after": 16045.56,
+  "cash_after": 19807.98,
   "today": {
     "orders_placed": 16,
     "entries_placed": 16,
     "loss_at_risk": 2899.36,
     "day_trades_5d": null
   },
-  "prices_as_of": "2026-12-08T19:22:13Z",
-  "checked_at": "2026-12-08T19:22:30Z",
+  "prices_as_of": "2026-12-08T19:42:33Z",
+  "checked_at": "2026-12-08T19:43:03Z",
   "orders_file": "trader/orders.json"
 }
