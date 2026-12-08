@@ -1,12 +1,12 @@
 {
   "created_by": "trader-scanner",
-  "created_at": "2026-12-08T17:11:00Z",
+  "created_at": "2026-12-08T17:20:57Z",
   "mode": "orb",
-  "as_of": "2026-12-08 12:10 ET",
+  "as_of": "2026-12-08 12:20 ET",
   "universe": 5920,
-  "scanned": 1338,
+  "scanned": 1273,
   "failed": 0,
-  "unconfirmed": 593,
+  "unconfirmed": 572,
   "source": "yahoo",
   "or_minutes": 15,
   "interval": "5m",
@@ -810,6 +810,19 @@
       "pct_over": 0.16
     },
     {
+      "symbol": "LTH",
+      "setups": [
+        "orb"
+      ],
+      "price": 47.02,
+      "at": "9:55 AM",
+      "bar_start": "09:50",
+      "bar_index": 4,
+      "or_high": 46.76,
+      "or_low": 45.6,
+      "pct_over": 0.56
+    },
+    {
       "symbol": "MA",
       "setups": [
         "orb"
@@ -914,19 +927,6 @@
       "pct_over": 0.09
     },
     {
-      "symbol": "TJX",
-      "setups": [
-        "orb"
-      ],
-      "price": 137.68,
-      "at": "9:55 AM",
-      "bar_start": "09:50",
-      "bar_index": 4,
-      "or_high": 137.62,
-      "or_low": 136.2,
-      "pct_over": 0.05
-    },
-    {
       "symbol": "V",
       "setups": [
         "orb"
@@ -1016,19 +1016,6 @@
       "or_high": 27.08,
       "or_low": 26.12,
       "pct_over": 0.11
-    },
-    {
-      "symbol": "EBAY",
-      "setups": [
-        "orb"
-      ],
-      "price": 108.86,
-      "at": "10:00 AM",
-      "bar_start": "09:55",
-      "bar_index": 5,
-      "or_high": 108.8,
-      "or_low": 107.47,
-      "pct_over": 0.06
     },
     {
       "symbol": "GDDY",
@@ -1642,19 +1629,6 @@
       "pct_over": 0.11
     },
     {
-      "symbol": "VRSK",
-      "setups": [
-        "orb"
-      ],
-      "price": 208.51,
-      "at": "11:00 AM",
-      "bar_start": "10:55",
-      "bar_index": 17,
-      "or_high": 208.41,
-      "or_low": 199.71,
-      "pct_over": 0.05
-    },
-    {
       "symbol": "CASY",
       "setups": [
         "orb"
@@ -1718,19 +1692,6 @@
       "or_high": 26.99,
       "or_low": 24.77,
       "pct_over": 0.63
-    },
-    {
-      "symbol": "GIS",
-      "setups": [
-        "orb"
-      ],
-      "price": 32.94,
-      "at": "11:10 AM",
-      "bar_start": "11:05",
-      "bar_index": 19,
-      "or_high": 32.91,
-      "or_low": 32.63,
-      "pct_over": 0.11
     },
     {
       "symbol": "PDD",
@@ -1867,13 +1828,13 @@
       "setups": [
         "orb"
       ],
-      "price": 203.02,
+      "price": 203.07,
       "at": "12:00 PM",
       "bar_start": "11:55",
       "bar_index": 29,
       "or_high": 202.9,
       "or_low": 201.34,
-      "pct_over": 0.06
+      "pct_over": 0.08
     },
     {
       "symbol": "ANT",
@@ -1887,6 +1848,19 @@
       "or_high": 115.27,
       "or_low": 112.79,
       "pct_over": 0.78
+    },
+    {
+      "symbol": "BMY",
+      "setups": [
+        "orb"
+      ],
+      "price": 64.74,
+      "at": "12:20 PM",
+      "bar_start": "12:15",
+      "bar_index": 33,
+      "or_high": 64.73,
+      "or_low": 64.24,
+      "pct_over": 0.01
     }
   ]
 }
