@@ -1,54 +1,32 @@
 {
   "created_by": "trader-budget",
-  "created_at": "2026-12-08T16:36:54Z",
+  "created_at": "2026-12-08T16:42:49Z",
   "status": "proposed",
   "paper": true,
   "note": "Proposals only. Nothing is placed until trader-risk passes each order and you say yes to it in the chat.",
   "source": "scripts/screen_candidates.py 2026-12-08",
   "orders": [
     {
-      "symbol": "LNG",
+      "symbol": "HONA",
       "side": "buy",
-      "qty": "77",
+      "qty": "90",
       "type": "market",
       "time_in_force": "day",
       "order_class": "bracket",
-      "take_profit_limit_price": "347.65",
-      "stop_loss_stop_price": "322.02",
-      "why": "orb-late on LNG: 77 shares, bound by your position cap (77 x 2.45 = $188.65 at the stop)",
+      "take_profit_limit_price": "175.67",
+      "stop_loss_stop_price": "162.25",
+      "why": "orb-late on HONA: 90 shares, bound by your cash after the buffer (90 x 1.22 = $109.80 at the stop)",
       "plan": {
-        "entry": 324.47,
-        "stop": 322.02,
-        "target": 347.65,
-        "risk_per_share": 2.45,
-        "max_loss": 188.65,
+        "entry": 163.47,
+        "stop": 162.25,
+        "target": 175.67,
+        "risk_per_share": 1.22,
+        "max_loss": 109.8,
         "setup": "orb-late",
-        "entry_time": "11:30 AM",
+        "entry_time": "11:40 AM",
         "flat_by": "15:55"
       },
-      "client_order_id": "tl-20261208-LNG-1"
-    },
-    {
-      "symbol": "LYV",
-      "side": "buy",
-      "qty": "76",
-      "type": "market",
-      "time_in_force": "day",
-      "order_class": "bracket",
-      "take_profit_limit_price": "213.37",
-      "stop_loss_stop_price": "191.59",
-      "why": "orb-late on LYV: 76 shares, bound by your cash after the buffer (76 x 1.98 = $150.48 at the stop)",
-      "plan": {
-        "entry": 193.57,
-        "stop": 191.59,
-        "target": 213.37,
-        "risk_per_share": 1.98,
-        "max_loss": 150.48,
-        "setup": "orb-late",
-        "entry_time": "11:25 AM",
-        "flat_by": "15:55"
-      },
-      "client_order_id": "tl-20261208-LYV-1"
+      "client_order_id": "tl-20261208-HONA-1"
     }
   ]
 }
