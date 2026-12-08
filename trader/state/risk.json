@@ -1,58 +1,35 @@
 {
   "date": "2026-12-08",
-  "now_new_york": "2026-12-08 15:12",
+  "now_new_york": "2026-12-08 15:22",
   "paper": true,
   "results": [
     {
       "index": 1,
-      "symbol": "AAPL",
+      "symbol": "HON",
       "side": "buy",
       "kind": "entry",
-      "amount": "27 shares",
-      "value_usd": 9532.08,
-      "entry_ref": 353.04,
-      "entry_ref_from": "price",
-      "stop": 350.53,
-      "target": 377.26,
-      "risk_per_share": 2.51,
-      "max_loss": 67.77,
-      "reward_risk": 9.65,
-      "fingerprint": "9834bc1b5133f995",
-      "verdict": "PASS",
-      "reasons": [],
-      "warnings": [],
-      "info": [
-        "entry 353.04 (the latest price), stop 350.53, target 377.26: risk 2.51 a share",
-        "max loss $67.77 (limit $750), reward:risk 9.65 (min 1.5)"
-      ]
-    },
-    {
-      "index": 2,
-      "symbol": "XLE",
-      "side": "buy",
-      "kind": "entry",
-      "amount": "4 shares",
-      "value_usd": 251.32,
-      "entry_ref": 62.83,
+      "amount": "42 shares",
+      "value_usd": 9720.9,
+      "entry_ref": 231.45,
       "entry_ref_from": "plan",
-      "stop": 62.6,
-      "target": 65.13,
-      "risk_per_share": 0.23,
-      "max_loss": 0.92,
+      "stop": 230.45,
+      "target": 241.45,
+      "risk_per_share": 1.0,
+      "max_loss": 42.0,
       "reward_risk": 10.0,
-      "fingerprint": "24d91c8240769464",
+      "fingerprint": "dc53af9e72361907",
       "verdict": "BLOCK",
       "reasons": [
-        "cash: leaves $10,024.58 cash, under your 10% buffer of $10,132.59"
+        "cash: leaves $10,087.08 cash, under your 10% buffer of $10,132.59"
       ],
       "warnings": [],
       "info": [
-        "entry 62.83 (the plan's entry), stop 62.60, target 65.13: risk 0.23 a share",
-        "max loss $0.92 (limit $750), reward:risk 10.00 (min 1.5)"
+        "entry 231.45 (the plan's entry), stop 230.45, target 241.45: risk 1.00 a share",
+        "max loss $42 (limit $750), reward:risk 10.00 (min 1.5)"
       ]
     }
   ],
-  "pass": 1,
+  "pass": 0,
   "block": 1,
   "warnings": [
     "no price for CMCSA: valued at its cost basis $9,897.54",
@@ -62,14 +39,14 @@
     "no price for XOM: valued at its cost basis $163.24",
     "no price for TSLA: valued at its cost basis $19,151.55"
   ],
-  "cash_after": 10275.9,
+  "cash_after": 19807.98,
   "today": {
     "orders_placed": 16,
     "entries_placed": 16,
     "loss_at_risk": 2899.36,
     "day_trades_5d": null
   },
-  "prices_as_of": "2026-12-08T20:12:09Z",
-  "checked_at": "2026-12-08T20:12:27Z",
+  "prices_as_of": "2026-12-08T20:22:18Z",
+  "checked_at": "2026-12-08T20:22:35Z",
   "orders_file": "trader/orders.json"
 }

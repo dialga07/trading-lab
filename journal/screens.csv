@@ -142,3 +142,4 @@ date,cut,since,market,risk_mult,risk_usd,candidates,go,symbols
 2026-12-08,14:50,14:40,neutral,0.375,187.5,163,1,GE
 2026-12-08,15:00,14:50,neutral,0.375,187.5,163,0,
 2026-12-08,15:10,15:00,neutral,0.375,187.5,165,2,AAPL XLE
+2026-12-08,15:20,15:10,neutral,0.375,187.5,165,1,HON
