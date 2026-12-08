@@ -4488,6 +4488,50 @@
       "qty": "535",
       "price": 46.37,
       "plain": "BUY 535 SQQQ at 46.37"
+    },
+    {
+      "at": "2026-12-08T11:04:58-05:00",
+      "date": "2026-12-08",
+      "index": 1,
+      "fingerprint": "70f91fd044f0f585",
+      "symbol": "ABBV",
+      "side": "buy",
+      "qty": "86",
+      "kind": "entry",
+      "max_loss": 178.02,
+      "stop": 288.57,
+      "plain": "BUY 86 ABBV, market, good for today / stop-loss 288.57 / take-profit 309.36 / max loss about $178.02 if the stop fills at 288.57 (it can fill worse in a fast market)",
+      "status": "approved",
+      "reply": "yes - standing paper authorization from the account owner",
+      "paper": true,
+      "broker": "alpaca"
+    },
+    {
+      "at": "2026-12-08T11:05:09-05:00",
+      "date": "2026-12-08",
+      "status": "filled",
+      "symbol": "SPCX",
+      "side": "sell",
+      "qty": "72",
+      "price": 131.28,
+      "plain": "SELL 72 SPCX at 131.28"
+    },
+    {
+      "at": "2026-12-08T11:05:19-05:00",
+      "date": "2026-12-08",
+      "index": 2,
+      "fingerprint": "35dd945cc604aa0f",
+      "symbol": "GMAB",
+      "side": "buy",
+      "qty": "164",
+      "kind": "entry",
+      "max_loss": 103.32,
+      "stop": 56.14,
+      "plain": "BUY 164 GMAB, market, good for today / stop-loss 56.14 / take-profit 62.08 / max loss about $103.32 if the stop fills at 56.14 (it can fill worse in a fast market)",
+      "status": "approved",
+      "reply": "yes - standing paper authorization from the account owner",
+      "paper": true,
+      "broker": "alpaca"
     }
   ]
 }

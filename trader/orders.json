@@ -1,54 +1,54 @@
 {
   "created_by": "trader-budget",
-  "created_at": "2026-12-08T15:52:51Z",
+  "created_at": "2026-12-08T16:04:23Z",
   "status": "proposed",
   "paper": true,
   "note": "Proposals only. Nothing is placed until trader-risk passes each order and you say yes to it in the chat.",
   "source": "scripts/screen_candidates.py 2026-12-08",
   "orders": [
     {
-      "symbol": "SQQQ",
+      "symbol": "ABBV",
       "side": "buy",
-      "qty": "535",
+      "qty": "86",
       "type": "market",
       "time_in_force": "day",
       "order_class": "bracket",
-      "take_profit_limit_price": "52.39",
-      "stop_loss_stop_price": "46.12",
-      "why": "orb-late on SQQQ: 535 shares, bound by your position cap (535 x 0.57 = $304.95 at the stop)",
+      "take_profit_limit_price": "309.36",
+      "stop_loss_stop_price": "288.57",
+      "why": "orb-late on ABBV: 86 shares, bound by your position cap (86 x 2.07 = $178.02 at the stop)",
       "plan": {
-        "entry": 46.69,
-        "stop": 46.12,
-        "target": 52.39,
-        "risk_per_share": 0.57,
-        "max_loss": 304.95,
+        "entry": 290.64,
+        "stop": 288.57,
+        "target": 309.36,
+        "risk_per_share": 2.07,
+        "max_loss": 178.02,
         "setup": "orb-late",
-        "entry_time": "10:45 AM",
+        "entry_time": "11:00 AM",
         "flat_by": "15:55"
       },
-      "client_order_id": "tl-20261208-SQQQ-1"
+      "client_order_id": "tl-20261208-ABBV-1"
     },
     {
-      "symbol": "NVD",
+      "symbol": "GMAB",
       "side": "buy",
-      "qty": "4215",
+      "qty": "164",
       "type": "market",
       "time_in_force": "day",
       "order_class": "bracket",
-      "take_profit_limit_price": "7.03",
-      "stop_loss_stop_price": "5.82",
-      "why": "orb-late on NVD: 4215 shares, bound by your position cap (4215 x 0.11 = $463.65 at the stop)",
+      "take_profit_limit_price": "62.08",
+      "stop_loss_stop_price": "56.14",
+      "why": "orb-late on GMAB: 164 shares, bound by your cash after the buffer (164 x 0.63 = $103.32 at the stop)",
       "plan": {
-        "entry": 5.93,
-        "stop": 5.82,
-        "target": 7.03,
-        "risk_per_share": 0.11,
-        "max_loss": 463.65,
+        "entry": 56.77,
+        "stop": 56.14,
+        "target": 62.08,
+        "risk_per_share": 0.63,
+        "max_loss": 103.32,
         "setup": "orb-late",
-        "entry_time": "10:45 AM",
+        "entry_time": "11:00 AM",
         "flat_by": "15:55"
       },
-      "client_order_id": "tl-20261208-NVD-1"
+      "client_order_id": "tl-20261208-GMAB-1"
     }
   ]
 }
