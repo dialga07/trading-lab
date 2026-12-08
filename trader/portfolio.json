@@ -1,5 +1,5 @@
 {
-  "cash": 10169.91,
+  "cash": 35197.11,
   "positions": [
     {
       "ticker": "CMCSA",
@@ -22,18 +22,6 @@
           "date": "2026-12-08",
           "shares": 146.0,
           "cost": 3975.58
-        }
-      ]
-    },
-    {
-      "ticker": "IBN",
-      "shares": 660.0,
-      "lots": [
-        {
-          "id": "IBN-1",
-          "date": "2026-12-08",
-          "shares": 660.0,
-          "cost": 24967.8
         }
       ]
     },

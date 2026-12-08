@@ -4904,6 +4904,16 @@
       "qty": "1",
       "price": 163.24,
       "plain": "BUY 1 XOM at 163.24"
+    },
+    {
+      "at": "2026-12-08T13:51:17-05:00",
+      "date": "2026-12-08",
+      "status": "filled",
+      "symbol": "IBN",
+      "side": "sell",
+      "qty": "660",
+      "price": 37.92,
+      "plain": "SELL 660 IBN at 37.92"
     }
   ]
 }
