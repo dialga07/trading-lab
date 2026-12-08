@@ -1,9 +1,32 @@
 {
   "created_by": "trader-budget",
-  "created_at": "2026-12-08T17:12:19Z",
+  "created_at": "2026-12-08T17:22:18Z",
   "status": "proposed",
   "paper": true,
   "note": "Proposals only. Nothing is placed until trader-risk passes each order and you say yes to it in the chat.",
   "source": "scripts/screen_candidates.py 2026-12-08",
-  "orders": []
+  "orders": [
+    {
+      "symbol": "BMY",
+      "side": "buy",
+      "qty": "386",
+      "type": "market",
+      "time_in_force": "day",
+      "order_class": "bracket",
+      "take_profit_limit_price": "67.34",
+      "stop_loss_stop_price": "64.48",
+      "why": "orb-late on BMY: 386 shares, bound by your position cap (386 x 0.26 = $100.36 at the stop)",
+      "plan": {
+        "entry": 64.74,
+        "stop": 64.48,
+        "target": 67.34,
+        "risk_per_share": 0.26,
+        "max_loss": 100.36,
+        "setup": "orb-late",
+        "entry_time": "12:20 PM",
+        "flat_by": "15:55"
+      },
+      "client_order_id": "tl-20261208-BMY-1"
+    }
+  ]
 }

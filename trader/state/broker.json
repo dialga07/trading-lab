@@ -4726,6 +4726,48 @@
       "reply": "yes - standing paper authorization from the account owner",
       "paper": true,
       "broker": "alpaca"
+    },
+    {
+      "at": "2026-12-08T12:22:51-05:00",
+      "date": "2026-12-08",
+      "index": 1,
+      "fingerprint": "0d2d96c348c2b705",
+      "symbol": "BMY",
+      "side": "buy",
+      "qty": "386",
+      "kind": "entry",
+      "max_loss": 100.36,
+      "stop": 64.48,
+      "plain": "BUY 386 BMY, market, good for today / stop-loss 64.48 / take-profit 67.34 / max loss about $100.36 if the stop fills at 64.48 (it can fill worse in a fast market)",
+      "status": "approved",
+      "reply": "yes - standing paper authorization from the account owner",
+      "paper": true,
+      "broker": "alpaca"
+    },
+    {
+      "at": "2026-12-08T12:23:08-05:00",
+      "date": "2026-12-08",
+      "index": 1,
+      "fingerprint": "0d2d96c348c2b705",
+      "symbol": "BMY",
+      "side": "buy",
+      "plain": "BUY 386 BMY, market, good for today / stop-loss 64.48 / take-profit 67.34 / max loss about $100.36 if the stop fills at 64.48 (it can fill worse in a fast market)",
+      "status": "placed",
+      "qty": "386",
+      "kind": "entry",
+      "max_loss": 100.36,
+      "stop": 64.48,
+      "broker_order_id": "ab5791fa-4010-4285-9b9b-f8687660f92e"
+    },
+    {
+      "at": "2026-12-08T12:23:08-05:00",
+      "date": "2026-12-08",
+      "status": "filled",
+      "symbol": "BMY",
+      "side": "buy",
+      "qty": "386",
+      "price": 64.72,
+      "plain": "BUY 386 BMY at 64.72"
     }
   ]
 }
