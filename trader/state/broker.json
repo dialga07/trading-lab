@@ -4699,6 +4699,33 @@
       "qty": "77",
       "price": 324.76,
       "plain": "BUY 77 LNG at 324.76"
+    },
+    {
+      "at": "2026-12-08T12:02:45-05:00",
+      "date": "2026-12-08",
+      "status": "filled",
+      "symbol": "SOXS",
+      "side": "sell",
+      "qty": "241",
+      "price": 53.66,
+      "plain": "SELL 241 SOXS at 53.66"
+    },
+    {
+      "at": "2026-12-08T12:04:52-05:00",
+      "date": "2026-12-08",
+      "index": 1,
+      "fingerprint": "f96e3df56c74fcc8",
+      "symbol": "DELL",
+      "side": "buy",
+      "qty": "62",
+      "kind": "entry",
+      "max_loss": 246.76,
+      "stop": 337.78,
+      "plain": "BUY 62 DELL, market, good for today / stop-loss 337.78 / take-profit 378.37 / max loss about $246.76 if the stop fills at 337.78 (it can fill worse in a fast market)",
+      "status": "approved",
+      "reply": "yes - standing paper authorization from the account owner",
+      "paper": true,
+      "broker": "alpaca"
     }
   ]
 }

@@ -1,18 +1,6 @@
 {
-  "cash": 24804.39,
+  "cash": 37736.45,
   "positions": [
-    {
-      "ticker": "SOXS",
-      "shares": 241.0,
-      "lots": [
-        {
-          "id": "SOXS-1",
-          "date": "2026-12-08",
-          "shares": 241.0,
-          "cost": 12732.86
-        }
-      ]
-    },
     {
       "ticker": "CMCSA",
       "shares": 367.0,

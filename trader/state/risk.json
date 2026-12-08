@@ -1,51 +1,73 @@
 {
   "date": "2026-12-08",
-  "now_new_york": "2026-12-08 11:52",
+  "now_new_york": "2026-12-08 12:04",
   "paper": true,
   "results": [
     {
       "index": 1,
-      "symbol": "ATI",
+      "symbol": "DELL",
       "side": "buy",
       "kind": "entry",
-      "amount": "73 shares",
-      "value_usd": 14758.41,
-      "entry_ref": 202.17,
+      "amount": "62 shares",
+      "value_usd": 21189.12,
+      "entry_ref": 341.76,
       "entry_ref_from": "plan",
-      "stop": 199.57,
-      "target": 226.63,
-      "risk_per_share": 2.6,
-      "max_loss": 189.8,
-      "reward_risk": 9.41,
-      "fingerprint": "e8f3a6293b9f08f9",
+      "stop": 337.78,
+      "target": 378.37,
+      "risk_per_share": 3.98,
+      "max_loss": 246.76,
+      "reward_risk": 9.2,
+      "fingerprint": "f96e3df56c74fcc8",
+      "verdict": "PASS",
+      "reasons": [],
+      "warnings": [],
+      "info": [
+        "entry 341.76 (the plan's entry), stop 337.78, target 378.37: risk 3.98 a share",
+        "max loss $246.76 (limit $750), reward:risk 9.20 (min 1.5)"
+      ]
+    },
+    {
+      "index": 2,
+      "symbol": "CAH",
+      "side": "buy",
+      "kind": "entry",
+      "amount": "24 shares",
+      "value_usd": 6491.76,
+      "entry_ref": 270.49,
+      "entry_ref_from": "plan",
+      "stop": 267.96,
+      "target": 293.26,
+      "risk_per_share": 2.53,
+      "max_loss": 60.72,
+      "reward_risk": 9.0,
+      "fingerprint": "7dd96be10f7e7540",
       "verdict": "BLOCK",
       "reasons": [
-        "cash: leaves $10,045.98 cash, under your 10% buffer of $10,138.47"
+        "cash: leaves $10,055.57 cash, under your 10% buffer of $10,158.39"
       ],
       "warnings": [],
       "info": [
-        "entry 202.17 (the plan's entry), stop 199.57, target 226.63: risk 2.60 a share",
-        "max loss $189.80 (limit $750), reward:risk 9.41 (min 1.5)"
+        "entry 270.49 (the plan's entry), stop 267.96, target 293.26: risk 2.53 a share",
+        "max loss $60.72 (limit $750), reward:risk 9.00 (min 1.5)"
       ]
     }
   ],
-  "pass": 0,
+  "pass": 1,
   "block": 1,
   "warnings": [
-    "no price for SOXS: valued at its cost basis $12,732.86",
     "no price for CMCSA: valued at its cost basis $9,897.54",
     "no price for COGT: valued at its cost basis $3,975.58",
     "no price for IBN: valued at its cost basis $24,967.80",
     "no price for LNG: valued at its cost basis $25,006.52"
   ],
-  "cash_after": 24804.39,
+  "cash_after": 16547.33,
   "today": {
     "orders_placed": 11,
     "entries_placed": 11,
     "loss_at_risk": 2329.9,
     "day_trades_5d": null
   },
-  "prices_as_of": "2026-12-08T16:52:05Z",
-  "checked_at": "2026-12-08T16:52:40Z",
+  "prices_as_of": "2026-12-08T17:04:09Z",
+  "checked_at": "2026-12-08T17:04:44Z",
   "orders_file": "trader/orders.json"
 }
