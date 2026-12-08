@@ -1,5 +1,5 @@
 {
-  "cash": 49810.91,
+  "cash": 24804.39,
   "positions": [
     {
       "ticker": "SOXS",
@@ -46,6 +46,18 @@
           "date": "2026-12-08",
           "shares": 660.0,
           "cost": 24967.8
+        }
+      ]
+    },
+    {
+      "ticker": "LNG",
+      "shares": 77.0,
+      "lots": [
+        {
+          "id": "LNG-1",
+          "date": "2026-12-08",
+          "shares": 77.0,
+          "cost": 25006.52
         }
       ]
     }

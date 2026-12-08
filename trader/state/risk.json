@@ -1,47 +1,73 @@
 {
   "date": "2026-12-08",
-  "now_new_york": "2026-12-08 11:22",
+  "now_new_york": "2026-12-08 11:37",
   "paper": true,
   "results": [
     {
       "index": 1,
-      "symbol": "IBN",
+      "symbol": "LNG",
       "side": "buy",
       "kind": "entry",
-      "amount": "660 shares",
-      "value_usd": 24967.8,
-      "entry_ref": 37.83,
+      "amount": "77 shares",
+      "value_usd": 24984.19,
+      "entry_ref": 324.47,
       "entry_ref_from": "plan",
-      "stop": 37.63,
-      "target": 39.83,
-      "risk_per_share": 0.2,
-      "max_loss": 132.0,
-      "reward_risk": 10.0,
-      "fingerprint": "0a587517fb4793fa",
+      "stop": 322.02,
+      "target": 347.65,
+      "risk_per_share": 2.45,
+      "max_loss": 188.65,
+      "reward_risk": 9.46,
+      "fingerprint": "8a397188f5695367",
       "verdict": "PASS",
       "reasons": [],
       "warnings": [],
       "info": [
-        "entry 37.83 (the plan's entry), stop 37.63, target 39.83: risk 0.20 a share",
-        "max loss $132 (limit $750), reward:risk 10.00 (min 1.5)"
+        "entry 324.47 (the plan's entry), stop 322.02, target 347.65: risk 2.45 a share",
+        "max loss $188.65 (limit $750), reward:risk 9.46 (min 1.5)"
+      ]
+    },
+    {
+      "index": 2,
+      "symbol": "LYV",
+      "side": "buy",
+      "kind": "entry",
+      "amount": "76 shares",
+      "value_usd": 14711.32,
+      "entry_ref": 193.57,
+      "entry_ref_from": "plan",
+      "stop": 191.59,
+      "target": 213.37,
+      "risk_per_share": 1.98,
+      "max_loss": 150.48,
+      "reward_risk": 10.0,
+      "fingerprint": "d13d5a8956204f8c",
+      "verdict": "BLOCK",
+      "reasons": [
+        "cash: leaves $10,115.40 cash, under your 10% buffer of $10,138.47"
+      ],
+      "warnings": [],
+      "info": [
+        "entry 193.57 (the plan's entry), stop 191.59, target 213.37: risk 1.98 a share",
+        "max loss $150.48 (limit $750), reward:risk 10.00 (min 1.5)"
       ]
     }
   ],
   "pass": 1,
-  "block": 0,
+  "block": 1,
   "warnings": [
     "no price for SOXS: valued at its cost basis $12,732.86",
     "no price for CMCSA: valued at its cost basis $9,897.54",
-    "no price for COGT: valued at its cost basis $3,975.58"
+    "no price for COGT: valued at its cost basis $3,975.58",
+    "no price for IBN: valued at its cost basis $24,967.80"
   ],
-  "cash_after": 49810.91,
+  "cash_after": 24826.72,
   "today": {
-    "orders_placed": 9,
-    "entries_placed": 9,
-    "loss_at_risk": 2009.25,
+    "orders_placed": 10,
+    "entries_placed": 10,
+    "loss_at_risk": 2141.25,
     "day_trades_5d": null
   },
-  "prices_as_of": "2026-12-08T16:22:34Z",
-  "checked_at": "2026-12-08T16:22:49Z",
+  "prices_as_of": "2026-12-08T16:36:54Z",
+  "checked_at": "2026-12-08T16:37:25Z",
   "orders_file": "trader/orders.json"
 }

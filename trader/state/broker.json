@@ -4657,6 +4657,48 @@
       "qty": "660",
       "price": 37.83,
       "plain": "BUY 660 IBN at 37.83"
+    },
+    {
+      "at": "2026-12-08T11:37:38-05:00",
+      "date": "2026-12-08",
+      "index": 1,
+      "fingerprint": "8a397188f5695367",
+      "symbol": "LNG",
+      "side": "buy",
+      "qty": "77",
+      "kind": "entry",
+      "max_loss": 188.65,
+      "stop": 322.02,
+      "plain": "BUY 77 LNG, market, good for today / stop-loss 322.02 / take-profit 347.65 / max loss about $188.65 if the stop fills at 322.02 (it can fill worse in a fast market)",
+      "status": "approved",
+      "reply": "yes - standing paper authorization from the account owner",
+      "paper": true,
+      "broker": "alpaca"
+    },
+    {
+      "at": "2026-12-08T11:37:55-05:00",
+      "date": "2026-12-08",
+      "index": 1,
+      "fingerprint": "8a397188f5695367",
+      "symbol": "LNG",
+      "side": "buy",
+      "plain": "BUY 77 LNG, market, good for today / stop-loss 322.02 / take-profit 347.65 / max loss about $188.65 if the stop fills at 322.02 (it can fill worse in a fast market)",
+      "status": "placed",
+      "qty": "77",
+      "kind": "entry",
+      "max_loss": 188.65,
+      "stop": 322.02,
+      "broker_order_id": "efda23b6-35f7-453f-83c6-6dd654c26bed"
+    },
+    {
+      "at": "2026-12-08T11:37:55-05:00",
+      "date": "2026-12-08",
+      "status": "filled",
+      "symbol": "LNG",
+      "side": "buy",
+      "qty": "77",
+      "price": 324.76,
+      "plain": "BUY 77 LNG at 324.76"
     }
   ]
 }
