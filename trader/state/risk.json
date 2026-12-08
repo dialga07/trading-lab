@@ -1,118 +1,96 @@
 {
   "date": "2026-12-08",
-  "now_new_york": "2026-12-08 10:13",
+  "now_new_york": "2026-12-08 10:23",
   "paper": true,
   "results": [
     {
       "index": 1,
-      "symbol": "MCK",
+      "symbol": "MRK",
       "side": "buy",
       "kind": "entry",
-      "amount": "23 shares",
-      "value_usd": 24982.14,
-      "entry_ref": 1086.18,
+      "amount": "150 shares",
+      "value_usd": 21576.0,
+      "entry_ref": 143.84,
       "entry_ref_from": "plan",
-      "stop": 1079.05,
-      "target": 1157.48,
-      "risk_per_share": 7.13,
-      "max_loss": 163.99,
-      "reward_risk": 10.0,
-      "fingerprint": "72ecbdfcaaa1500c",
+      "stop": 142.59,
+      "target": 155.24,
+      "risk_per_share": 1.25,
+      "max_loss": 187.5,
+      "reward_risk": 9.12,
+      "fingerprint": "54380661255c9919",
       "verdict": "PASS",
       "reasons": [],
       "warnings": [],
       "info": [
-        "entry 1086.18 (the plan's entry), stop 1079.05, target 1157.48: risk 7.13 a share",
-        "max loss $163.99 (limit $750), reward:risk 10.00 (min 1.5)"
+        "entry 143.84 (the plan's entry), stop 142.59, target 155.24: risk 1.25 a share",
+        "max loss $187.50 (limit $750), reward:risk 9.12 (min 1.5)"
       ]
     },
     {
       "index": 2,
-      "symbol": "GILD",
+      "symbol": "SPXS",
       "side": "buy",
       "kind": "entry",
-      "amount": "131 shares",
-      "value_usd": 22728.5,
-      "entry_ref": 173.5,
+      "amount": "879 shares",
+      "value_usd": 24989.97,
+      "entry_ref": 28.43,
       "entry_ref_from": "plan",
-      "stop": 172.07,
-      "target": 186.04,
-      "risk_per_share": 1.43,
-      "max_loss": 187.33,
-      "reward_risk": 8.77,
-      "fingerprint": "c8db9c172cf0c1eb",
+      "stop": 28.28,
+      "target": 29.93,
+      "risk_per_share": 0.15,
+      "max_loss": 131.85,
+      "reward_risk": 10.0,
+      "fingerprint": "e5e68f8b432c5568",
       "verdict": "PASS",
       "reasons": [],
       "warnings": [],
       "info": [
-        "entry 173.50 (the plan's entry), stop 172.07, target 186.04: risk 1.43 a share",
-        "max loss $187.33 (limit $750), reward:risk 8.77 (min 1.5)"
+        "entry 28.43 (the plan's entry), stop 28.28, target 29.93: risk 0.15 a share",
+        "max loss $131.85 (limit $750), reward:risk 10.00 (min 1.5)"
       ]
     },
     {
       "index": 3,
-      "symbol": "INSM",
+      "symbol": "HLN",
       "side": "buy",
       "kind": "entry",
-      "amount": "65 shares",
-      "value_usd": 11097.45,
-      "entry_ref": 170.73,
+      "amount": "130 shares",
+      "value_usd": 1268.8,
+      "entry_ref": 9.76,
       "entry_ref_from": "plan",
-      "stop": 170.6,
-      "target": 172.03,
-      "risk_per_share": 0.13,
-      "max_loss": 8.45,
+      "stop": 9.72,
+      "target": 10.16,
+      "risk_per_share": 0.04,
+      "max_loss": 5.2,
       "reward_risk": 10.0,
-      "fingerprint": "9d77921d3e19fddf",
-      "verdict": "PASS",
-      "reasons": [],
-      "warnings": [],
-      "info": [
-        "entry 170.73 (the plan's entry), stop 170.60, target 172.03: risk 0.13 a share",
-        "max loss $8.45 (limit $750), reward:risk 10.00 (min 1.5)"
-      ]
-    },
-    {
-      "index": 4,
-      "symbol": "ABT",
-      "side": "buy",
-      "kind": "entry",
-      "amount": "1 shares",
-      "value_usd": 107.34,
-      "entry_ref": 107.34,
-      "entry_ref_from": "plan",
-      "stop": 106.72,
-      "target": 112.77,
-      "risk_per_share": 0.62,
-      "max_loss": 0.62,
-      "reward_risk": 8.76,
-      "fingerprint": "776e8bf5dd188f85",
+      "fingerprint": "4732332741f4fa4d",
       "verdict": "BLOCK",
       "reasons": [
-        "cash: leaves $10,025.96 cash, under your 10% buffer of $10,098.38"
+        "cash: leaves $10,008.52 cash, under your 10% buffer of $10,098.38"
       ],
       "warnings": [],
       "info": [
-        "entry 107.34 (the plan's entry), stop 106.72, target 112.77: risk 0.62 a share",
-        "max loss $0.62 (limit $750), reward:risk 8.76 (min 1.5)"
+        "entry 9.76 (the plan's entry), stop 9.72, target 10.16: risk 0.04 a share",
+        "max loss $5.20 (limit $750), reward:risk 10.00 (min 1.5)"
       ]
     }
   ],
-  "pass": 3,
+  "pass": 2,
   "block": 1,
   "warnings": [
     "no price for SPCX: valued at its cost basis $9,411.99",
     "no price for SOXS: valued at its cost basis $12,732.86",
-    "no price for CMCSA: valued at its cost basis $9,897.54"
+    "no price for CMCSA: valued at its cost basis $9,897.54",
+    "no price for INSM: valued at its cost basis $11,098.10"
   ],
-  "cash_after": 10133.3,
+  "cash_after": 11277.32,
   "today": {
-    "orders_placed": 5,
-    "entries_placed": 5,
-    "loss_at_risk": 1377.12,
+    "orders_placed": 6,
+    "entries_placed": 6,
+    "loss_at_risk": 1385.57,
     "day_trades_5d": null
   },
-  "prices_as_of": "2026-12-08T15:12:20Z",
-  "checked_at": "2026-12-08T15:13:32Z",
+  "prices_as_of": "2026-12-08T15:22:17Z",
+  "checked_at": "2026-12-08T15:23:16Z",
   "orders_file": "trader/orders.json"
 }

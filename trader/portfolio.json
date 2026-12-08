@@ -1,5 +1,5 @@
 {
-  "cash": 57843.29,
+  "cash": 32923.64,
   "positions": [
     {
       "ticker": "SPCX",
@@ -46,6 +46,18 @@
           "date": "2026-12-08",
           "shares": 65.0,
           "cost": 11098.1
+        }
+      ]
+    },
+    {
+      "ticker": "SPXS",
+      "shares": 879.0,
+      "lots": [
+        {
+          "id": "SPXS-1",
+          "date": "2026-12-08",
+          "shares": 879.0,
+          "cost": 24919.65
         }
       ]
     }

@@ -1,10 +1,10 @@
 {
   "created_by": "trader-scanner",
-  "created_at": "2026-12-08T15:11:08Z",
+  "created_at": "2026-12-08T15:22:13Z",
   "mode": "orb",
-  "as_of": "2026-12-08 10:10 ET",
+  "as_of": "2026-12-08 10:20 ET",
   "universe": 30,
-  "scanned": 27,
+  "scanned": 26,
   "failed": 0,
   "unconfirmed": 0,
   "source": "yahoo",
@@ -121,19 +121,6 @@
       "pct_over": 0.25
     },
     {
-      "symbol": "DIA",
-      "setups": [
-        "orb"
-      ],
-      "price": 506.34,
-      "at": "9:55 AM",
-      "bar_start": "09:50",
-      "bar_index": 4,
-      "or_high": 506.22,
-      "or_low": 504.93,
-      "pct_over": 0.02
-    },
-    {
       "symbol": "SOXS",
       "setups": [
         "orb"
@@ -151,13 +138,26 @@
       "setups": [
         "orb"
       ],
-      "price": 50.54,
+      "price": 50.57,
       "at": "10:00 AM",
       "bar_start": "09:55",
       "bar_index": 5,
       "or_high": 50.49,
       "or_low": 49.21,
-      "pct_over": 0.09
+      "pct_over": 0.15
+    },
+    {
+      "symbol": "SPXS",
+      "setups": [
+        "orb"
+      ],
+      "price": 28.43,
+      "at": "10:15 AM",
+      "bar_start": "10:10",
+      "bar_index": 8,
+      "or_high": 28.43,
+      "or_low": 28.14,
+      "pct_over": 0.01
     }
   ]
 }
