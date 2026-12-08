@@ -4997,6 +4997,23 @@
       "qty": "146",
       "price": 25.77,
       "plain": "SELL 146 COGT at 25.77"
+    },
+    {
+      "at": "2026-12-08T15:12:42-05:00",
+      "date": "2026-12-08",
+      "index": 1,
+      "fingerprint": "9834bc1b5133f995",
+      "symbol": "AAPL",
+      "side": "buy",
+      "qty": "27",
+      "kind": "entry",
+      "max_loss": 67.77,
+      "stop": 350.53,
+      "plain": "BUY 27 AAPL, market, good for today / stop-loss 350.53 / take-profit 377.26 / max loss about $67.77 if the stop fills at 350.53 (it can fill worse in a fast market)",
+      "status": "approved",
+      "reply": "yes - standing paper authorization from the account owner",
+      "paper": true,
+      "broker": "alpaca"
     }
   ]
 }
