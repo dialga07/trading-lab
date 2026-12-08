@@ -1,5 +1,5 @@
 {
-  "cash": 10333.15,
+  "cash": 10169.91,
   "positions": [
     {
       "ticker": "CMCSA",
@@ -70,6 +70,18 @@
           "date": "2026-12-08",
           "shares": 6.0,
           "cost": 2300.46
+        }
+      ]
+    },
+    {
+      "ticker": "XOM",
+      "shares": 1.0,
+      "lots": [
+        {
+          "id": "XOM-1",
+          "date": "2026-12-08",
+          "shares": 1.0,
+          "cost": 163.24
         }
       ]
     }

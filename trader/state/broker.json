@@ -4862,6 +4862,48 @@
       "qty": "6",
       "price": 383.41,
       "plain": "BUY 6 CBOE at 383.41"
+    },
+    {
+      "at": "2026-12-08T13:04:47-05:00",
+      "date": "2026-12-08",
+      "index": 1,
+      "fingerprint": "12850cbc289f15d4",
+      "symbol": "XOM",
+      "side": "buy",
+      "qty": "1",
+      "kind": "entry",
+      "max_loss": 0.74,
+      "stop": 162.47,
+      "plain": "BUY 1 XOM, market, good for today / stop-loss 162.47 / take-profit 170.61 / max loss about $0.74 if the stop fills at 162.47 (it can fill worse in a fast market)",
+      "status": "approved",
+      "reply": "yes - standing paper authorization from the account owner",
+      "paper": true,
+      "broker": "alpaca"
+    },
+    {
+      "at": "2026-12-08T13:04:57-05:00",
+      "date": "2026-12-08",
+      "index": 1,
+      "fingerprint": "12850cbc289f15d4",
+      "symbol": "XOM",
+      "side": "buy",
+      "plain": "BUY 1 XOM, market, good for today / stop-loss 162.47 / take-profit 170.61 / max loss about $0.74 if the stop fills at 162.47 (it can fill worse in a fast market)",
+      "status": "placed",
+      "qty": "1",
+      "kind": "entry",
+      "max_loss": 0.74,
+      "stop": 162.47,
+      "broker_order_id": "b09cbd5c-8c78-4b70-8e13-f7d8c5b77047"
+    },
+    {
+      "at": "2026-12-08T13:04:57-05:00",
+      "date": "2026-12-08",
+      "status": "filled",
+      "symbol": "XOM",
+      "side": "buy",
+      "qty": "1",
+      "price": 163.24,
+      "plain": "BUY 1 XOM at 163.24"
     }
   ]
 }
