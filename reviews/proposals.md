@@ -85,3 +85,11 @@ $500 risk after costs:
 Macro days were worse at every scan time. Only 8 days, so not proof, but
 consistent. Recommendation (owner decides): keep rule 10 (no entries on NFP/CPI/Fed days). Re-test when
 more macro days are in the data.
+
+## 2026-12-08: options as the next test (owner idea, not started)
+Owner: "next testing I'm thinking options" (RULES already names options as Phase 2).
+Plan to discuss: paper first on Alpaca (options enabled there), buying calls/puts
+only (risk = premium paid, no selling or spreads), on the same breakout signals, as
+a separate track with its own count. Live only after paper results; the MCP account
+is option level 2 (long calls/puts). Open questions for the owner: which expiries
+(same-day vs weekly), and whether a $100 account can hold a contract with a stop.
