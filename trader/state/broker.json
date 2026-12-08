@@ -4945,6 +4945,48 @@
       "kind": "entry",
       "max_loss": 201.21,
       "stop": 430.05
+    },
+    {
+      "at": "2026-12-08T14:13:12-05:00",
+      "date": "2026-12-08",
+      "index": 1,
+      "fingerprint": "e0221fb5f2bdd009",
+      "symbol": "TSLA",
+      "side": "buy",
+      "qty": "53",
+      "kind": "entry",
+      "max_loss": 245.92,
+      "stop": 356.56,
+      "plain": "BUY 53 TSLA, market, good for today / stop-loss 356.56 / take-profit 407.60 / max loss about $245.92 if the stop fills at 356.56 (it can fill worse in a fast market)",
+      "status": "approved",
+      "reply": "yes - standing paper authorization from the account owner",
+      "paper": true,
+      "broker": "alpaca"
+    },
+    {
+      "at": "2026-12-08T14:13:22-05:00",
+      "date": "2026-12-08",
+      "index": 1,
+      "fingerprint": "e0221fb5f2bdd009",
+      "symbol": "TSLA",
+      "side": "buy",
+      "plain": "BUY 53 TSLA, market, good for today / stop-loss 356.56 / take-profit 407.60 / max loss about $245.92 if the stop fills at 356.56 (it can fill worse in a fast market)",
+      "status": "placed",
+      "qty": "53",
+      "kind": "entry",
+      "max_loss": 245.92,
+      "stop": 356.56,
+      "broker_order_id": "3387001f-f8b5-44a7-a73b-aca9e41f528f"
+    },
+    {
+      "at": "2026-12-08T14:13:22-05:00",
+      "date": "2026-12-08",
+      "status": "filled",
+      "symbol": "TSLA",
+      "side": "buy",
+      "qty": "53",
+      "price": 361.35,
+      "plain": "BUY 53 TSLA at 361.35"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "cash": 35197.11,
+  "cash": 16045.56,
   "positions": [
     {
       "ticker": "CMCSA",
@@ -70,6 +70,18 @@
           "date": "2026-12-08",
           "shares": 1.0,
           "cost": 163.24
+        }
+      ]
+    },
+    {
+      "ticker": "TSLA",
+      "shares": 53.0,
+      "lots": [
+        {
+          "id": "TSLA-1",
+          "date": "2026-12-08",
+          "shares": 53.0,
+          "cost": 19151.55
         }
       ]
     }

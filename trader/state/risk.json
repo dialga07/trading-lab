@@ -1,34 +1,59 @@
 {
   "date": "2026-12-08",
-  "now_new_york": "2026-12-08 14:04",
+  "now_new_york": "2026-12-08 14:13",
   "paper": true,
   "results": [
     {
       "index": 1,
-      "symbol": "CMI",
+      "symbol": "TSLA",
       "side": "buy",
       "kind": "entry",
-      "amount": "57 shares",
-      "value_usd": 24714.06,
-      "entry_ref": 433.58,
+      "amount": "53 shares",
+      "value_usd": 19143.6,
+      "entry_ref": 361.2,
       "entry_ref_from": "plan",
-      "stop": 430.05,
-      "target": 468.11,
-      "risk_per_share": 3.53,
-      "max_loss": 201.21,
-      "reward_risk": 9.78,
-      "fingerprint": "7c7b94a9a1dd6771",
+      "stop": 356.56,
+      "target": 407.6,
+      "risk_per_share": 4.64,
+      "max_loss": 245.92,
+      "reward_risk": 10.0,
+      "fingerprint": "e0221fb5f2bdd009",
       "verdict": "PASS",
       "reasons": [],
       "warnings": [],
       "info": [
-        "entry 433.58 (the plan's entry), stop 430.05, target 468.11: risk 3.53 a share",
-        "max loss $201.21 (limit $750), reward:risk 9.78 (min 1.5)"
+        "entry 361.20 (the plan's entry), stop 356.56, target 407.60: risk 4.64 a share",
+        "max loss $245.92 (limit $750), reward:risk 10.00 (min 1.5)"
+      ]
+    },
+    {
+      "index": 2,
+      "symbol": "CRCL",
+      "side": "buy",
+      "kind": "entry",
+      "amount": "128 shares",
+      "value_usd": 6024.96,
+      "entry_ref": 47.07,
+      "entry_ref_from": "plan",
+      "stop": 46.35,
+      "target": 54.27,
+      "risk_per_share": 0.72,
+      "max_loss": 92.16,
+      "reward_risk": 10.0,
+      "fingerprint": "293d07373b6c4b9c",
+      "verdict": "BLOCK",
+      "reasons": [
+        "cash: leaves $10,028.55 cash, under your 10% buffer of $10,153.91"
+      ],
+      "warnings": [],
+      "info": [
+        "entry 47.07 (the plan's entry), stop 46.35, target 54.27: risk 0.72 a share",
+        "max loss $92.16 (limit $750), reward:risk 10.00 (min 1.5)"
       ]
     }
   ],
   "pass": 1,
-  "block": 0,
+  "block": 1,
   "warnings": [
     "no price for CMCSA: valued at its cost basis $9,897.54",
     "no price for COGT: valued at its cost basis $3,975.58",
@@ -37,14 +62,14 @@
     "no price for CBOE: valued at its cost basis $2,300.46",
     "no price for XOM: valued at its cost basis $163.24"
   ],
-  "cash_after": 10483.05,
+  "cash_after": 16053.51,
   "today": {
     "orders_placed": 15,
     "entries_placed": 15,
     "loss_at_risk": 2653.44,
     "day_trades_5d": null
   },
-  "prices_as_of": "2026-12-08T19:03:55Z",
-  "checked_at": "2026-12-08T19:04:10Z",
+  "prices_as_of": "2026-12-08T19:12:17Z",
+  "checked_at": "2026-12-08T19:13:00Z",
   "orders_file": "trader/orders.json"
 }
