@@ -4446,6 +4446,48 @@
       "qty": "879",
       "price": 28.575984,
       "plain": "SELL 879 SPXS at 28.58"
+    },
+    {
+      "at": "2026-12-08T10:53:18-05:00",
+      "date": "2026-12-08",
+      "index": 1,
+      "fingerprint": "eb87c8a4ac995a3c",
+      "symbol": "SQQQ",
+      "side": "buy",
+      "qty": "535",
+      "kind": "entry",
+      "max_loss": 304.95,
+      "stop": 46.12,
+      "plain": "BUY 535 SQQQ, market, good for today / stop-loss 46.12 / take-profit 52.39 / max loss about $304.95 if the stop fills at 46.12 (it can fill worse in a fast market)",
+      "status": "approved",
+      "reply": "yes - standing paper authorization from the account owner",
+      "paper": true,
+      "broker": "alpaca"
+    },
+    {
+      "at": "2026-12-08T10:53:29-05:00",
+      "date": "2026-12-08",
+      "index": 1,
+      "fingerprint": "eb87c8a4ac995a3c",
+      "symbol": "SQQQ",
+      "side": "buy",
+      "plain": "BUY 535 SQQQ, market, good for today / stop-loss 46.12 / take-profit 52.39 / max loss about $304.95 if the stop fills at 46.12 (it can fill worse in a fast market)",
+      "status": "placed",
+      "qty": "535",
+      "kind": "entry",
+      "max_loss": 304.95,
+      "stop": 46.12,
+      "broker_order_id": "d55ad092-849d-46e3-820d-a18945731fd2"
+    },
+    {
+      "at": "2026-12-08T10:53:29-05:00",
+      "date": "2026-12-08",
+      "status": "filled",
+      "symbol": "SQQQ",
+      "side": "buy",
+      "qty": "535",
+      "price": 46.37,
+      "plain": "BUY 535 SQQQ at 46.37"
     }
   ]
 }

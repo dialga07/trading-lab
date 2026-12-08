@@ -1,21 +1,34 @@
 {
   "created_by": "trader-scanner",
-  "created_at": "2026-12-08T15:42:06Z",
+  "created_at": "2026-12-08T15:52:46Z",
   "mode": "orb",
-  "as_of": "2026-12-08 10:40 ET",
-  "universe": 8,
-  "scanned": 7,
+  "as_of": "2026-12-08 10:50 ET",
+  "universe": 30,
+  "scanned": 26,
   "failed": 0,
   "unconfirmed": 0,
   "source": "yahoo",
   "or_minutes": 15,
   "interval": "5m",
   "filters": {
-    "min_price": 5.0,
+    "min_price": 1.0,
     "min_volume": 0
   },
   "note": "A scan is a list of charts that match a rule, not a list of stocks to buy.",
   "hits": [
+    {
+      "symbol": "FAZ",
+      "setups": [
+        "orb"
+      ],
+      "price": 33.89,
+      "at": "9:50 AM",
+      "bar_start": "09:45",
+      "bar_index": 3,
+      "or_high": 33.88,
+      "or_low": 33.32,
+      "pct_over": 0.03
+    },
     {
       "symbol": "QQQ",
       "setups": [
@@ -28,6 +41,19 @@
       "or_high": 649.92,
       "or_low": 645.5,
       "pct_over": 0.15
+    },
+    {
+      "symbol": "SPXL",
+      "setups": [
+        "orb"
+      ],
+      "price": 229.98,
+      "at": "9:50 AM",
+      "bar_start": "09:45",
+      "bar_index": 3,
+      "or_high": 229.66,
+      "or_low": 227.43,
+      "pct_over": 0.14
     },
     {
       "symbol": "SPY",
@@ -43,6 +69,45 @@
       "pct_over": 0.07
     },
     {
+      "symbol": "TECL",
+      "setups": [
+        "orb"
+      ],
+      "price": 109.8,
+      "at": "9:50 AM",
+      "bar_start": "09:45",
+      "bar_index": 3,
+      "or_high": 108.98,
+      "or_low": 106.13,
+      "pct_over": 0.75
+    },
+    {
+      "symbol": "TQQQ",
+      "setups": [
+        "orb"
+      ],
+      "price": 48.49,
+      "at": "9:50 AM",
+      "bar_start": "09:45",
+      "bar_index": 3,
+      "or_high": 48.27,
+      "or_low": 47.3,
+      "pct_over": 0.45
+    },
+    {
+      "symbol": "UPRO",
+      "setups": [
+        "orb"
+      ],
+      "price": 120.24,
+      "at": "9:50 AM",
+      "bar_start": "09:45",
+      "bar_index": 3,
+      "or_high": 120.0,
+      "or_low": 118.83,
+      "pct_over": 0.2
+    },
+    {
       "symbol": "XLK",
       "setups": [
         "orb"
@@ -54,6 +119,71 @@
       "or_high": 159.55,
       "or_low": 158.14,
       "pct_over": 0.25
+    },
+    {
+      "symbol": "SOXS",
+      "setups": [
+        "orb"
+      ],
+      "price": 53.34,
+      "at": "10:00 AM",
+      "bar_start": "09:55",
+      "bar_index": 5,
+      "or_high": 52.01,
+      "or_low": 50.02,
+      "pct_over": 2.55
+    },
+    {
+      "symbol": "TZA",
+      "setups": [
+        "orb"
+      ],
+      "price": 50.57,
+      "at": "10:00 AM",
+      "bar_start": "09:55",
+      "bar_index": 5,
+      "or_high": 50.49,
+      "or_low": 49.21,
+      "pct_over": 0.15
+    },
+    {
+      "symbol": "SPXS",
+      "setups": [
+        "orb"
+      ],
+      "price": 28.43,
+      "at": "10:15 AM",
+      "bar_start": "10:10",
+      "bar_index": 8,
+      "or_high": 28.43,
+      "or_low": 28.14,
+      "pct_over": 0.01
+    },
+    {
+      "symbol": "NVD",
+      "setups": [
+        "orb"
+      ],
+      "price": 5.93,
+      "at": "10:45 AM",
+      "bar_start": "10:40",
+      "bar_index": 14,
+      "or_high": 5.92,
+      "or_low": 5.72,
+      "pct_over": 0.15
+    },
+    {
+      "symbol": "SQQQ",
+      "setups": [
+        "orb"
+      ],
+      "price": 46.69,
+      "at": "10:45 AM",
+      "bar_start": "10:40",
+      "bar_index": 14,
+      "or_high": 46.6,
+      "or_low": 45.65,
+      "pct_over": 0.2
     }
   ]
 }

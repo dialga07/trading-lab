@@ -1,51 +1,70 @@
 {
   "date": "2026-12-08",
-  "now_new_york": "2026-12-08 10:42",
+  "now_new_york": "2026-12-08 10:53",
   "paper": true,
   "results": [
     {
       "index": 1,
-      "symbol": "EW",
+      "symbol": "SQQQ",
       "side": "buy",
       "kind": "entry",
-      "amount": "212 shares",
-      "value_usd": 22857.84,
-      "entry_ref": 107.82,
+      "amount": "535 shares",
+      "value_usd": 24979.15,
+      "entry_ref": 46.69,
       "entry_ref_from": "plan",
-      "stop": 107.18,
-      "target": 114.22,
-      "risk_per_share": 0.64,
-      "max_loss": 135.68,
+      "stop": 46.12,
+      "target": 52.39,
+      "risk_per_share": 0.57,
+      "max_loss": 304.95,
       "reward_risk": 10.0,
-      "fingerprint": "85740c1496d1a712",
-      "verdict": "BLOCK",
-      "reasons": [
-        "cash: leaves $10,065.80 cash, under your 10% buffer of $10,098.38"
-      ],
+      "fingerprint": "eb87c8a4ac995a3c",
+      "verdict": "PASS",
+      "reasons": [],
       "warnings": [],
       "info": [
-        "entry 107.82 (the plan's entry), stop 107.18, target 114.22: risk 0.64 a share",
-        "max loss $135.68 (limit $750), reward:risk 10.00 (min 1.5)"
+        "entry 46.69 (the plan's entry), stop 46.12, target 52.39: risk 0.57 a share",
+        "max loss $304.95 (limit $750), reward:risk 10.00 (min 1.5)"
+      ]
+    },
+    {
+      "index": 2,
+      "symbol": "NVD",
+      "side": "buy",
+      "kind": "entry",
+      "amount": "4215 shares",
+      "value_usd": 24994.95,
+      "entry_ref": 5.93,
+      "entry_ref_from": "plan",
+      "stop": 5.82,
+      "target": 7.03,
+      "risk_per_share": 0.11,
+      "max_loss": 463.65,
+      "reward_risk": 10.0,
+      "fingerprint": "0d4ef044291ab158",
+      "verdict": "PASS",
+      "reasons": [],
+      "warnings": [],
+      "info": [
+        "entry 5.93 (the plan's entry), stop 5.82, target 7.03: risk 0.11 a share",
+        "max loss $463.65 (limit $750), reward:risk 10.00 (min 1.5)"
       ]
     }
   ],
-  "pass": 0,
-  "block": 1,
+  "pass": 2,
+  "block": 0,
   "warnings": [
     "no price for SPCX: valued at its cost basis $9,411.99",
     "no price for SOXS: valued at its cost basis $12,732.86",
-    "no price for CMCSA: valued at its cost basis $9,897.54",
-    "no price for INSM: valued at its cost basis $11,098.10",
-    "no price for SPXS: valued at its cost basis $24,919.65"
+    "no price for CMCSA: valued at its cost basis $9,897.54"
   ],
-  "cash_after": 32923.64,
+  "cash_after": 19156.83,
   "today": {
     "orders_placed": 7,
     "entries_placed": 7,
     "loss_at_risk": 1517.42,
     "day_trades_5d": null
   },
-  "prices_as_of": "2026-12-08T15:42:14Z",
-  "checked_at": "2026-12-08T15:42:35Z",
+  "prices_as_of": "2026-12-08T15:52:51Z",
+  "checked_at": "2026-12-08T15:53:11Z",
   "orders_file": "trader/orders.json"
 }
