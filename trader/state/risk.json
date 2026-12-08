@@ -1,29 +1,29 @@
 {
   "date": "2026-12-08",
-  "now_new_york": "2026-12-08 12:22",
+  "now_new_york": "2026-12-08 12:37",
   "paper": true,
   "results": [
     {
       "index": 1,
-      "symbol": "BMY",
+      "symbol": "TEVA",
       "side": "buy",
       "kind": "entry",
-      "amount": "386 shares",
-      "value_usd": 24989.64,
-      "entry_ref": 64.74,
+      "amount": "634 shares",
+      "value_usd": 24979.6,
+      "entry_ref": 39.4,
       "entry_ref_from": "plan",
-      "stop": 64.48,
-      "target": 67.34,
-      "risk_per_share": 0.26,
-      "max_loss": 100.36,
+      "stop": 39.08,
+      "target": 42.6,
+      "risk_per_share": 0.32,
+      "max_loss": 202.88,
       "reward_risk": 10.0,
-      "fingerprint": "0d2d96c348c2b705",
+      "fingerprint": "efe8d425a7b86aa9",
       "verdict": "PASS",
       "reasons": [],
       "warnings": [],
       "info": [
-        "entry 64.74 (the plan's entry), stop 64.48, target 67.34: risk 0.26 a share",
-        "max loss $100.36 (limit $750), reward:risk 10.00 (min 1.5)"
+        "entry 39.40 (the plan's entry), stop 39.08, target 42.60: risk 0.32 a share",
+        "max loss $202.88 (limit $750), reward:risk 10.00 (min 1.5)"
       ]
     }
   ],
@@ -35,14 +35,14 @@
     "no price for IBN: valued at its cost basis $24,967.80",
     "no price for LNG: valued at its cost basis $25,006.52"
   ],
-  "cash_after": 12746.81,
+  "cash_after": 12652.63,
   "today": {
-    "orders_placed": 11,
-    "entries_placed": 11,
-    "loss_at_risk": 2329.9,
+    "orders_placed": 12,
+    "entries_placed": 12,
+    "loss_at_risk": 2430.26,
     "day_trades_5d": null
   },
-  "prices_as_of": "2026-12-08T17:22:18Z",
-  "checked_at": "2026-12-08T17:22:34Z",
+  "prices_as_of": "2026-12-08T17:37:00Z",
+  "checked_at": "2026-12-08T17:37:24Z",
   "orders_file": "trader/orders.json"
 }

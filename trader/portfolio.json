@@ -1,5 +1,5 @@
 {
-  "cash": 37632.23,
+  "cash": 12633.61,
   "positions": [
     {
       "ticker": "CMCSA",
@@ -46,6 +46,18 @@
           "date": "2026-12-08",
           "shares": 77.0,
           "cost": 25006.52
+        }
+      ]
+    },
+    {
+      "ticker": "TEVA",
+      "shares": 634.0,
+      "lots": [
+        {
+          "id": "TEVA-1",
+          "date": "2026-12-08",
+          "shares": 634.0,
+          "cost": 24998.62
         }
       ]
     }
