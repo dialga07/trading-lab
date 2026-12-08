@@ -1,5 +1,11 @@
 # Rule changes
 
+## 2026-12-08 11:20 (owner: "make leveraged only the default for next live week")
+
+- **Live default focus "lev"** from the next live week: leveraged funds only (long
+  or inverse), no plain stocks. live_auth.py reads "default_focus"; the template in
+  live/README.md has it. Judge after ~30 live trades; paper unchanged.
+
 ## 2026-12-08 11:10 (owner: keep the inverse focus Friday, leveraged positions for a small account)
 
 - **Fri Dec 11 live focus "inverse+lev":** inverse funds always; long leveraged

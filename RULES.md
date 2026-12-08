@@ -349,8 +349,14 @@ Every live entry routine follows these, with the limits from
    with "owner focus: inverse only". If "focus" is "inverse+lev": inverse funds
    always; long leveraged funds ("leveraged": true, "inverse": false) only when
    risk.market is "bullish"; stocks skipped ("owner focus: leveraged only"). A
-   too-expensive stock's leveraged fund (rule 5b) counts as leveraged. Exits are
-   never affected.
+   too-expensive stock's leveraged fund (rule 5b) counts as leveraged. If "focus"
+   is "lev": any leveraged fund, long or inverse ("leveraged": true), no plain
+   stocks. A day in the authorization's "focus" map wins over its "default_focus".
+   Exits are never affected.
+   **Default from the next live week (owner 2026-12-08): leveraged only.** Every
+   new live/authorization.json gets "default_focus": "lev". Judge it after about
+   30 live trades, not on one week's balance; paper keeps trading stocks and funds
+   side by side for the comparison.
 2. **Size:** risk = risk_per_trade_usd x the plan's live_mult (risk.live_mult; inverse funds
    use their own, flipped one, in the plan), never more than
    loss_room_usd; qty = floor(min(risk / (entry - stop), max_per_trade_usd / price,

@@ -14,6 +14,7 @@ Template (not active):
   "end": "YYYY-MM-DD",
   "account_number": "named by the owner",
   "start_capital_usd": 50,
+  "default_focus": "lev",
   "_note": "all of it may be used; risk 2% a trade; stop at a 40% loss (scripts/live_auth.py)"
 }
 ```

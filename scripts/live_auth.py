@@ -87,7 +87,7 @@ def main():
               "max_loss_usd": max_loss, "week_pnl_usd": round(week_pnl, 2), "open_risk_usd": round(open_risk, 2), "loss_room_usd": room,
               "account": str(a["account_number"]), "start": str(start), "end": str(end),
               # owner's day focus (RULES live rule 1b): "inverse" = buy only plans with "inverse": true today
-              "focus": (a.get("focus") or {}).get(today.isoformat(), "all")}
+              "focus": (a.get("focus") or {}).get(today.isoformat(), a.get("default_focus") or "all")}
     if room <= 0:
         return say(False, "this week's live trades lost $%.2f, at or over the cap of $%.2f (40%% of the $%.2f starting balance). Real money stays off."
                    % (-week_pnl, max_loss, cap), limits, as_json)
