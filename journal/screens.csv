@@ -137,3 +137,4 @@ date,cut,since,market,risk_mult,risk_usd,candidates,go,symbols
 2026-12-08,14:00,13:50,neutral,0.5,250.0,161,1,CMI
 2026-12-08,14:10,14:00,neutral,0.5,250.0,161,2,TSLA CRCL
 2026-12-08,14:20,14:10,neutral,0.5,250.0,161,1,SKHY
+2026-12-08,14:30,14:20,neutral,0.5,250.0,159,0,
