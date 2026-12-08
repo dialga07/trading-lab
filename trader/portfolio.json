@@ -1,27 +1,39 @@
 {
-  "cash": 51861.56,
+  "cash": 68941.39,
   "positions": [
     {
-      "ticker": "QQQ",
-      "shares": 38.0,
+      "ticker": "SPCX",
+      "shares": 72.0,
       "lots": [
         {
-          "id": "QQQ-1",
+          "id": "SPCX-1",
           "date": "2026-12-08",
-          "shares": 38.0,
-          "cost": 24754.34
+          "shares": 72.0,
+          "cost": 9411.99
         }
       ]
     },
     {
-      "ticker": "AMZN",
-      "shares": 95.0,
+      "ticker": "SOXS",
+      "shares": 241.0,
       "lots": [
         {
-          "id": "AMZN-1",
+          "id": "SOXS-1",
           "date": "2026-12-08",
-          "shares": 95.0,
-          "cost": 24721.85
+          "shares": 241.0,
+          "cost": 12732.86
+        }
+      ]
+    },
+    {
+      "ticker": "CMCSA",
+      "shares": 367.0,
+      "lots": [
+        {
+          "id": "CMCSA-1",
+          "date": "2026-12-08",
+          "shares": 367.0,
+          "cost": 9897.54
         }
       ]
     }
