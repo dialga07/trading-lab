@@ -16904,3 +16904,6 @@ date,symbol,reason
 2026-12-08,PEP,news: Pepsi-Cola Went Bankrupt in 1923 and Again in 1931. Its New Owner Offered the Company to C
 2026-12-08,OLLI,earnings headline (verify): Ollie’s Bargain Outlet Shares Fall More Than 10% Despite Third-Quarter Earnings 
 2026-12-08,KO,news: Pepsi-Cola Went Bankrupt in 1923 and Again in 1931. Its New Owner Offered the Company to C
+2026-12-08,MCK,data mismatch: no IEX trades in the 10:05 trigger bar (Yahoo 1086.18); latest IEX 1083.68 back below range high 1083.90
+2026-12-08,GILD,preflight NO-GO D4: at IEX ask 179.79 the loss at the stop is $1011 (wide IEX quote)
+2026-12-08,ABT,risk BLOCK: cash buffer
