@@ -4987,6 +4987,16 @@
       "qty": "53",
       "price": 361.35,
       "plain": "BUY 53 TSLA at 361.35"
+    },
+    {
+      "at": "2026-12-08T14:41:15-05:00",
+      "date": "2026-12-08",
+      "status": "filled",
+      "symbol": "COGT",
+      "side": "sell",
+      "qty": "146",
+      "price": 25.77,
+      "plain": "SELL 146 COGT at 25.77"
     }
   ]
 }

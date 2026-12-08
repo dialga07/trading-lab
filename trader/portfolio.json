@@ -1,5 +1,5 @@
 {
-  "cash": 16045.56,
+  "cash": 19807.98,
   "positions": [
     {
       "ticker": "CMCSA",
@@ -10,18 +10,6 @@
           "date": "2026-12-08",
           "shares": 367.0,
           "cost": 9897.54
-        }
-      ]
-    },
-    {
-      "ticker": "COGT",
-      "shares": 146.0,
-      "lots": [
-        {
-          "id": "COGT-1",
-          "date": "2026-12-08",
-          "shares": 146.0,
-          "cost": 3975.58
         }
       ]
     },
