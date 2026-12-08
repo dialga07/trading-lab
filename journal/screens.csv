@@ -128,3 +128,4 @@ date,cut,since,market,risk_mult,risk_usd,candidates,go,symbols
 2026-12-08,12:10,12:00,neutral,0.5,250.0,156,0,
 2026-12-08,12:20,12:10,neutral,0.5,250.0,154,1,BMY
 2026-12-08,12:30,12:20,neutral,0.5,250.0,155,1,TEVA
+2026-12-08,12:40,12:30,neutral,0.5,250.0,154,1,CBOE

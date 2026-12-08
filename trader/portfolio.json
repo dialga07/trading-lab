@@ -1,5 +1,5 @@
 {
-  "cash": 12633.61,
+  "cash": 10333.15,
   "positions": [
     {
       "ticker": "CMCSA",
@@ -58,6 +58,18 @@
           "date": "2026-12-08",
           "shares": 634.0,
           "cost": 24998.62
+        }
+      ]
+    },
+    {
+      "ticker": "CBOE",
+      "shares": 6.0,
+      "lots": [
+        {
+          "id": "CBOE-1",
+          "date": "2026-12-08",
+          "shares": 6.0,
+          "cost": 2300.46
         }
       ]
     }
