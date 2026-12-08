@@ -1,5 +1,5 @@
 {
-  "cash": 76583.41,
+  "cash": 51861.56,
   "positions": [
     {
       "ticker": "QQQ",
@@ -10,6 +10,18 @@
           "date": "2026-12-08",
           "shares": 38.0,
           "cost": 24754.34
+        }
+      ]
+    },
+    {
+      "ticker": "AMZN",
+      "shares": 95.0,
+      "lots": [
+        {
+          "id": "AMZN-1",
+          "date": "2026-12-08",
+          "shares": 95.0,
+          "cost": 24721.85
         }
       ]
     }

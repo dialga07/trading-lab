@@ -4092,6 +4092,31 @@
       "qty": "38",
       "price": 651.43,
       "plain": "BUY 38 QQQ at 651.43"
+    },
+    {
+      "at": "2026-12-08T09:53:38-05:00",
+      "date": "2026-12-08",
+      "index": 3,
+      "fingerprint": "19f3979c9565d250",
+      "symbol": "AMZN",
+      "side": "buy",
+      "plain": "BUY 95 AMZN, market, good for today / stop-loss 258.00 / take-profit 292.32 / max loss about $296.40 if the stop fills at 258.00 (it can fill worse in a fast market)",
+      "status": "placed",
+      "qty": "95",
+      "kind": "entry",
+      "max_loss": 296.4,
+      "stop": 258.0,
+      "broker_order_id": "d8aa20ab-4f1a-4698-879d-d0de450f6215"
+    },
+    {
+      "at": "2026-12-08T09:53:38-05:00",
+      "date": "2026-12-08",
+      "status": "filled",
+      "symbol": "AMZN",
+      "side": "buy",
+      "qty": "95",
+      "price": 260.23,
+      "plain": "BUY 95 AMZN at 260.23"
     }
   ]
 }
