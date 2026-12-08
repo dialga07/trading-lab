@@ -1,5 +1,5 @@
 {
-  "cash": 12754.53,
+  "cash": 37632.23,
   "positions": [
     {
       "ticker": "CMCSA",
@@ -46,18 +46,6 @@
           "date": "2026-12-08",
           "shares": 77.0,
           "cost": 25006.52
-        }
-      ]
-    },
-    {
-      "ticker": "BMY",
-      "shares": 386.0,
-      "lots": [
-        {
-          "id": "BMY-1",
-          "date": "2026-12-08",
-          "shares": 386.0,
-          "cost": 24981.92
         }
       ]
     }

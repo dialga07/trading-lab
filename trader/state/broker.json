@@ -4768,6 +4768,16 @@
       "qty": "386",
       "price": 64.72,
       "plain": "BUY 386 BMY at 64.72"
+    },
+    {
+      "at": "2026-12-08T12:35:32-05:00",
+      "date": "2026-12-08",
+      "status": "filled",
+      "symbol": "BMY",
+      "side": "sell",
+      "qty": "386",
+      "price": 64.45,
+      "plain": "SELL 386 BMY at 64.45"
     }
   ]
 }
