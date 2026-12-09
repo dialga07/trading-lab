@@ -317,8 +317,10 @@ stays on all the time) and writes `live/authorization.json` with:
 - `end`: the Friday of that week, or 4 trading days later if it starts on a
   Friday. **The authority expires at the end of `end`. A new week needs a new
   "live test today".**
-- `account_number`: the Robinhood account the owner names. Claude never picks
-  one, and it must be an agent-allowed account.
+- `account_number`: the Robinhood account the owner names, stored as its LAST 4
+  DIGITS only ("...9037": the repo is public). Runs get the full number from
+  Robinhood get_accounts: the one account with agentic_allowed true whose number
+  ends in those digits; if none matches, place nothing. Claude never picks one.
 - `start_capital_usd`: the MCP account's cash at that moment (Robinhood
   get_portfolio), and `owner_phrase`: the exact words, with the date
 

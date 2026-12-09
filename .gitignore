@@ -4,3 +4,12 @@ __pycache__/
 dist/
 trader/state/news-ciks.json
 trader/state/news-screen-*.json
+
+# never commit secrets (owner 2026-12-09)
+.env
+.env.*
+*.key
+*.pem
+*secret*
+*credential*
+.claude/settings.local.json

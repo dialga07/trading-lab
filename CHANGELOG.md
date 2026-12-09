@@ -1,5 +1,12 @@
 # Rule changes
 
+## 2026-12-09 (owner: hide keys and vital information)
+
+- Scan: no API keys or passwords in the repo or its history (brokers connect through
+  the Claude connectors, not keys in files). The full Robinhood account number was
+  in 2 files; now only its last 4 digits ("...9037"), runs look up the full number
+  with get_accounts. .gitignore blocks .env, key and credential files.
+
 ## 2026-12-09 (owner: "if the loss is still less than $10 the live trade continues")
 
 - **Live continues after Dec 11** while the total live loss stays under $10

@@ -2,7 +2,7 @@
   "owner_phrase": "live test today (2026-12-07)",
   "start": "2026-12-07",
   "end": "2027-02-19",
-  "account_number": "954799037",
+  "account_number": "...9037",
   "start_capital_usd": 100,
   "no_entry_days": [],
   "_note": "all of it may be used; risk 2% a trade; stop at a 40% loss (scripts/live_auth.py). No entries Wed Dec 9 (Fed decision) or Thu Dec 10 (CPI), RULES 10. Focus: on 2026-12-08 the owner asked to focus on shorts: inverse funds only that day. On 2026-12-11: inverse funds; long leveraged funds only if the market turns bullish. 2026-12-08 owner: trade Wed Dec 9 and Thu Dec 10 too (more data); paper paused for now. 2026-12-09 owner: keep live going after Dec 11 for more data while the total live loss stays under $10 (live_auth: NO at -$10); end at the go-live review Feb 19, 2027 unless the owner stops it. 2026-12-09 owner: limit raised to $20.",

@@ -111,7 +111,7 @@ def la(json_out=False):
                        capture_output=True, text=True)
     return r.returncode, (json.loads(r.stdout) if json_out else None)
 check("live: NO without an authorization file", la()[0] == 1)
-json.dump({"start": "2026-12-07", "end": "2026-12-11", "account_number": "954799037", "start_capital_usd": 200},
+json.dump({"start": "2026-12-07", "end": "2026-12-11", "account_number": "...9037", "start_capital_usd": 200},
           open(os.path.join(d, "live", "authorization.json"), "w"))
 hdr = open(os.path.join(ROOT, "journal", "live-tests.csv")).readline()
 open(os.path.join(d, "journal", "live-tests.csv"), "w").write(hdr)
@@ -132,12 +132,12 @@ code, lim = la(True)
 check("live: open trades' risk counts against the 40% ($80 - $30 open = $50 room), 2 slots left",
       code == 0 and lim["loss_room_usd"] == 50 and lim["slots_left"] == 2, str(lim))
 open(os.path.join(d, "journal", "live-tests.csv"), "w").write(hdr)
-json.dump({"start": "2026-12-07", "end": "2026-12-11", "account_number": "954799037", "start_capital_usd": 100},
+json.dump({"start": "2026-12-07", "end": "2026-12-11", "account_number": "...9037", "start_capital_usd": 100},
           open(os.path.join(d, "live", "authorization.json"), "w"))
 code, lim100 = la(True)
 check("live: a $100 week may put all $100 in one position, risks $2 a trade, stops at -$40",
       code == 0 and lim100["max_per_trade_usd"] == 100 and lim100["risk_per_trade_usd"] == 2 and lim100["max_loss_usd"] == 40, str(lim100))
-json.dump({"start": "2026-12-07", "end": "2026-12-11", "account_number": "954799037", "start_capital_usd": 200},
+json.dump({"start": "2026-12-07", "end": "2026-12-11", "account_number": "...9037", "start_capital_usd": 200},
           open(os.path.join(d, "live", "authorization.json"), "w"))
 add("2026-11-30", "-500")   # an older week does not count against this one
 add("2026-12-07", "-78.50")
@@ -145,19 +145,19 @@ code, lim = la(True)
 check("live: near the cap, risk shrinks to the $1.50 room left", code == 0 and lim["risk_per_trade_usd"] == 1.5, str(lim))
 add("2026-12-08", "-1.50")
 check("live: NO once this week's losses reach 40% ($80 of $200)", la()[0] == 1)
-json.dump({"start": "2026-12-07", "end": "2026-12-11", "account_number": "954799037", "start_capital_usd": 100,
+json.dump({"start": "2026-12-07", "end": "2026-12-11", "account_number": "...9037", "start_capital_usd": 100,
            "no_entry_days": ["2026-12-08"]}, open(os.path.join(d, "live", "authorization.json"), "w"))
 open(os.path.join(d, "journal", "live-tests.csv"), "w").write(hdr)
 check("live: NO on a macro day off listed in no_entry_days", la()[0] == 1)
 open(os.path.join(d, "live", "authorization.json"), "w").write(json.dumps({"start": "2026-12-07", "end": "2026-12-11",
-     "account_number": "954799037", "start_capital_usd": 100}))
+     "account_number": "...9037", "start_capital_usd": 100}))
 check("live: YES again on a normal day", la()[0] == 0)
 check("live: focus is 'all' unless the owner set one for the day", la(True)[1].get("focus") == "all")
 open(os.path.join(d, "live", "authorization.json"), "w").write(json.dumps({"start": "2026-12-07", "end": "2026-12-11",
-     "account_number": "954799037", "start_capital_usd": 100, "default_focus": "lev", "focus": {"2026-12-09": "inverse"}}))
+     "account_number": "...9037", "start_capital_usd": 100, "default_focus": "lev", "focus": {"2026-12-09": "inverse"}}))
 check("live: default_focus 'lev' applies unless the day has its own focus", la(True)[1].get("focus") == "lev")
 open(os.path.join(d, "live", "authorization.json"), "w").write(json.dumps({"start": "2026-12-07", "end": "2027-02-19",
-     "account_number": "954799037", "start_capital_usd": 100, "max_total_loss_usd": 10}))
+     "account_number": "...9037", "start_capital_usd": 100, "max_total_loss_usd": 10}))
 open(os.path.join(d, "journal", "live-tests.csv"), "w").write(hdr)
 add("2026-12-07", "-9.00")
 code, lim = la(True)
