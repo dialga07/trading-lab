@@ -1,5 +1,10 @@
 # Rule changes
 
+## 2026-12-09 (owner: "if the loss is still less than $10 the live trade continues")
+
+- **Live continues after Dec 11** while the total live loss stays under $10
+  (max_total_loss_usd 10; end 2027-02-19). Leveraged funds only by default.
+
 ## 2026-12-08 18:45 (owner: VIX "that's a good buy")
 
 - **UVXY and VXX added** to the leveraged funds, treated as inverse (flipped market

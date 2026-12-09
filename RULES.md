@@ -277,6 +277,13 @@ reading the Feb 20 review. Going live means:
 
 ## Live plumbing tests (real money, Robinhood, owner-started)
 
+### Live after the first week (owner, 2026-12-09)
+Live keeps running past Dec 11 for more data, as long as the TOTAL live loss since
+Dec 7 stays under $10 (`max_total_loss_usd` in live/authorization.json; live_auth.py
+answers NO at -$10, and the Liquidation then ends the run). Authorization runs to
+the go-live review (Feb 19, 2027) unless the owner stops it; leveraged funds only
+(default_focus "lev"); weekly wrap-ups report it.
+
 ### Live kill switch (owner, 2026-12-07)
 Two chat words, live money only (paper is not affected):
 - **KILL**: Claude disables the 7 live order routines and writes `live/HALT` (pushed

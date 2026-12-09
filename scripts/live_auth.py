@@ -79,6 +79,8 @@ def main():
                 except ValueError:
                     pass
     max_loss = round(cap * LOSS_PCT / 100, 2)
+    if a.get("max_total_loss_usd"):  # owner 2026-12-09: keep going only while the total loss stays under this
+        max_loss = min(max_loss, float(a["max_total_loss_usd"]))
     room = round(max_loss + week_pnl - open_risk, 2)
     limits = {"start_capital_usd": cap, "max_in_use_usd": cap, "max_positions": MAX_POSITIONS, "open_positions": open_n,
               "slots_left": max(0, MAX_POSITIONS - open_n), "max_per_trade_usd": round(min(cap, max(cap / MAX_POSITIONS, MIN_POSITION_USD)), 2),
@@ -89,9 +91,9 @@ def main():
               # owner's day focus (RULES live rule 1b): "inverse" = buy only plans with "inverse": true today
               "focus": (a.get("focus") or {}).get(today.isoformat(), a.get("default_focus") or "all")}
     if room <= 0:
-        return say(False, "this week's live trades lost $%.2f, at or over the cap of $%.2f (40%% of the $%.2f starting balance). Real money stays off."
+        return say(False, "live trades lost $%.2f, at or over the loss limit of $%.2f (starting balance $%.2f). Real money stays off."
                    % (-week_pnl, max_loss, cap), limits, as_json)
-    return say(True, "live test week %s to %s, account ...%s: use up to $%.2f, risk $%.2f a trade, loss so far $%.2f of the $%.2f cap (40%%), $%.2f room left."
+    return say(True, "live test week %s to %s, account ...%s: use up to $%.2f, risk $%.2f a trade, loss so far $%.2f of the $%.2f loss limit, $%.2f room left."
                % (start, end, str(a["account_number"])[-4:], cap, limits["risk_per_trade_usd"], max(0, -week_pnl), max_loss, room),
                limits, as_json)
 

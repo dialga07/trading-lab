@@ -156,6 +156,14 @@ check("live: focus is 'all' unless the owner set one for the day", la(True)[1].g
 open(os.path.join(d, "live", "authorization.json"), "w").write(json.dumps({"start": "2026-12-07", "end": "2026-12-11",
      "account_number": "954799037", "start_capital_usd": 100, "default_focus": "lev", "focus": {"2026-12-09": "inverse"}}))
 check("live: default_focus 'lev' applies unless the day has its own focus", la(True)[1].get("focus") == "lev")
+open(os.path.join(d, "live", "authorization.json"), "w").write(json.dumps({"start": "2026-12-07", "end": "2027-02-19",
+     "account_number": "954799037", "start_capital_usd": 100, "max_total_loss_usd": 10}))
+open(os.path.join(d, "journal", "live-tests.csv"), "w").write(hdr)
+add("2026-12-07", "-9.00")
+code, lim = la(True)
+check("live: $10 total-loss limit: after -$9, $1 room and $1 risk", code == 0 and lim["loss_room_usd"] == 1 and lim["risk_per_trade_usd"] == 1, str(lim))
+add("2026-12-08", "-1.00")
+check("live: NO once the total loss reaches $10", la()[0] == 1)
 open(os.path.join(d, "live", "HALT"), "w").write("KILL")
 check("live: NO while the kill switch file live/HALT exists", la()[0] == 1)
 
