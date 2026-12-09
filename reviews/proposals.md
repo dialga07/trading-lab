@@ -93,3 +93,20 @@ only (risk = premium paid, no selling or spreads), on the same breakout signals,
 a separate track with its own count. Live only after paper results; the MCP account
 is option level 2 (long calls/puts). Open questions for the owner: which expiries
 (same-day vs weekly), and whether a $100 account can hold a contract with a stop.
+
+## 2026-12-09: hold leveraged funds overnight "if the thesis remains" (tested: no)
+backtest/overnight_lev.py, daily bars up to 20 years (index funds since 2008-2010;
+single-stock funds since 2022-24), 0.05% cost. "Thesis intact" at the close = fund
+up on the day, in the top 30% of its range, above its 20-day average, SPY agreeing.
+| case | trades | avg | win | worst | 1 in 20 nights worse than |
+|---|---|---|---|---|---|
+| long funds, ANY day, hold overnight | 37,354 | +0.10% | 54% | -39.9% | -4.2% |
+| long funds, thesis intact, overnight | 8,649 | +0.11% | 53% | -21.6% | -2.8% |
+| long funds, thesis intact, 1 more day | 8,649 | +0.03% | 52% | -30.6% | -5.8% |
+| inverse funds, thesis intact, overnight | 2,602 | -0.44% | 41% | -66.0% | -6.6% |
+| inverse funds, thesis intact, 1 more day | 2,602 | -1.17% | 42% | -63.1% | -12.8% |
+Reading: the "thesis intact" filter adds nothing for long funds (+0.11% vs +0.10% on
+any night: that is just 17 years of bull-market drift in funds that survived), and
+holding another day earns ~0. Inverse funds lose clearly overnight. One night in 20
+gaps more than our whole planned risk. Recommendation (owner decides): keep selling
+everything at the close; never hold inverse or VIX funds overnight.
