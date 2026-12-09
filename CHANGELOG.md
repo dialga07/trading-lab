@@ -4,6 +4,7 @@
 
 - **Live continues after Dec 11** while the total live loss stays under $10
   (max_total_loss_usd 10; end 2027-02-19). Leveraged funds only by default.
+- **Limit raised to $20** (owner, same day).
 
 ## 2026-12-08 18:45 (owner: VIX "that's a good buy")
 
